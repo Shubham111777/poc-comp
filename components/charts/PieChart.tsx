@@ -98,7 +98,7 @@ export default function PieChart({
                 <title>{slice.label}: {slice.value} ({slice.percentage}%)</title>
               </path>
               {/* Label */}
-              {slice.percentage > 5 && (
+              {Number(slice.percentage) > 5 && (
                 <text
                   x={slice.labelX}
                   y={slice.labelY}

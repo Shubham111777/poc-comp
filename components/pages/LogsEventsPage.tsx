@@ -52,7 +52,7 @@ const mockLogs = [
     zone: 'Internal',
     severity: 'warning' as const,
     message: 'Queue depth exceeded threshold: 12500 messages',
-    requestId: null,
+    requestId: undefined,
     structuredFields: {
       queueDepth: 12500,
       threshold: 10000,
