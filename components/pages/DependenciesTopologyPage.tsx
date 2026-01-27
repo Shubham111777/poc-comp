@@ -171,7 +171,7 @@ export default function DependenciesTopologyPage() {
             <div
               key={dep.id}
               onClick={() => setSelectedService(dep.id)}
-              className={`bg-white dark:bg-gray-800 border rounded-lg p-4 cursor-pointer transition-all ${
+              className={`bg-[var(--surface)] dark:bg-gray-800 border rounded-lg p-4 cursor-pointer transition-all ${
                 selectedService === dep.id
                   ? 'border-blue-500 ring-2 ring-blue-200 dark:ring-blue-800'
                   : 'border-[var(--border-color)] hover:border-blue-300'
@@ -182,7 +182,7 @@ export default function DependenciesTopologyPage() {
                 <span className="px-2 py-1 rounded text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300">
                   {dep.team}
                 </span>
-                <span className="px-2 py-1 rounded text-xs bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300">
+                <span className="px-2 py-1 rounded text-xs bg-[var(--surface)] dark:bg-gray-700 text-gray-800 dark:text-gray-300">
                   {dep.zone}
                 </span>
               </div>
@@ -266,7 +266,7 @@ export default function DependenciesTopologyPage() {
                 <div className="space-y-2 mt-3">
                   {calculateBlastRadius(selectedDependency.id).length > 0 ? (
                     calculateBlastRadius(selectedDependency.id).map((service, idx) => (
-                      <div key={idx} className="text-sm bg-white dark:bg-gray-800 rounded px-3 py-2">
+                      <div key={idx} className="text-sm bg-[var(--surface)] dark:bg-gray-800 rounded px-3 py-2">
                         {service}
                       </div>
                     ))
@@ -282,7 +282,7 @@ export default function DependenciesTopologyPage() {
             {/* Dependency Graph */}
             <div>
               <h3 className="text-sm font-semibold mb-3">Dependency Graph</h3>
-              <div className="bg-white dark:bg-gray-800 rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
+              <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
                 {selectedDependency && graphNodes.length > 0 ? (
                   <DependencyGraph
                     nodes={graphNodes}

@@ -114,7 +114,7 @@ export default function AlertsIncidentsPage() {
       case 'info':
         return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 border-blue-200 dark:border-blue-800';
       default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300';
+        return 'bg-[var(--surface)] text-gray-800 dark:bg-gray-800 dark:text-gray-300';
     }
   };
 
@@ -127,7 +127,7 @@ export default function AlertsIncidentsPage() {
       case 'resolved':
         return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
       default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300';
+        return 'bg-[var(--surface)] text-gray-800 dark:bg-gray-800 dark:text-gray-300';
     }
   };
 
@@ -215,7 +215,7 @@ export default function AlertsIncidentsPage() {
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   statusFilter === status
                     ? 'bg-blue-600 text-white'
-                    : 'bg-white dark:bg-gray-800 border border-[var(--border-color)] hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-700'
                 }`}
               >
                 {status.charAt(0).toUpperCase() + status.slice(1)}
@@ -234,7 +234,7 @@ export default function AlertsIncidentsPage() {
                   key={incident.id}
                   id={`incident-${incident.id}`}
                   onClick={() => setSelectedIncident(incident.id)}
-                  className={`bg-white dark:bg-gray-800 border rounded-lg p-4 cursor-pointer transition-all ${
+                  className={`bg-[var(--surface)] dark:bg-gray-800 border rounded-lg p-4 cursor-pointer transition-all ${
                     selectedIncident === incident.id
                       ? 'border-blue-500 ring-2 ring-blue-200 dark:ring-blue-800'
                       : 'border-[var(--border-color)] hover:border-blue-300'
@@ -280,7 +280,7 @@ export default function AlertsIncidentsPage() {
                   key={incident.id}
                   id={`incident-${incident.id}`}
                   onClick={() => setSelectedIncident(incident.id)}
-                  className={`bg-white dark:bg-gray-800 border rounded-lg p-4 cursor-pointer transition-all opacity-75 ${
+                  className={`bg-[var(--surface)] dark:bg-gray-800 border rounded-lg p-4 cursor-pointer transition-all opacity-75 ${
                     selectedIncident === incident.id
                       ? 'border-blue-500 ring-2 ring-blue-200 dark:ring-blue-800'
                       : 'border-[var(--border-color)] hover:border-blue-300'
@@ -373,7 +373,7 @@ export default function AlertsIncidentsPage() {
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={() => handleViewMetrics(selectedIncidentData)}
-                  className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-left"
+                  className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-700 transition-colors text-left"
                   disabled={!selectedIncidentData.service && !selectedIncidentData.api}
                 >
                   <div className="font-medium">View Metrics</div>
@@ -381,7 +381,7 @@ export default function AlertsIncidentsPage() {
                 </button>
                 <button
                   onClick={() => handleViewTraces(selectedIncidentData)}
-                  className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-left"
+                  className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-700 transition-colors text-left"
                   disabled={!selectedIncidentData.service && !selectedIncidentData.api}
                 >
                   <div className="font-medium">View Traces</div>
@@ -389,7 +389,7 @@ export default function AlertsIncidentsPage() {
                 </button>
                 <button
                   onClick={() => handleViewLogs(selectedIncidentData)}
-                  className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-left"
+                  className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-700 transition-colors text-left"
                   disabled={!selectedIncidentData.service}
                 >
                   <div className="font-medium">View Logs</div>
@@ -398,7 +398,7 @@ export default function AlertsIncidentsPage() {
                 {selectedIncidentData.api && (
                   <button
                     onClick={() => handleViewAPI(selectedIncidentData)}
-                    className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-left"
+                    className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-700 transition-colors text-left"
                   >
                     <div className="font-medium">View API</div>
                     <div className="text-xs text-[var(--text-secondary)]">API Detail Page</div>
@@ -407,7 +407,7 @@ export default function AlertsIncidentsPage() {
                 {selectedIncidentData.host && (
                   <button
                     onClick={() => handleViewServer(selectedIncidentData)}
-                    className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-left"
+                    className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-700 transition-colors text-left"
                   >
                     <div className="font-medium">View Server</div>
                     <div className="text-xs text-[var(--text-secondary)]">Server Detail</div>

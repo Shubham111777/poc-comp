@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { InfraProvider } from "@/components/contexts/InfraContext";
+import { RCAPanelProvider } from "@/components/contexts/RCAPanelContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Enterprise Monitoring Platform",
-  description: "Flow-diagram first enterprise monitoring and operations platform",
+  title: "Enterprise Infrastructure Monitoring Platform",
+  description: "Enterprise-grade infrastructure monitoring and operations platform",
 };
 
 export default function RootLayout({
@@ -26,8 +28,13 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
       >
-        {children}
+        <InfraProvider>
+          <RCAPanelProvider>
+            {children}
+          </RCAPanelProvider>
+        </InfraProvider>
       </body>
     </html>
   );

@@ -83,16 +83,17 @@ export default function LineChart({
                   y1={y}
                   x2={padding.left + innerWidth}
                   y2={y}
-                  stroke="#e5e7eb"
+                  stroke="var(--chart-grid)"
                   strokeWidth="1"
                   strokeDasharray="2,2"
+                  opacity="0.3"
                 />
                 <text
                   x={padding.left - 10}
                   y={y + 4}
                   textAnchor="end"
                   fontSize="10"
-                  fill="#6b7280"
+                  fill="var(--chart-axis)"
                 >
                   {formatValue(value)}
                 </text>
@@ -108,7 +109,7 @@ export default function LineChart({
                 y={chartHeight - 5}
                 textAnchor="middle"
                 fontSize="10"
-                fill="#6b7280"
+                fill="var(--chart-axis)"
               >
                 Time
               </text>
@@ -121,7 +122,7 @@ export default function LineChart({
                       y={chartHeight - 15}
                       textAnchor="middle"
                       fontSize="9"
-                      fill="#6b7280"
+                      fill="var(--chart-axis)"
                     >
                       {point.timestamp.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
                     </text>
@@ -158,7 +159,7 @@ export default function LineChart({
                 cy={scaleY(point.value)}
                 r="3.5"
                 fill={color}
-                stroke="white"
+                stroke="var(--surface)"
                 strokeWidth="2"
                 className="cursor-pointer hover:r-5 transition-all"
                 onClick={() => onPointClick?.(point)}

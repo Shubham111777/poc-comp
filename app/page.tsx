@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import Sidebar from '@/components/Sidebar';
 import Header from '@/components/Header';
-import SystemFlowPage from '@/components/pages/SystemFlowPage';
+import OverviewPage from '@/components/pages/OverviewPage';
 
 export default function Home() {
   return (
@@ -11,7 +11,7 @@ export default function Home() {
         <Header />
         <main className="flex-1 overflow-hidden mt-16">
           <Suspense fallback={<div className="flex items-center justify-center h-full">Loading...</div>}>
-            <SystemFlowPage />
+            <OverviewPage />
           </Suspense>
         </main>
       </div>

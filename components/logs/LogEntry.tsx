@@ -1,233 +1,194 @@
 'use client';
 
 import { useState } from 'react';
-
-interface LogEntryData {
-  id: string;
-  timestamp: Date;
-  component: string;
-  checkpointId?: string;
-  zone: string;
-  severity: 'error' | 'warning' | 'info' | 'debug';
-  message: string;
-  requestId?: string;
-  structuredFields?: Record<string, any>;
-  stackTrace?: string;
-  flowPath?: string[];
-  relatedAlerts?: number;
-  relatedMetrics?: any;
-  relatedTraces?: any;
-}
+import { LogEntry as LogEntryType } from '@/types/logs';
+import { useRouter } from 'next/navigation';
 
 interface LogEntryProps {
-  log: LogEntryData;
-  onComponentClick?: (component: string) => void;
-  onCheckpointClick?: (checkpointId: string) => void;
-  onRequestIdClick?: (requestId: string) => void;
-  onViewFullContext?: (log: LogEntryData) => void;
+  entry: LogEntryType;
+  keyword?: string;
 }
 
-export default function LogEntry({
-  log,
-  onComponentClick,
-  onCheckpointClick,
-  onRequestIdClick,
-  onViewFullContext,
-}: LogEntryProps) {
-  const [expanded, setExpanded] = useState(false);
-  const [showStackTrace, setShowStackTrace] = useState(false);
+export default function LogEntry({ entry, keyword }: LogEntryProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const router = useRouter();
 
-  const getSeverityColor = (severity: string) => {
-    switch (severity) {
-      case 'error':
-        return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300 border-red-200 dark:border-red-800';
-      case 'warning':
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300 border-yellow-200 dark:border-yellow-800';
-      case 'info':
-        return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 border-blue-200 dark:border-blue-800';
-      case 'debug':
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300';
-      default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300';
+  const getLevelColor = (level: LogEntryType['level']) => {
+    switch (level) {
+      case 'ERROR': return 'text-[var(--log-error)]';
+      case 'WARN': return 'text-[var(--log-warn)]';
+      case 'INFO': return 'text-[var(--log-info)]';
+      case 'DEBUG': return 'text-[var(--log-debug)]';
     }
   };
 
-  const getSeverityIcon = (severity: string) => {
-    switch (severity) {
-      case 'error':
-        return '🔴';
-      case 'warning':
-        return '⚠️';
-      case 'info':
-        return 'ℹ️';
-      case 'debug':
-        return '🔍';
-      default:
-        return '•';
+  const getLevelBgColor = (level: LogEntryType['level']) => {
+    switch (level) {
+      case 'ERROR': return 'bg-red-900/20';
+      case 'WARN': return 'bg-yellow-900/20';
+      case 'INFO': return 'bg-blue-900/20';
+      case 'DEBUG': return 'bg-[var(--surface)]';
     }
   };
 
-  const formatTimestamp = (date: Date) => {
-    const now = new Date();
-    const diffMs = now.getTime() - date.getTime();
-    const diffMins = Math.floor(diffMs / 60000);
-    
-    if (diffMins < 1) return 'Just now';
-    if (diffMins < 60) return `${diffMins} min ago`;
-    const diffHours = Math.floor(diffMins / 60);
-    if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
-    return date.toLocaleString();
+  const highlightKeyword = (text: string, keyword?: string) => {
+    if (!keyword) return text;
+    const parts = text.split(new RegExp(`(${keyword})`, 'gi'));
+    return parts.map((part, i) =>
+      part.toLowerCase() === keyword.toLowerCase() ? (
+        <mark key={i} className="bg-yellow-200 dark:bg-yellow-900/50">{part}</mark>
+      ) : (
+        part
+      )
+    );
+  };
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(entry.raw || entry.message);
+  };
+
+  const handleViewMetrics = () => {
+    const params = new URLSearchParams();
+    params.set('server', entry.host || '');
+    params.set('timeRange', '1h');
+    params.set('timestamp', entry.timestamp.toISOString());
+    router.push(`/infrastructure/servers/${entry.host}?tab=performance&${params.toString()}`);
+  };
+
+  const handleViewTraces = () => {
+    if (entry.relatedTraces && entry.relatedTraces.length > 0) {
+      router.push(`/infrastructure/servers/${entry.host}?tab=traces&traceId=${entry.relatedTraces[0].traceId}`);
+    }
+  };
+
+  const handleViewSurroundingLogs = () => {
+    const params = new URLSearchParams();
+    params.set('host', entry.host || '');
+    params.set('timestamp', entry.timestamp.toISOString());
+    params.set('window', '5m');
+    router.push(`/logs?${params.toString()}`);
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 border rounded-lg transition-all">
-      {/* Tier 1: Summary View */}
-      <div
-        className={`p-4 cursor-pointer ${expanded ? 'border-b border-[var(--border-color)]' : ''}`}
-        onClick={() => setExpanded(!expanded)}
-      >
-        <div className="flex items-start justify-between mb-2">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-lg">{getSeverityIcon(log.severity)}</span>
-            <span className={`px-2 py-1 rounded text-xs font-medium border ${getSeverityColor(log.severity)}`}>
-              {log.severity.toUpperCase()}
-            </span>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onComponentClick?.(log.component);
-              }}
-              className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
-            >
-              {log.component}
-            </button>
-            {log.checkpointId && (
-              <>
-                <span className="text-xs text-[var(--text-secondary)]">•</span>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onCheckpointClick?.(log.checkpointId!);
-                  }}
-                  className="text-xs px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-200 dark:hover:bg-blue-900/50"
-                >
-                  {log.checkpointId}
-                </button>
-              </>
-            )}
-            <span className="text-xs text-[var(--text-secondary)]">•</span>
-            <span className="text-xs text-[var(--text-secondary)]">{log.zone}</span>
+    <div className={`border-b border-[var(--border-color)] ${getLevelBgColor(entry.level)}`}>
+      <div className="p-3 hover:bg-opacity-50 transition-colors">
+        <div className="flex items-start gap-3">
+          <div className="flex-shrink-0 w-20">
+            <div className={`text-xs font-mono ${getLevelColor(entry.level)}`}>
+              {entry.timestamp.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false,
+              })}
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-[var(--text-secondary)] font-mono">
-              {formatTimestamp(log.timestamp)}
-            </span>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setExpanded(!expanded);
-              }}
-              className="text-xs text-blue-600 hover:text-blue-700 font-medium"
-            >
-              {expanded ? 'Collapse' : 'View Details →'}
-            </button>
-          </div>
-        </div>
-        <div className="text-sm mb-2">{log.message}</div>
-        {log.requestId && (
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-[var(--text-secondary)]">Request ID:</span>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onRequestIdClick?.(log.requestId!);
-              }}
-              className="text-xs font-mono text-blue-600 hover:text-blue-700 hover:underline"
-            >
-              {log.requestId}
-            </button>
-          </div>
-        )}
-      </div>
+          
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <span className={`text-xs font-semibold ${getLevelColor(entry.level)}`}>
+                {entry.level}
+              </span>
+              <span className="text-xs text-[var(--text-secondary)]">{entry.component}</span>
+              {entry.host && (
+                <span className="text-xs text-[var(--text-secondary)]">• {entry.host}</span>
+              )}
+              {entry.pod && (
+                <span className="text-xs text-[var(--text-secondary)]">• Pod: {entry.pod}</span>
+              )}
+              {entry.container && (
+                <span className="text-xs text-[var(--text-secondary)]">• Container: {entry.container}</span>
+              )}
+            </div>
+            
+            <div className="text-sm text-[var(--foreground)] mb-2">
+              {highlightKeyword(entry.message, keyword)}
+            </div>
 
-      {/* Tier 2: Expanded View (Inline) */}
-      {expanded && (
-        <div className="p-4 bg-gray-50 dark:bg-gray-900 border-t border-[var(--border-color)]">
-          <div className="space-y-4">
-            {/* Structured Fields */}
-            {log.structuredFields && Object.keys(log.structuredFields).length > 0 && (
-              <div>
-                <h4 className="text-xs font-semibold text-[var(--text-secondary)] mb-2">Structured Fields:</h4>
-                <div className="space-y-1 text-xs">
-                  {Object.entries(log.structuredFields).map(([key, value]) => (
-                    <div key={key} className="flex">
-                      <span className="text-[var(--text-secondary)] w-32">• {key}:</span>
-                      <span className="font-mono">{String(value)}</span>
-                    </div>
-                  ))}
-                </div>
+            {/* Correlation Actions */}
+            {(entry.relatedMetrics || entry.relatedTraces) && (
+              <div className="flex flex-wrap gap-2 mt-2">
+                {entry.relatedMetrics && entry.relatedMetrics.length > 0 && (
+                  <button
+                    onClick={handleViewMetrics}
+                    className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                  >
+                    View Related Metrics
+                  </button>
+                )}
+                {entry.relatedTraces && entry.relatedTraces.length > 0 && (
+                  <button
+                    onClick={handleViewTraces}
+                    className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                  >
+                    View Related Traces
+                  </button>
+                )}
+                <button
+                  onClick={handleViewSurroundingLogs}
+                  className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  View Surrounding Logs (±5 min)
+                </button>
               </div>
             )}
 
-            {/* Stack Trace */}
-            {log.stackTrace && (
-              <div>
-                <button
-                  onClick={() => setShowStackTrace(!showStackTrace)}
-                  className="text-xs font-semibold text-blue-600 hover:text-blue-700 mb-2"
-                >
-                  {showStackTrace ? 'Hide' : 'Show'} Stack Trace →
-                </button>
-                {showStackTrace && (
-                  <div className="bg-gray-900 dark:bg-black rounded p-3 text-xs font-mono text-green-400 overflow-x-auto">
-                    <pre>{log.stackTrace}</pre>
+            {/* Expanded Details */}
+            {isExpanded && (
+              <div className="mt-3 pt-3 border-t border-[var(--border-color)]">
+                {entry.raw && (
+                  <div className="mb-2">
+                    <div className="text-xs font-semibold text-[var(--text-secondary)] mb-1">Raw Log</div>
+                    <pre className="text-xs bg-[var(--background)] p-2 rounded overflow-x-auto font-mono">
+                      {entry.raw}
+                    </pre>
+                  </div>
+                )}
+                {entry.relatedMetrics && entry.relatedMetrics.length > 0 && (
+                  <div className="mb-2">
+                    <div className="text-xs font-semibold text-[var(--text-secondary)] mb-1">Related Metrics</div>
+                    <ul className="text-xs text-[var(--foreground)] space-y-1">
+                      {entry.relatedMetrics.map((metric, i) => (
+                        <li key={i}>
+                          {metric.metric}: {metric.value} at {metric.timestamp.toLocaleTimeString()}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {entry.relatedTraces && entry.relatedTraces.length > 0 && (
+                  <div>
+                    <div className="text-xs font-semibold text-[var(--text-secondary)] mb-1">Related Traces</div>
+                    <ul className="text-xs text-[var(--foreground)] space-y-1">
+                      {entry.relatedTraces.map((trace, i) => (
+                        <li key={i}>
+                          Trace {trace.traceId}: {trace.latency}ms at {trace.timestamp.toLocaleTimeString()}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>
             )}
+          </div>
 
-            {/* Flow Path */}
-            {log.flowPath && log.flowPath.length > 0 && (
-              <div>
-                <h4 className="text-xs font-semibold text-[var(--text-secondary)] mb-2">Flow Path:</h4>
-                <div className="text-xs">
-                  {log.flowPath.join(' → ')}
-                </div>
-              </div>
-            )}
-
-            {/* Related Context */}
-            <div>
-              <h4 className="text-xs font-semibold text-[var(--text-secondary)] mb-2">Related Context:</h4>
-              <div className="flex gap-4 text-xs">
-                {log.relatedAlerts !== undefined && (
-                  <button className="text-blue-600 hover:text-blue-700 hover:underline">
-                    Related Alerts: {log.relatedAlerts}
-                  </button>
-                )}
-                {log.relatedMetrics && (
-                  <button className="text-blue-600 hover:text-blue-700 hover:underline">
-                    View Metrics →
-                  </button>
-                )}
-                {log.relatedTraces && (
-                  <button className="text-blue-600 hover:text-blue-700 hover:underline">
-                    View Trace →
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {/* View Full Context Button */}
+          <div className="flex-shrink-0 flex items-start gap-2">
             <button
-              onClick={() => onViewFullContext?.(log)}
-              className="w-full px-4 py-2 bg-blue-600 text-white rounded text-sm font-medium hover:bg-blue-700 transition-colors"
+              onClick={copyToClipboard}
+              className="text-xs text-[var(--text-secondary)] hover:text-[var(--foreground)]"
+              title="Copy log"
             >
-              View Full Context →
+              📋
+            </button>
+            <button
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="text-xs text-[var(--text-secondary)] hover:text-[var(--foreground)]"
+            >
+              {isExpanded ? '▼' : '▶'}
             </button>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

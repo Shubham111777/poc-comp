@@ -318,7 +318,7 @@ export default function FlowDiagram({
               onClick={() => onComponentClick(component.id)}
             >
               <div
-                className="flow-component-box bg-white dark:bg-gray-800 border-2 rounded-lg cursor-pointer transition-all hover:shadow-xl"
+                className="flow-component-box bg-[var(--surface)] dark:bg-gray-800 border-2 rounded-lg cursor-pointer transition-all hover:shadow-xl"
                 style={{
                   width: component.clusterInfo?.isCluster ? '240px' : component.haInfo?.isHA ? '240px' : '200px',
                   minHeight: '100px',
@@ -362,7 +362,7 @@ export default function FlowDiagram({
 
                 {/* Component content */}
                 <div className="p-4 pt-6">
-                  <div className="font-bold text-sm mb-2 leading-tight text-gray-900 dark:text-gray-100">
+                  <div className="font-bold text-sm mb-2 leading-tight text-[var(--foreground)] dark:text-gray-100">
                     {component.name}
                     {component.isControlPlane && <span className="ml-1 text-purple-600">(Control)</span>}
                   </div>
@@ -415,7 +415,7 @@ export default function FlowDiagram({
                     <span className="text-xs text-gray-700 dark:text-gray-300 font-semibold">{component.layer}</span>
                   </div>
                   
-                  <div className="text-xs text-gray-600 dark:text-gray-400 font-medium mb-1">{component.zone}</div>
+                  <div className="text-xs text-[var(--foreground-secondary)] dark:text-gray-400 font-medium mb-1">{component.zone}</div>
                   
                   {/* Hostname */}
                   {component.hostname && (
@@ -445,10 +445,10 @@ export default function FlowDiagram({
       </div>
 
       {/* Zoom controls - moved to bottom left to avoid overlap with legend */}
-      <div className="absolute bottom-4 left-4 flex flex-col gap-2 bg-white dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-2 shadow-lg z-10">
+      <div className="absolute bottom-4 left-4 flex flex-col gap-2 bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-2 shadow-lg z-10">
         <button
           onClick={() => setZoom(prev => Math.min(2, prev * 1.2))}
-          className="px-3 py-1.5 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+          className="px-3 py-1.5 text-sm font-medium hover:bg-[var(--surface)] dark:hover:bg-gray-700 rounded transition-colors"
           title="Zoom in"
         >
           +
@@ -458,7 +458,7 @@ export default function FlowDiagram({
         </div>
         <button
           onClick={() => setZoom(prev => Math.max(0.5, prev * 0.8))}
-          className="px-3 py-1.5 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+          className="px-3 py-1.5 text-sm font-medium hover:bg-[var(--surface)] dark:hover:bg-gray-700 rounded transition-colors"
           title="Zoom out"
         >
           −
@@ -468,7 +468,7 @@ export default function FlowDiagram({
             setZoom(0.75);
             setPan({ x: 50, y: 50 });
           }}
-          className="px-3 py-1.5 text-xs font-medium hover:bg-gray-100 dark:hover:bg-gray-700 rounded border-t border-[var(--border-color)] mt-1 transition-colors"
+          className="px-3 py-1.5 text-xs font-medium hover:bg-[var(--surface)] dark:hover:bg-gray-700 rounded border-t border-[var(--border-color)] mt-1 transition-colors"
           title="Reset view"
         >
           Reset
@@ -476,7 +476,7 @@ export default function FlowDiagram({
       </div>
 
       {/* Legend - positioned top right to avoid overlap */}
-      <div className="absolute top-4 right-4 bg-white dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-3 shadow-lg z-10">
+      <div className="absolute top-4 right-4 bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-3 shadow-lg z-10">
         <div className="text-xs font-semibold mb-2 text-[var(--text-secondary)]">Health Status</div>
         <div className="grid grid-cols-2 gap-2 text-xs">
           <div className="flex items-center gap-2">

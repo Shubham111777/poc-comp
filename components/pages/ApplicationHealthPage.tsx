@@ -146,7 +146,7 @@ export default function ApplicationHealthPage() {
       case 'down':
         return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
       default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300';
+        return 'bg-[var(--surface)] text-gray-800 dark:bg-gray-800 dark:text-gray-300';
     }
   };
 
@@ -208,7 +208,7 @@ export default function ApplicationHealthPage() {
 
       {/* Summary Charts */}
       <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-white dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
+        <div className="bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
           <LineChart
             data={overallResponseTime}
             height={150}
@@ -217,7 +217,7 @@ export default function ApplicationHealthPage() {
             yAxisLabel="ms"
           />
         </div>
-        <div className="bg-white dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
+        <div className="bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
           <LineChart
             data={overallErrorRate}
             height={150}
@@ -226,7 +226,7 @@ export default function ApplicationHealthPage() {
             yAxisLabel="%"
           />
         </div>
-        <div className="bg-white dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
+        <div className="bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
           <LineChart
             data={overallThroughput}
             height={150}
@@ -238,7 +238,7 @@ export default function ApplicationHealthPage() {
       </div>
 
       {/* Health Heatmap */}
-      <div className="mb-6 bg-white dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4">
+      <div className="mb-6 bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4">
         <h2 className="text-sm font-semibold mb-4">Health Heatmap</h2>
         <div className="grid grid-cols-5 gap-2">
           {mockServices.map((service) => (
@@ -260,7 +260,7 @@ export default function ApplicationHealthPage() {
         {filteredServices.map((service) => (
           <div
             key={service.id}
-            className="bg-white dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-6"
+            className="bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-6"
           >
             <div className="flex items-start justify-between mb-4">
               <div>
@@ -272,7 +272,7 @@ export default function ApplicationHealthPage() {
                   <span className="px-2 py-1 rounded text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300">
                     {service.type}
                   </span>
-                  <span className="px-2 py-1 rounded text-xs bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300">
+                  <span className="px-2 py-1 rounded text-xs bg-[var(--surface)] dark:bg-gray-700 text-gray-800 dark:text-gray-300">
                     {service.zone}
                   </span>
                 </div>

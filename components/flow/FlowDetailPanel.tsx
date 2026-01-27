@@ -22,7 +22,7 @@ export default function FlowDetailPanel({
       <div className="p-6">
         <div className="mb-6">
           <h2 className="text-lg font-semibold mb-2">System Flow Overview</h2>
-          <div className="bg-gray-100 dark:bg-gray-800 rounded-lg p-4">
+          <div className="bg-[var(--surface)] rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm text-[var(--text-secondary)]">Flow Health Score</span>
               <span className={`text-2xl font-bold ${
@@ -80,7 +80,7 @@ export default function FlowDetailPanel({
       case 'down':
         return 'text-red-600 bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800';
       default:
-        return 'text-gray-600 bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700';
+        return 'text-[var(--foreground-secondary)] bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700';
     }
   };
 
@@ -185,7 +185,7 @@ export default function FlowDetailPanel({
                           pod.health === 'healthy' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
                           pod.health === 'degraded' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300' :
                           pod.health === 'down' ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300' :
-                          'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300'
+                          'bg-[var(--surface)] text-gray-800 dark:bg-gray-800 dark:text-gray-300'
                         }`}>
                           {pod.health}
                         </span>

@@ -93,7 +93,7 @@ export default function MessagingQueuesPage() {
       case 'down':
         return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
       default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300';
+        return 'bg-[var(--surface)] text-gray-800 dark:bg-gray-800 dark:text-gray-300';
     }
   };
 
@@ -113,7 +113,7 @@ export default function MessagingQueuesPage() {
             <div
               key={queue.id}
               onClick={() => setSelectedQueue(queue.id)}
-              className={`bg-white dark:bg-gray-800 border rounded-lg p-4 cursor-pointer transition-all ${
+              className={`bg-[var(--surface)] dark:bg-gray-800 border rounded-lg p-4 cursor-pointer transition-all ${
                 selectedQueue === queue.id
                   ? 'border-blue-500 ring-2 ring-blue-200 dark:ring-blue-800'
                   : 'border-[var(--border-color)] hover:border-blue-300'
@@ -180,7 +180,7 @@ export default function MessagingQueuesPage() {
             {/* Queue Depth Chart */}
             <div className="mb-6">
               <h3 className="text-sm font-semibold mb-3">Queue Depth Trend</h3>
-              <div className="bg-white dark:bg-gray-800 rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
+              <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
                 <LineChart
                   data={getQueueTrendData(selectedQueueData).queueDepth}
                   height={180}
@@ -194,7 +194,7 @@ export default function MessagingQueuesPage() {
             {/* Consumer Lag Chart */}
             <div className="mb-6">
               <h3 className="text-sm font-semibold mb-3">Consumer Lag Trend</h3>
-              <div className="bg-white dark:bg-gray-800 rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
+              <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
                 <LineChart
                   data={getQueueTrendData(selectedQueueData).consumerLag}
                   height={180}
@@ -237,7 +237,7 @@ export default function MessagingQueuesPage() {
             {/* Message Throughput */}
             <div>
               <h3 className="text-sm font-semibold mb-3">Message Throughput</h3>
-              <div className="bg-white dark:bg-gray-800 rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
+              <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
                 <LineChart
                   data={getQueueTrendData(selectedQueueData).throughput}
                   height={180}

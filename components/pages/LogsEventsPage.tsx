@@ -203,7 +203,7 @@ export default function LogsEventsPage() {
 
         {/* Charts Grid */}
         <div className="grid grid-cols-3 gap-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
+          <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
             <LineChart
               data={logVolumeData}
               height={150}
@@ -212,14 +212,14 @@ export default function LogsEventsPage() {
               yAxisLabel="Logs per minute"
             />
           </div>
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
+          <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
             <PieChart
               data={severityDistribution}
               size={150}
               title="Severity Distribution"
             />
           </div>
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
+          <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
             <BarChart
               data={componentLogVolume}
               height={150}
@@ -233,7 +233,7 @@ export default function LogsEventsPage() {
       <div className="flex-1 flex overflow-hidden">
         {/* Log Stream - 60% */}
         <div className="w-[60%] border-r border-[var(--border-color)] flex flex-col">
-          <div className="p-4 border-b border-[var(--border-color)] bg-white dark:bg-gray-800">
+          <div className="p-4 border-b border-[var(--border-color)] bg-[var(--surface)] dark:bg-gray-800">
             {/* Filters */}
             <div className="flex gap-4">
               <div>
@@ -278,28 +278,40 @@ export default function LogsEventsPage() {
           {/* Live Log Stream */}
           <div className="flex-1 overflow-y-auto p-4">
             <div className="space-y-3">
-              {filteredLogs.map((log) => (
-                <LogEntry
-                  key={log.id}
-                  log={log}
-                  onComponentClick={(component) => {
-                    setSelectedComponent(component);
-                    // In real app, would navigate to System Flow with component highlighted
-                  }}
-                  onCheckpointClick={(checkpointId) => {
-                    // In real app, would show checkpoint details
-                    console.log('Checkpoint clicked:', checkpointId);
-                  }}
-                  onRequestIdClick={(requestId) => {
-                    // In real app, would show trace view
-                    console.log('Request ID clicked:', requestId);
-                  }}
-                  onViewFullContext={(log) => {
-                    setFullContextLog(log);
-                    setSelectedLog(log.id);
-                  }}
-                />
-              ))}
+              {filteredLogs.map((log) => {
+                // Map severity to level for LogEntry component
+                const severityToLevel: Record<string, 'ERROR' | 'WARN' | 'INFO' | 'DEBUG'> = {
+                  'error': 'ERROR',
+                  'warning': 'WARN',
+                  'info': 'INFO',
+                };
+                
+                const logEntry = {
+                  id: log.id,
+                  timestamp: log.timestamp,
+                  level: severityToLevel[log.severity] || 'INFO' as const,
+                  component: log.component,
+                  message: log.message,
+                  raw: log.stackTrace,
+                  relatedTraces: log.relatedTraces ? [{
+                    traceId: log.relatedTraces.traceId,
+                    timestamp: log.timestamp,
+                    latency: log.relatedMetrics?.latency || 0,
+                  }] : undefined,
+                  relatedMetrics: log.relatedMetrics ? [{
+                    metric: 'Latency',
+                    timestamp: log.timestamp,
+                    value: log.relatedMetrics.latency || 0,
+                  }] : undefined,
+                };
+                
+                return (
+                  <LogEntry
+                    key={log.id}
+                    entry={logEntry}
+                  />
+                );
+              })}
             </div>
           </div>
         </div>
@@ -340,7 +352,7 @@ export default function LogsEventsPage() {
                   {/* Structured Fields Tab */}
                   <div>
                     <h3 className="text-sm font-semibold mb-3">Structured Fields</h3>
-                    <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)]">
+                    <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)]">
                       <pre className="text-xs font-mono overflow-x-auto">
                         {JSON.stringify(
                           {
@@ -364,7 +376,7 @@ export default function LogsEventsPage() {
                   {selectedLogData.relatedMetrics && (
                     <div>
                       <h3 className="text-sm font-semibold mb-3">Related Metrics</h3>
-                      <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
+                      <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
                         <LineChart
                           data={errorRateData}
                           height={150}
@@ -407,7 +419,7 @@ export default function LogsEventsPage() {
                   {selectedLogData.requestId && (
                     <div>
                       <div className="text-xs text-[var(--text-secondary)] mb-1">Request ID</div>
-                      <div className="text-sm font-mono bg-white dark:bg-gray-800 rounded p-3 border border-[var(--border-color)]">
+                      <div className="text-sm font-mono bg-[var(--surface)] dark:bg-gray-800 rounded p-3 border border-[var(--border-color)]">
                         {selectedLogData.requestId}
                       </div>
                     </div>
@@ -431,7 +443,7 @@ export default function LogsEventsPage() {
                   {/* Error Rate Chart */}
                   <div>
                     <h3 className="text-sm font-semibold mb-2">Error Rate Trend</h3>
-                    <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
+                    <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
                       <LineChart
                         data={errorRateData}
                         height={120}
