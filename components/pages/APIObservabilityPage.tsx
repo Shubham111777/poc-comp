@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { 
   GlobalAPIHealthScore, 
   RealTimeImpactSummary, 
@@ -10,6 +11,7 @@ import {
   DependencyContribution,
   APIInventoryItem
 } from '@/types/apiObservability';
+import { LogEntry, LogLevel } from '@/types/logs';
 import LineChart from '@/components/charts/LineChart';
 
 // ==================== MOCK DATA GENERATORS ====================
@@ -234,6 +236,47 @@ const generateErrorRateData = (baseValue: number) => {
   return dataPoints;
 };
 
+// Generate API-related logs for RTA section
+const generateAPILogs = (): LogEntry[] => {
+  const logs: LogEntry[] = [];
+  const now = new Date();
+  const services = ['user-service', 'order-service', 'payment-service', 'auth-service'];
+  const endpoints = ['/api/v1/users', '/api/v1/orders', '/api/v1/payments', '/api/v1/auth/login'];
+  const servers = ['api-server-01', 'api-server-02', 'api-server-03'];
+  
+  const logMessages = [
+    { level: 'ERROR' as LogLevel, message: 'Database connection pool exhausted - retrying...' },
+    { level: 'ERROR' as LogLevel, message: 'External API timeout after 5s - /api/v1/payments' },
+    { level: 'WARN' as LogLevel, message: 'High latency detected: P95 = 250ms for /api/v1/users' },
+    { level: 'INFO' as LogLevel, message: 'Request processed successfully - traceId: abc123' },
+    { level: 'ERROR' as LogLevel, message: 'Validation failed: Invalid request payload' },
+    { level: 'WARN' as LogLevel, message: 'Rate limit approaching: 90% of quota used' },
+    { level: 'INFO' as LogLevel, message: 'Cache hit rate: 85% - performance optimal' },
+    { level: 'ERROR' as LogLevel, message: 'Authentication failed: Invalid token' },
+  ];
+
+  for (let i = 0; i < 8; i++) {
+    const timestamp = new Date(now.getTime() - (7 - i) * 2 * 60000); // 2 minute intervals
+    const logMsg = logMessages[i];
+    const service = services[Math.floor(Math.random() * services.length)];
+    const endpoint = endpoints[Math.floor(Math.random() * endpoints.length)];
+    const server = servers[Math.floor(Math.random() * servers.length)];
+    const traceId = `trace-${Math.random().toString(36).substr(2, 9)}`;
+
+    logs.push({
+      id: `api-log-${i}`,
+      timestamp,
+      level: logMsg.level,
+      component: service,
+      host: server,
+      message: logMsg.message,
+      raw: `[${timestamp.toISOString()}] ${logMsg.level} ${service}: ${logMsg.message} | endpoint=${endpoint} | traceId=${traceId}`,
+    });
+  }
+
+  return logs;
+};
+
 // ==================== DEFAULT VALUES ====================
 
 const defaultHealthScore: GlobalAPIHealthScore = {
@@ -266,6 +309,8 @@ const defaultSLASummary: SLASummary = {
 // ==================== MAIN COMPONENT ====================
 
 export default function APIObservabilityPage() {
+  const router = useRouter();
+  
   // Overview State
   const [healthScore, setHealthScore] = useState<GlobalAPIHealthScore>(defaultHealthScore);
   const [impactSummary, setImpactSummary] = useState<RealTimeImpactSummary>(defaultImpactSummary);
@@ -276,6 +321,15 @@ export default function APIObservabilityPage() {
   const [errorGroups, setErrorGroups] = useState<ErrorGroup[]>([]);
   const [selectedEndpoint, setSelectedEndpoint] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<'impact' | 'latency' | 'error'>('impact');
+
+  // RTA State
+  const [rtaLogs, setRtaLogs] = useState<LogEntry[]>([]);
+  const [streamingMetrics, setStreamingMetrics] = useState({
+    requestsProcessed: 0,
+    anomaliesDetected: 0,
+    baselineUpdates: 0,
+    lastUpdate: new Date(),
+  });
 
   // API List State
   const [inventory, setInventory] = useState<APIInventoryItem[]>([]);
@@ -289,6 +343,13 @@ export default function APIObservabilityPage() {
     setHotspots(generateHotspots());
     setErrorGroups(generateErrorGroups());
     setInventory(generateInventory());
+    setRtaLogs(generateAPILogs());
+    setStreamingMetrics({
+      requestsProcessed: Math.round(45000 + Math.random() * 5000),
+      anomaliesDetected: Math.round(Math.random() * 5),
+      baselineUpdates: Math.round(Math.random() * 3),
+      lastUpdate: new Date(),
+    });
 
     // Update every 5 seconds
     const interval = setInterval(() => {
@@ -297,6 +358,13 @@ export default function APIObservabilityPage() {
       setSlaSummary(generateSLASummary());
       setHotspots(generateHotspots());
       setErrorGroups(generateErrorGroups());
+      setRtaLogs(generateAPILogs());
+      setStreamingMetrics({
+        requestsProcessed: Math.round(45000 + Math.random() * 5000),
+        anomaliesDetected: Math.round(Math.random() * 5),
+        baselineUpdates: Math.round(Math.random() * 3),
+        lastUpdate: new Date(),
+      });
     }, 5000);
 
     return () => clearInterval(interval);
@@ -391,6 +459,30 @@ export default function APIObservabilityPage() {
       default:
         return 'text-gray-600';
     }
+  };
+
+  const getLogLevelColor = (level: LogLevel) => {
+    switch (level) {
+      case 'ERROR':
+        return 'text-red-600';
+      case 'WARN':
+        return 'text-yellow-600';
+      case 'INFO':
+        return 'text-blue-600';
+      case 'DEBUG':
+        return 'text-gray-600';
+      default:
+        return 'text-gray-600';
+    }
+  };
+
+  const handleViewLogs = () => {
+    const params = new URLSearchParams();
+    params.set('component', 'api');
+    params.set('severity', 'ERROR,WARN');
+    params.set('timeRange', '1h');
+    params.set('keyword', 'api');
+    router.push(`/logs?${params.toString()}`);
   };
 
   return (
@@ -774,6 +866,205 @@ export default function APIObservabilityPage() {
               title="Error Rate"
               yAxisLabel="%"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== SECTION 2.5: REAL-TIME ANALYTICS (RTA) ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">Real-Time Analytics (RTA)</h2>
+          <p className="text-sm text-[var(--text-secondary)] mt-1">
+            Streaming request ingestion, rolling percentile computation, live anomaly detection, and live impact calculation
+          </p>
+        </div>
+
+        {/* RTA Overview */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
+          <h3 className="text-lg font-semibold mb-4">What is RTA?</h3>
+          <div className="space-y-3 text-sm text-[var(--text-secondary)]">
+            <p>
+              <strong className="text-[var(--foreground)]">Real-Time Analytics (RTA)</strong> processes API requests in real-time streams, 
+              not batches. This enables near-instantaneous detection of issues and anomalies.
+            </p>
+            <div className="grid grid-cols-2 gap-4 mt-4">
+              <div>
+                <div className="font-semibold text-[var(--foreground)] mb-2">Key Features:</div>
+                <ul className="list-disc list-inside space-y-1 text-xs">
+                  <li>Streaming request ingestion (no batching delays)</li>
+                  <li>Rolling percentile computation (P50, P95, P99)</li>
+                  <li>Live anomaly detection (baseline-aware)</li>
+                  <li>Live impact calculation (% affected requests)</li>
+                  <li>Time-of-day and day-of-week aware baselines</li>
+                </ul>
+              </div>
+              <div>
+                <div className="font-semibold text-[var(--foreground)] mb-2">Processing Windows:</div>
+                <ul className="list-disc list-inside space-y-1 text-xs">
+                  <li><strong>1-minute window:</strong> Real-time metrics</li>
+                  <li><strong>5-minute window:</strong> Short-term trends</li>
+                  <li><strong>1-hour window:</strong> Medium-term patterns</li>
+                  <li><strong>24-hour window:</strong> Daily baselines</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Streaming Metrics */}
+        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+          <h3 className="text-lg font-semibold mb-4">Streaming Metrics (Last Minute)</h3>
+          <div className="grid grid-cols-4 gap-6">
+            <div>
+              <div className="text-xs text-[var(--text-secondary)] mb-2">Requests Processed</div>
+              <div className="text-3xl font-bold">{streamingMetrics.requestsProcessed.toLocaleString()}</div>
+              <div className="text-xs text-green-600 mt-1">↑ Streaming</div>
+            </div>
+            <div>
+              <div className="text-xs text-[var(--text-secondary)] mb-2">Anomalies Detected</div>
+              <div className={`text-3xl font-bold ${
+                streamingMetrics.anomaliesDetected > 3 ? 'text-red-600' : 
+                streamingMetrics.anomaliesDetected > 0 ? 'text-yellow-600' : 
+                'text-green-600'
+              }`}>
+                {streamingMetrics.anomaliesDetected}
+              </div>
+              <div className="text-xs text-[var(--text-secondary)] mt-1">Baseline deviations</div>
+            </div>
+            <div>
+              <div className="text-xs text-[var(--text-secondary)] mb-2">Baseline Updates</div>
+              <div className="text-3xl font-bold text-blue-600">{streamingMetrics.baselineUpdates}</div>
+              <div className="text-xs text-[var(--text-secondary)] mt-1">Learning patterns</div>
+            </div>
+            <div>
+              <div className="text-xs text-[var(--text-secondary)] mb-2">Last Update</div>
+              <div className="text-lg font-semibold">{streamingMetrics.lastUpdate.toLocaleTimeString()}</div>
+              <div className="text-xs text-[var(--text-secondary)] mt-1">Real-time sync</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Anomaly Detection Status */}
+        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+          <h3 className="text-lg font-semibold mb-4">Anomaly Detection Status</h3>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded">
+              <div>
+                <div className="font-semibold text-sm">Baseline Learning: Active</div>
+                <div className="text-xs text-[var(--text-secondary)] mt-1">
+                  Learning normal patterns for time-of-day and day-of-week variations
+                </div>
+              </div>
+              <div className="text-green-600 font-semibold">✓ Healthy</div>
+            </div>
+            <div className="flex items-center justify-between p-3 bg-yellow-50 border border-yellow-200 rounded">
+              <div>
+                <div className="font-semibold text-sm">Latency Anomaly: Detected</div>
+                <div className="text-xs text-[var(--text-secondary)] mt-1">
+                  /api/v1/users showing +15% deviation from baseline (P95: 185ms vs baseline: 160ms)
+                </div>
+              </div>
+              <div className="text-yellow-600 font-semibold">⚠ Warning</div>
+            </div>
+            <div className="flex items-center justify-between p-3 bg-red-50 border border-red-200 rounded">
+              <div>
+                <div className="font-semibold text-sm">Error Rate Spike: Detected</div>
+                <div className="text-xs text-[var(--text-secondary)] mt-1">
+                  /api/v1/orders showing +8.2% error rate (current: 2.8% vs baseline: 0.3%)
+                </div>
+              </div>
+              <div className="text-red-600 font-semibold">✗ Critical</div>
+            </div>
+          </div>
+        </div>
+
+        {/* RTA Logs Preview */}
+        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-lg font-semibold">API Logs Preview (Real-Time Stream)</h3>
+              <p className="text-xs text-[var(--text-secondary)] mt-1">
+                Last 8 log entries from API services - filtered by API-related components
+              </p>
+            </div>
+            <button
+              onClick={handleViewLogs}
+              className="px-4 py-2 bg-blue-600 text-white rounded text-sm font-medium hover:bg-blue-700 transition-colors"
+            >
+              View Full Logs →
+            </button>
+          </div>
+          
+          <div className="space-y-2 font-mono text-xs">
+            {rtaLogs.map((log, idx) => (
+              <div key={idx} className="flex items-start gap-4 p-3 rounded hover:bg-gray-50 border border-[var(--border-color)]">
+                <div className="text-xs text-[var(--text-secondary)] min-w-[140px]">
+                  {log.timestamp.toLocaleTimeString()}
+                </div>
+                <div className={`font-semibold min-w-[60px] ${getLogLevelColor(log.level)}`}>
+                  {log.level}
+                </div>
+                <div className="text-[var(--text-secondary)] min-w-[120px]">
+                  {log.component}
+                </div>
+                <div className="flex-1 text-[var(--foreground)]">
+                  {log.message}
+                </div>
+                {log.host && (
+                  <div className="text-xs text-[var(--text-secondary)] min-w-[100px]">
+                    {log.host}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+          
+          <div className="mt-4 text-xs text-[var(--text-secondary)] text-center">
+            Showing {rtaLogs.length} of {streamingMetrics.requestsProcessed.toLocaleString()} processed requests
+            <span className="ml-2 text-green-600">● Live</span>
+          </div>
+        </div>
+
+        {/* RTA Technical Details */}
+        <div className="bg-gray-50 border border-[var(--border-color)] rounded-lg p-6">
+          <h3 className="text-lg font-semibold mb-4">RTA Technical Details</h3>
+          <div className="grid grid-cols-2 gap-6 text-sm">
+            <div>
+              <div className="font-semibold mb-2">Streaming Architecture:</div>
+              <ul className="list-disc list-inside space-y-1 text-xs text-[var(--text-secondary)]">
+                <li>Kafka/Event Streams for request ingestion</li>
+                <li>Flink/Spark Streaming for real-time processing</li>
+                <li>Redis for rolling window aggregations</li>
+                <li>InfluxDB/TimescaleDB for time-series storage</li>
+              </ul>
+            </div>
+            <div>
+              <div className="font-semibold mb-2">Baseline Learning:</div>
+              <ul className="list-disc list-inside space-y-1 text-xs text-[var(--text-secondary)]">
+                <li>Minimum 7 days of data for baseline</li>
+                <li>Hour-of-day patterns (24-hour cycle)</li>
+                <li>Day-of-week patterns (7-day cycle)</li>
+                <li>Exponential moving average for adaptation</li>
+              </ul>
+            </div>
+            <div>
+              <div className="font-semibold mb-2">Anomaly Detection:</div>
+              <ul className="list-disc list-inside space-y-1 text-xs text-[var(--text-secondary)]">
+                <li>Statistical deviation: ±20% from baseline</li>
+                <li>Z-score analysis for outliers</li>
+                <li>Traffic-weighted anomaly scoring</li>
+                <li>Multi-metric correlation (latency + errors)</li>
+              </ul>
+            </div>
+            <div>
+              <div className="font-semibold mb-2">Performance:</div>
+              <ul className="list-disc list-inside space-y-1 text-xs text-[var(--text-secondary)]">
+                <li>Sub-second latency for metrics</li>
+                <li>Handles millions of requests/minute</li>
+                <li>99.9% uptime SLA for RTA pipeline</li>
+                <li>Auto-scaling based on traffic volume</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
