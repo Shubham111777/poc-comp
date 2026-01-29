@@ -62,7 +62,7 @@ export default function MetricsSnapshot({ data }: MetricsSnapshotProps) {
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-semibold text-[var(--foreground)]">{metric.metric} Utilization</h3>
                 <div className={`text-lg font-bold ${
-                  isAboveThreshold ? 'text-red-600 dark:text-red-400' : 'text-[var(--foreground)]'
+                  isAboveThreshold ? 'text-red-600' : 'text-[var(--foreground)]'
                 }`}>
                   {metric.currentValue}%
                 </div>
@@ -78,7 +78,7 @@ export default function MetricsSnapshot({ data }: MetricsSnapshotProps) {
               </div>
 
               <div className={`text-sm ${
-                metric.serversAboveThreshold > 0 ? 'text-red-600 dark:text-red-400' : 'text-[var(--text-secondary)]'
+                metric.serversAboveThreshold > 0 ? 'text-red-600' : 'text-[var(--text-secondary)]'
               }`}>
                 {metric.serversAboveThreshold} servers above {metric.threshold}% threshold
               </div>

@@ -140,13 +140,13 @@ export default function ApplicationHealthPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'healthy':
-        return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
+        return 'bg-green-100 text-green-800';
       case 'degraded':
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300';
+        return 'bg-yellow-100 text-yellow-800';
       case 'down':
-        return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
+        return 'bg-red-100 text-red-800';
       default:
-        return 'bg-[var(--surface)] text-gray-800 dark:bg-gray-800 dark:text-gray-300';
+        return 'bg-[var(--surface)] text-gray-800';
     }
   };
 
@@ -208,7 +208,7 @@ export default function ApplicationHealthPage() {
 
       {/* Summary Charts */}
       <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
+        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
           <LineChart
             data={overallResponseTime}
             height={150}
@@ -217,7 +217,7 @@ export default function ApplicationHealthPage() {
             yAxisLabel="ms"
           />
         </div>
-        <div className="bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
+        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
           <LineChart
             data={overallErrorRate}
             height={150}
@@ -226,7 +226,7 @@ export default function ApplicationHealthPage() {
             yAxisLabel="%"
           />
         </div>
-        <div className="bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
+        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
           <LineChart
             data={overallThroughput}
             height={150}
@@ -238,7 +238,7 @@ export default function ApplicationHealthPage() {
       </div>
 
       {/* Health Heatmap */}
-      <div className="mb-6 bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-4">
+      <div className="mb-6 bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4">
         <h2 className="text-sm font-semibold mb-4">Health Heatmap</h2>
         <div className="grid grid-cols-5 gap-2">
           {mockServices.map((service) => (
@@ -260,7 +260,7 @@ export default function ApplicationHealthPage() {
         {filteredServices.map((service) => (
           <div
             key={service.id}
-            className="bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-6"
+            className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6"
           >
             <div className="flex items-start justify-between mb-4">
               <div>
@@ -269,10 +269,10 @@ export default function ApplicationHealthPage() {
                   <span className={`px-2 py-1 rounded text-xs font-medium ${getStatusColor(service.status)}`}>
                     {service.status.toUpperCase()}
                   </span>
-                  <span className="px-2 py-1 rounded text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300">
+                  <span className="px-2 py-1 rounded text-xs bg-blue-100 text-blue-800">
                     {service.type}
                   </span>
-                  <span className="px-2 py-1 rounded text-xs bg-[var(--surface)] dark:bg-gray-700 text-gray-800 dark:text-gray-300">
+                  <span className="px-2 py-1 rounded text-xs bg-[var(--surface)] text-gray-800">
                     {service.zone}
                   </span>
                 </div>
@@ -384,10 +384,10 @@ export default function ApplicationHealthPage() {
             <div className="mt-4 pt-4 border-t border-[var(--border-color)]">
               <div className="text-xs text-[var(--text-secondary)] mb-2">Downstream Impact</div>
               <div className="flex gap-2">
-                <span className="px-2 py-1 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-300 rounded text-xs">
+                <span className="px-2 py-1 bg-yellow-50 text-yellow-800 rounded text-xs">
                   Message Queue
                 </span>
-                <span className="px-2 py-1 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-300 rounded text-xs">
+                <span className="px-2 py-1 bg-yellow-50 text-yellow-800 rounded text-xs">
                   Backend Services
                 </span>
               </div>

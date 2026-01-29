@@ -63,7 +63,7 @@ export default function ServerDetailTabs({
               onClick={() => handleTabChange(tab.id)}
               className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                 activeTab === tab.id
-                  ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                  ? 'border-blue-600 text-blue-600'
                   : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--foreground)]'
               }`}
             >
@@ -116,7 +116,7 @@ function ImpactTab({ server }: { server: Server }) {
         <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Blast Radius</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {server.hostedServices && server.hostedServices.length > 0 && (
-            <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded">
+            <div className="p-4 bg-gray-50 rounded">
               <div className="text-sm text-[var(--text-secondary)] mb-1">Services</div>
               <div className="text-2xl font-bold">{server.hostedServices.length}</div>
               <div className="text-xs text-[var(--text-secondary)] mt-1">
@@ -126,7 +126,7 @@ function ImpactTab({ server }: { server: Server }) {
             </div>
           )}
           {server.hostedPods && server.hostedPods.length > 0 && (
-            <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded">
+            <div className="p-4 bg-gray-50 rounded">
               <div className="text-sm text-[var(--text-secondary)] mb-1">Pods</div>
               <div className="text-2xl font-bold">{server.hostedPods.length}</div>
             </div>
@@ -149,7 +149,7 @@ function ImpactTab({ server }: { server: Server }) {
                   Cluster: {server.linkedKubernetesNode.clusterName}
                 </div>
               </div>
-              <button className="text-blue-600 dark:text-blue-400 hover:underline">View Node →</button>
+              <button className="text-blue-600 hover:underline">View Node →</button>
             </div>
           </div>
         </div>
@@ -171,7 +171,7 @@ function ImpactTab({ server }: { server: Server }) {
                     <div className="font-medium text-[var(--foreground)]">{pod.podName}</div>
                     <div className="text-xs text-[var(--text-secondary)]">Namespace: {pod.namespace}</div>
                   </div>
-                  <button className="text-blue-600 dark:text-blue-400 hover:underline text-sm">View →</button>
+                  <button className="text-blue-600 hover:underline text-sm">View →</button>
                 </div>
               </div>
             ))}
@@ -223,10 +223,10 @@ function HealthTab({ healthDetails, server }: { healthDetails: ServerHealthDetai
                 key={index}
                 className={`p-4 rounded-lg border ${
                   detail.severity === 'CRITICAL'
-                    ? 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800'
+                    ? 'bg-red-50 border-red-200'
                     : detail.severity === 'HIGH'
-                    ? 'bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800'
-                    : 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800'
+                    ? 'bg-orange-50 border-orange-200'
+                    : 'bg-yellow-50 border-yellow-200'
                 }`}
               >
                 <div className="flex items-start justify-between mb-2">
@@ -411,7 +411,7 @@ function TracesTab({ traces }: { traces: ServerTrace[] }) {
                 {trace.timestamp.toLocaleString()}
               </div>
               {Object.keys(trace.details).length > 0 && (
-                <div className="text-xs text-[var(--text-secondary)] font-mono bg-gray-50 dark:bg-gray-800 p-2 rounded mt-2">
+                <div className="text-xs text-[var(--text-secondary)] font-mono bg-gray-50 p-2 rounded mt-2">
                   {JSON.stringify(trace.details, null, 2)}
                 </div>
               )}

@@ -35,11 +35,11 @@ export default function RelatedAlertsView({ logId, alertCount }: RelatedAlertsVi
   const getSeverityColor = (severity: string) => {
     switch (severity) {
       case 'critical':
-        return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300 border-red-200 dark:border-red-800';
+        return 'bg-red-100 text-red-800 border-red-200';
       case 'warning':
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300 border-yellow-200 dark:border-yellow-800';
+        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
       default:
-        return 'bg-[var(--surface)] text-gray-800 dark:bg-gray-800 dark:text-gray-300';
+        return 'bg-[var(--surface)] text-gray-800';
     }
   };
 
@@ -73,7 +73,7 @@ export default function RelatedAlertsView({ logId, alertCount }: RelatedAlertsVi
         {mockAlerts.map((alert) => (
           <div
             key={alert.id}
-            className="bg-gray-50 dark:bg-gray-900 rounded-lg p-3 border border-[var(--border-color)] cursor-pointer hover:border-blue-300 transition-colors"
+            className="bg-gray-50 rounded-lg p-3 border border-[var(--border-color)] cursor-pointer hover:border-blue-300 transition-colors"
             onClick={() => router.push(`/alerts?alertId=${alert.id}`)}
           >
             <div className="flex items-start justify-between mb-1">

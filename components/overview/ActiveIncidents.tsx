@@ -45,7 +45,7 @@ export default function ActiveIncidents({ data }: ActiveIncidentsProps) {
         {data.length > 3 && (
           <button
             onClick={() => router.push('/operations/incidents')}
-            className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-sm text-blue-600 hover:underline"
           >
             View All ({data.length})
           </button>
@@ -71,10 +71,10 @@ export default function ActiveIncidents({ data }: ActiveIncidentsProps) {
                       {incident.severity}
                     </span>
                     <span className={`text-xs px-2 py-0.5 rounded ${
-                      incident.status === 'ACKNOWLEDGED' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300' :
-                      incident.status === 'MITIGATED' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300' :
-                      incident.status === 'RESOLVED' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300' :
-                      'bg-[var(--surface)] text-gray-700 dark:text-gray-300'
+                      incident.status === 'ACKNOWLEDGED' ? 'bg-blue-100 text-blue-700' :
+                      incident.status === 'MITIGATED' ? 'bg-yellow-100 text-yellow-700' :
+                      incident.status === 'RESOLVED' ? 'bg-green-100 text-green-700' :
+                      'bg-[var(--surface)] text-gray-700'
                     }`}>
                       {incident.status}
                     </span>
@@ -97,7 +97,7 @@ export default function ActiveIncidents({ data }: ActiveIncidentsProps) {
                     <span>Team: {incident.ownership.assignedTeam}</span>
                     <span>On-call: {incident.ownership.onCallGroup}</span>
                     {incident.acknowledgement && (
-                      <span className="text-green-600 dark:text-green-400">
+                      <span className="text-green-600">
                         ✓ Acknowledged by {incident.acknowledgement.acknowledgedBy}
                       </span>
                     )}
@@ -106,7 +106,7 @@ export default function ActiveIncidents({ data }: ActiveIncidentsProps) {
                   <div className="flex items-center gap-4 text-xs text-[var(--text-secondary)]">
                     <span>Sources: {incident.sources.join(', ')}</span>
                     {incident.suppressed && (
-                      <span className="text-yellow-600 dark:text-yellow-400">🔕 Suppressed</span>
+                      <span className="text-yellow-600">🔕 Suppressed</span>
                     )}
                   </div>
                 </div>

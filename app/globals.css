@@ -1,51 +1,51 @@
 @import "tailwindcss";
 
-/* Dark Theme First - Enterprise Monitoring Platform */
+/* Light Theme - Enterprise Monitoring Platform */
 :root {
-  /* Background Hierarchy - Layered Dark Surfaces - Enhanced Contrast */
-  --background: #0d0d0d; /* App background - slightly lighter for better contrast */
-  --surface: #161616; /* Cards / panels - better contrast */
-  --surface-elevated: #1f1f1f; /* Hover panels, modals - more visible */
-  --surface-highest: #2a2a2a; /* Highest contrast for modals */
+  /* Background Hierarchy - Layered Light Surfaces */
+  --background: #ffffff; /* App background - white */
+  --surface: #ffffff; /* Cards / panels - white */
+  --surface-elevated: #f9fafb; /* Hover panels, modals */
+  --surface-highest: #f3f4f6; /* Highest contrast for modals */
   
-  /* Text Hierarchy - Enhanced Readability */
-  --foreground: #f0f0f0; /* Primary text - brighter for better readability */
-  --foreground-secondary: #b0b0b0; /* Secondary text - more visible */
-  --foreground-disabled: #606060; /* Disabled text - better contrast */
-  --foreground-heading: #ffffff; /* Headings - pure white for emphasis */
+  /* Text Hierarchy */
+  --foreground: #111827; /* Primary text - dark gray */
+  --foreground-secondary: #6b7280; /* Secondary text */
+  --foreground-disabled: #9ca3af; /* Disabled text */
+  --foreground-heading: #111827; /* Headings - dark */
   
-  /* Sidebar & Header - Enhanced */
-  --sidebar-bg: #121212; /* Dark, matte background */
-  --sidebar-hover: #242424; /* Hover state - more visible */
-  --sidebar-active: #2d2d2d; /* Active item - clearly highlighted */
-  --header-bg: #161616; /* Better contrast from body */
+  /* Sidebar & Header */
+  --sidebar-bg: #f9fafb; /* Light gray background */
+  --sidebar-hover: #e5e7eb; /* Hover state */
+  --sidebar-active: #d1d5db; /* Active item */
+  --header-bg: #ffffff; /* White header */
   
-  /* Borders & Separators - Enhanced Visibility */
-  --border-color: #2d2d2d; /* More visible borders */
-  --border-color-strong: #3a3a3a; /* Strong section separators */
+  /* Borders & Separators */
+  --border-color: #e5e7eb; /* Light borders */
+  --border-color-strong: #d1d5db; /* Strong section separators */
   
-  /* Status Colors - Semantic & Consistent - Enhanced for Dark Theme */
-  --status-healthy: #10b981; /* Brighter green for better visibility */
+  /* Status Colors - Semantic & Consistent */
+  --status-healthy: #10b981; /* Green */
   --status-degraded: #f59e0b; /* Amber / yellow */
   --status-critical: #ef4444; /* Red */
   --status-maintenance: #3b82f6; /* Blue */
   --status-unknown: #6b7280; /* Neutral gray */
   
-  /* Chart Colors - Dark Mode Optimized */
-  --chart-cpu: #f59e0b; /* Soft orange / yellow */
+  /* Chart Colors - Light Mode Optimized */
+  --chart-cpu: #f59e0b; /* Orange / yellow */
   --chart-memory: #3b82f6; /* Blue */
   --chart-disk: #a855f7; /* Purple */
   --chart-network: #14b8a6; /* Teal */
-  --chart-grid: #1f1f1f; /* Subtle grid lines */
-  --chart-axis: #525252; /* Muted axis labels */
+  --chart-grid: #e5e7eb; /* Subtle grid lines */
+  --chart-axis: #9ca3af; /* Muted axis labels */
   
   /* Log Level Colors */
   --log-error: #ef4444; /* Red */
   --log-warn: #f59e0b; /* Amber */
-  --log-info: #6b7280; /* Muted blue / gray */
-  --log-debug: #525252; /* Dim gray */
+  --log-info: #3b82f6; /* Blue */
+  --log-debug: #6b7280; /* Gray */
   
-  /* Legacy support (mapped to dark theme) */
+  /* Legacy support */
   --text-secondary: var(--foreground-secondary);
   --success: var(--status-healthy);
   --warning: var(--status-degraded);
@@ -54,7 +54,7 @@
   --unknown: var(--status-unknown);
 }
 
-/* Force dark theme - no light mode */
+/* Light theme */
 body {
   background: var(--background) !important;
   color: var(--foreground) !important;
@@ -67,9 +67,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Dark Theme Component Overrides */
+/* Light Theme Component Overrides */
 .bg-white {
-  background-color: var(--surface) !important;
+  background-color: #ffffff !important;
 }
 
 .text-gray-900,
@@ -123,12 +123,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #4a4a4a;
+  background: #d1d5db;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #5a5a5a;
+  background: #9ca3af;
 }
 
 /* Improve rendering quality for flow diagram */

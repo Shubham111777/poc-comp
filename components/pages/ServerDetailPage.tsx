@@ -186,11 +186,11 @@ export default function ServerDetailPage() {
   const getHealthColor = (health: string) => {
     switch (health) {
       case 'CRITICAL':
-        return 'text-red-600 dark:text-red-400';
+        return 'text-red-600';
       case 'DEGRADED':
-        return 'text-yellow-600 dark:text-yellow-400';
+        return 'text-yellow-600';
       default:
-        return 'text-green-600 dark:text-green-400';
+        return 'text-green-600';
     }
   };
 
@@ -228,7 +228,7 @@ export default function ServerDetailPage() {
                   Health: {server.health}
                 </span>
                 {server.downtime && (
-                  <span className="text-red-600 dark:text-red-400">
+                  <span className="text-red-600">
                     Down since {server.downtime.duration}
                   </span>
                 )}
@@ -241,8 +241,8 @@ export default function ServerDetailPage() {
           </div>
 
           {server.issueSummary && (
-            <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded">
-              <div className="text-sm font-medium text-red-800 dark:text-red-200">
+            <div className="p-4 bg-red-50 border border-red-200 rounded">
+              <div className="text-sm font-medium text-red-800">
                 {server.issueSummary}
               </div>
             </div>

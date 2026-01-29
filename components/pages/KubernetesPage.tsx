@@ -134,11 +134,11 @@ export default function KubernetesPage() {
             <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Cluster Health</h3>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-green-600 dark:text-green-400">Healthy</span>
+                <span className="text-green-600">Healthy</span>
                 <span className="text-xl font-bold">{summary.clusters.healthy}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-yellow-600 dark:text-yellow-400">Degraded</span>
+                <span className="text-yellow-600">Degraded</span>
                 <span className="text-xl font-bold">{summary.clusters.degraded}</span>
               </div>
               <div className="flex items-center justify-between">
@@ -157,13 +157,13 @@ export default function KubernetesPage() {
                 <span className="text-xl font-bold">{summary.nodes.total}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-orange-600 dark:text-orange-400">Under Pressure</span>
+                <span className="text-orange-600">Under Pressure</span>
                 <span className="text-xl font-bold">
                   {summary.nodes.underPressure.cpu + summary.nodes.underPressure.memory + summary.nodes.underPressure.disk}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-red-600 dark:text-red-400">NotReady</span>
+                <span className="text-red-600">NotReady</span>
                 <span className="text-xl font-bold">{summary.nodes.notReady}</span>
               </div>
             </div>
@@ -178,11 +178,11 @@ export default function KubernetesPage() {
                 <span className="text-xl font-bold">{summary.pods.total}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-red-600 dark:text-red-400">CrashLoopBackOff</span>
+                <span className="text-red-600">CrashLoopBackOff</span>
                 <span className="text-xl font-bold">{summary.pods.crashLoopBackOff}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-yellow-600 dark:text-yellow-400">High Restarts</span>
+                <span className="text-yellow-600">High Restarts</span>
                 <span className="text-xl font-bold">{summary.pods.highRestartCount}</span>
               </div>
             </div>
@@ -217,8 +217,8 @@ export default function KubernetesPage() {
                       <h3 className="text-lg font-semibold text-[var(--foreground)]">{cluster.name}</h3>
                       <span className={`w-3 h-3 rounded-full ${getHealthColor(cluster.health)}`}></span>
                       <span className={`text-sm px-2 py-1 rounded ${
-                        cluster.health === 'DEGRADED' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300' :
-                        'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
+                        cluster.health === 'DEGRADED' ? 'bg-yellow-100 text-yellow-700' :
+                        'bg-green-100 text-green-700'
                       }`}>
                         {cluster.health}
                       </span>
@@ -241,7 +241,7 @@ export default function KubernetesPage() {
                       </span>
                     </div>
                   </div>
-                  <button className="text-blue-600 dark:text-blue-400 hover:underline">
+                  <button className="text-blue-600 hover:underline">
                     View Details →
                   </button>
                 </div>

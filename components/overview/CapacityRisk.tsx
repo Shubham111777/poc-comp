@@ -15,11 +15,11 @@ export default function CapacityRisk({ data }: CapacityRiskProps) {
     if (!riskLevel) return 'text-[var(--foreground-secondary)]';
     switch (riskLevel) {
       case 'HIGH':
-        return 'text-red-600 dark:text-red-400';
+        return 'text-red-600';
       case 'MEDIUM':
-        return 'text-yellow-600 dark:text-yellow-400';
+        return 'text-yellow-600';
       case 'LOW':
-        return 'text-green-600 dark:text-green-400';
+        return 'text-green-600';
       default:
         return 'text-[var(--foreground-secondary)]';
     }
@@ -49,10 +49,10 @@ export default function CapacityRisk({ data }: CapacityRiskProps) {
         {/* Disk Exhaustion */}
         {data.diskExhaustion && (
           <div
-            className="cursor-pointer p-4 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors"
+            className="cursor-pointer p-4 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 transition-colors"
             onClick={() => router.push('/operations/capacity?risk=disk')}
           >
-            <div className="text-sm font-medium text-red-600 dark:text-red-400 mb-1">
+            <div className="text-sm font-medium text-red-600 mb-1">
               ⚠️ Disk Exhaustion Forecast
             </div>
             <div className="text-sm text-[var(--foreground)]">
@@ -66,10 +66,10 @@ export default function CapacityRisk({ data }: CapacityRiskProps) {
           <div
             className={`cursor-pointer p-4 rounded-lg border transition-colors ${
               data.memorySaturation.riskLevel === 'HIGH'
-                ? 'border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/30'
+                ? 'border-red-200 bg-red-50 hover:bg-red-100'
                 : data.memorySaturation.riskLevel === 'MEDIUM'
-                ? 'border-yellow-200 dark:border-yellow-800 bg-yellow-50 dark:bg-yellow-900/20 hover:bg-yellow-100 dark:hover:bg-yellow-900/30'
-                : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 hover:bg-[var(--surface)] dark:hover:bg-gray-700'
+                ? 'border-yellow-200 bg-yellow-50 hover:bg-yellow-100'
+                : 'border-gray-200 bg-gray-50 hover:bg-[var(--surface)]'
             }`}
             onClick={() => router.push('/operations/capacity?risk=memory')}
           >
@@ -87,10 +87,10 @@ export default function CapacityRisk({ data }: CapacityRiskProps) {
           <div
             className={`cursor-pointer p-4 rounded-lg border transition-colors ${
               data.cpuCapacity.riskLevel === 'HIGH'
-                ? 'border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/30'
+                ? 'border-red-200 bg-red-50 hover:bg-red-100'
                 : data.cpuCapacity.riskLevel === 'MEDIUM'
-                ? 'border-yellow-200 dark:border-yellow-800 bg-yellow-50 dark:bg-yellow-900/20 hover:bg-yellow-100 dark:hover:bg-yellow-900/30'
-                : 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 hover:bg-[var(--surface)] dark:hover:bg-gray-700'
+                ? 'border-yellow-200 bg-yellow-50 hover:bg-yellow-100'
+                : 'border-gray-200 bg-gray-50 hover:bg-[var(--surface)]'
             }`}
             onClick={() => router.push('/operations/capacity?risk=cpu')}
           >

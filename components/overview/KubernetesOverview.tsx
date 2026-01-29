@@ -86,8 +86,8 @@ export default function KubernetesOverview({ data }: KubernetesOverviewProps) {
               <div className="text-lg font-bold text-orange-600">{data.nodes.underPressure.disk}</div>
             </div>
             <div>
-              <div className="text-xs text-red-600 dark:text-red-400 mb-1">NotReady</div>
-              <div className="text-lg font-bold text-red-600 dark:text-red-400">{data.nodes.notReady}</div>
+              <div className="text-xs text-red-600 mb-1">NotReady</div>
+              <div className="text-lg font-bold text-red-600">{data.nodes.notReady}</div>
             </div>
           </div>
         </div>
@@ -113,12 +113,12 @@ export default function KubernetesOverview({ data }: KubernetesOverviewProps) {
           </div>
           <div className="flex gap-4">
             <div className="flex-1">
-              <div className="text-xs text-red-600 dark:text-red-400 mb-1">CrashLoopBackOff</div>
-              <div className="text-xl font-bold text-red-600 dark:text-red-400">{data.pods.crashLoopBackOff}</div>
+              <div className="text-xs text-red-600 mb-1">CrashLoopBackOff</div>
+              <div className="text-xl font-bold text-red-600">{data.pods.crashLoopBackOff}</div>
             </div>
             <div className="flex-1">
-              <div className="text-xs text-yellow-600 dark:text-yellow-400 mb-1">High Restarts</div>
-              <div className="text-xl font-bold text-yellow-600 dark:text-yellow-400">{data.pods.highRestartCount}</div>
+              <div className="text-xs text-yellow-600 mb-1">High Restarts</div>
+              <div className="text-xl font-bold text-yellow-600">{data.pods.highRestartCount}</div>
             </div>
           </div>
         </div>

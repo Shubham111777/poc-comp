@@ -57,7 +57,7 @@ export default function RecentChanges({ data }: RecentChangesProps) {
         </div>
         <button
           onClick={() => router.push('/operations/changes')}
-          className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+          className="text-sm text-blue-600 hover:underline"
         >
           View All
         </button>
@@ -94,13 +94,13 @@ export default function RecentChanges({ data }: RecentChangesProps) {
                       </>
                     )}
                     <span>•</span>
-                    <span className={change.source === 'AUTOMATION' ? 'text-blue-600 dark:text-blue-400' : ''}>
+                    <span className={change.source === 'AUTOMATION' ? 'text-blue-600' : ''}>
                       {change.changedBy}
                     </span>
                     <span className={`px-1.5 py-0.5 rounded text-xs ${
                       change.source === 'AUTOMATION' 
-                        ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300' 
-                        : 'bg-[var(--surface)] text-gray-700 dark:text-gray-300'
+                        ? 'bg-blue-100 text-blue-700'
+                        : 'bg-[var(--surface)] text-gray-700'
                     }`}>
                       {change.source}
                     </span>

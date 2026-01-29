@@ -36,7 +36,7 @@ export default function LogEntry({ entry, keyword }: LogEntryProps) {
     const parts = text.split(new RegExp(`(${keyword})`, 'gi'));
     return parts.map((part, i) =>
       part.toLowerCase() === keyword.toLowerCase() ? (
-        <mark key={i} className="bg-yellow-200 dark:bg-yellow-900/50">{part}</mark>
+        <mark key={i} className="bg-yellow-200">{part}</mark>
       ) : (
         part
       )
@@ -111,7 +111,7 @@ export default function LogEntry({ entry, keyword }: LogEntryProps) {
                 {entry.relatedMetrics && entry.relatedMetrics.length > 0 && (
                   <button
                     onClick={handleViewMetrics}
-                    className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                    className="text-xs text-blue-600 hover:underline"
                   >
                     View Related Metrics
                   </button>
@@ -119,14 +119,14 @@ export default function LogEntry({ entry, keyword }: LogEntryProps) {
                 {entry.relatedTraces && entry.relatedTraces.length > 0 && (
                   <button
                     onClick={handleViewTraces}
-                    className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                    className="text-xs text-blue-600 hover:underline"
                   >
                     View Related Traces
                   </button>
                 )}
                 <button
                   onClick={handleViewSurroundingLogs}
-                  className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                  className="text-xs text-blue-600 hover:underline"
                 >
                   View Surrounding Logs (±5 min)
                 </button>

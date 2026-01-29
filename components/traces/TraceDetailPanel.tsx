@@ -82,7 +82,7 @@ export default function TraceDetailPanel({ trace, onClose }: TraceDetailPanelPro
                   <div className="w-32 text-xs text-[var(--foreground)] font-medium">
                     {span.name}
                   </div>
-                  <div className="flex-1 relative h-8 bg-gray-200 dark:bg-gray-700 rounded">
+                  <div className="flex-1 relative h-8 bg-gray-200 rounded">
                     <div
                       className={`h-full rounded ${
                         span.status === 'ERROR' ? 'bg-red-500' :
@@ -125,7 +125,7 @@ export default function TraceDetailPanel({ trace, onClose }: TraceDetailPanelPro
                     Start: {span.startTime.toLocaleTimeString()} | Duration: {span.duration}ms
                   </div>
                   {span.error && (
-                    <div className="text-xs text-red-600 dark:text-red-400 mt-1">
+                    <div className="text-xs text-red-600 mt-1">
                       Error: {span.error}
                     </div>
                   )}

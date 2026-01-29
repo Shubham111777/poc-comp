@@ -33,7 +33,7 @@ export default function FlowDetailPanel({
                 {flowHealthScore}
               </span>
             </div>
-            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+            <div className="w-full bg-gray-200 rounded-full h-2">
               <div
                 className={`h-2 rounded-full ${
                   flowHealthScore >= 90 ? 'bg-green-600' :
@@ -49,11 +49,11 @@ export default function FlowDetailPanel({
         {probableRootCause && (
           <div className="mb-6">
             <h3 className="text-sm font-semibold mb-2">Probable Root Cause</h3>
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
-              <div className="font-medium text-red-900 dark:text-red-100 mb-1">
+            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+              <div className="font-medium text-red-900 mb-1">
                 {probableRootCause.name}
               </div>
-              <div className="text-xs text-red-700 dark:text-red-300 mb-2">
+              <div className="text-xs text-red-700 mb-2">
                 {probableRootCause.checkpointId} • {probableRootCause.layer}
               </div>
               <div className="flex items-center gap-2">
@@ -74,13 +74,13 @@ export default function FlowDetailPanel({
   const getHealthColor = (health: HealthStatus) => {
     switch (health) {
       case 'healthy':
-        return 'text-green-600 bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800';
+        return 'text-green-600 bg-green-50 border-green-200';
       case 'degraded':
-        return 'text-yellow-600 bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800';
+        return 'text-yellow-600 bg-yellow-50 border-yellow-200';
       case 'down':
-        return 'text-red-600 bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800';
+        return 'text-red-600 bg-red-50 border-red-200';
       default:
-        return 'text-[var(--foreground-secondary)] bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700';
+        return 'text-[var(--foreground-secondary)] bg-gray-50 border-gray-200';
     }
   };
 
@@ -116,7 +116,7 @@ export default function FlowDetailPanel({
           <span className={`px-2 py-1 rounded text-xs font-medium border ${getHealthColor(component.health)}`}>
             {getHealthBadge(component.health)}
           </span>
-          <span className="px-2 py-1 rounded text-xs bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+          <span className="px-2 py-1 rounded text-xs bg-blue-100 text-blue-700 border border-blue-200">
             {component.checkpointId}
           </span>
         </div>
@@ -163,7 +163,7 @@ export default function FlowDetailPanel({
         {component.clusterInfo?.isCluster && (
           <div className="mb-6">
             <h3 className="text-sm font-semibold mb-3">Cluster Information</h3>
-            <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-4 border border-[var(--border-color)]">
+            <div className="bg-gray-50 rounded-lg p-4 border border-[var(--border-color)]">
               <div className="grid grid-cols-2 gap-4 mb-3">
                 <div>
                   <div className="text-xs text-[var(--text-secondary)] mb-1">Total Instances</div>
@@ -182,10 +182,10 @@ export default function FlowDetailPanel({
                       <div key={pod.id} className="flex items-center justify-between text-xs">
                         <span>{pod.name}</span>
                         <span className={`px-2 py-0.5 rounded text-xs ${
-                          pod.health === 'healthy' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
-                          pod.health === 'degraded' ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300' :
-                          pod.health === 'down' ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300' :
-                          'bg-[var(--surface)] text-gray-800 dark:bg-gray-800 dark:text-gray-300'
+                          pod.health === 'healthy' ? 'bg-green-100 text-green-800' :
+                          pod.health === 'degraded' ? 'bg-yellow-100 text-yellow-800' :
+                          pod.health === 'down' ? 'bg-red-100 text-red-800' :
+                          'bg-[var(--surface)] text-gray-800'
                         }`}>
                           {pod.health}
                         </span>
@@ -202,7 +202,7 @@ export default function FlowDetailPanel({
         {component.haInfo?.isHA && (
           <div className="mb-6">
             <h3 className="text-sm font-semibold mb-3">High Availability</h3>
-            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800">
+            <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
               <div className="space-y-2">
                 <div>
                   <div className="text-xs text-[var(--text-secondary)] mb-1">Virtual IP (VIP)</div>
@@ -221,7 +221,7 @@ export default function FlowDetailPanel({
         {component.certificateInfo?.hasTLS && (
           <div className="mb-6">
             <h3 className="text-sm font-semibold mb-3">Certificate & TLS</h3>
-            <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800">
+            <div className="bg-green-50 rounded-lg p-4 border border-green-200">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-[var(--text-secondary)]">TLS Termination:</span>
@@ -257,7 +257,7 @@ export default function FlowDetailPanel({
         {component.drInfo?.isDR && (
           <div className="mb-6">
             <h3 className="text-sm font-semibold mb-3">Disaster Recovery</h3>
-            <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4 border border-purple-200 dark:border-purple-800">
+            <div className="bg-purple-50 rounded-lg p-4 border border-purple-200">
               <div className="space-y-2">
                 <div>
                   <div className="text-xs text-[var(--text-secondary)] mb-1">Current Site</div>
@@ -281,8 +281,8 @@ export default function FlowDetailPanel({
         {/* Control Plane Indicator */}
         {component.isControlPlane && (
           <div className="mb-6">
-            <div className="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-3 border border-purple-200 dark:border-purple-800">
-              <div className="text-sm font-semibold text-purple-700 dark:text-purple-300">
+            <div className="bg-purple-50 rounded-lg p-3 border border-purple-200">
+              <div className="text-sm font-semibold text-purple-700">
                 Control Plane Component
               </div>
               <div className="text-xs text-[var(--text-secondary)] mt-1">
@@ -296,7 +296,7 @@ export default function FlowDetailPanel({
       <div className="mb-6">
         <h3 className="text-sm font-semibold mb-3">Golden Signals</h3>
         <div className="space-y-3">
-          <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
+          <div className="bg-gray-50 rounded-lg p-3">
             <div className="flex justify-between items-center mb-1">
               <span className="text-xs text-[var(--text-secondary)]">Latency</span>
               <span className="text-xs font-medium">
@@ -305,7 +305,7 @@ export default function FlowDetailPanel({
               </span>
             </div>
           </div>
-          <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
+          <div className="bg-gray-50 rounded-lg p-3">
             <div className="flex justify-between items-center mb-1">
               <span className="text-xs text-[var(--text-secondary)]">Traffic</span>
               <span className="text-xs font-medium">
@@ -314,7 +314,7 @@ export default function FlowDetailPanel({
               </span>
             </div>
           </div>
-          <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
+          <div className="bg-gray-50 rounded-lg p-3">
             <div className="flex justify-between items-center mb-1">
               <span className="text-xs text-[var(--text-secondary)]">Error Rate</span>
               <span className="text-xs font-medium">
@@ -323,7 +323,7 @@ export default function FlowDetailPanel({
               </span>
             </div>
           </div>
-          <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
+          <div className="bg-gray-50 rounded-lg p-3">
             <div className="flex justify-between items-center mb-1">
               <span className="text-xs text-[var(--text-secondary)]">Saturation</span>
               <span className="text-xs font-medium">
@@ -338,11 +338,11 @@ export default function FlowDetailPanel({
       <div className="mb-6">
         <h3 className="text-sm font-semibold mb-3">Ownership</h3>
         <div className="space-y-2">
-          <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
+          <div className="bg-gray-50 rounded-lg p-3">
             <div className="text-xs text-[var(--text-secondary)] mb-1">Primary</div>
             <div className="font-medium text-sm">{component.ownership.primary}</div>
           </div>
-          <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-3">
+          <div className="bg-gray-50 rounded-lg p-3">
             <div className="text-xs text-[var(--text-secondary)] mb-1">Secondary</div>
             <div className="font-medium text-sm">{component.ownership.secondary}</div>
           </div>
@@ -362,8 +362,8 @@ export default function FlowDetailPanel({
                   key={idx}
                   className={`p-3 rounded-lg border ${
                     isControl
-                      ? 'bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-800'
-                      : 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800'
+                      ? 'bg-purple-50 border-purple-200'
+                      : 'bg-blue-50 border-blue-200'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
@@ -372,8 +372,8 @@ export default function FlowDetailPanel({
                     </span>
                     <span className={`text-xs px-2 py-0.5 rounded ${
                       isControl
-                        ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300'
-                        : 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300'
+                        ? 'bg-purple-100 text-purple-800'
+                        : 'bg-blue-100 text-blue-800'
                     }`}>
                       {conn.type}
                     </span>
@@ -393,7 +393,7 @@ export default function FlowDetailPanel({
           <h3 className="text-sm font-semibold mb-3">Downstream Impact</h3>
           <div className="space-y-1">
             {component.downstreamImpact.map((impact, idx) => (
-              <div key={idx} className="text-sm bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded px-3 py-2">
+              <div key={idx} className="text-sm bg-yellow-50 border border-yellow-200 rounded px-3 py-2">
                 {impact}
               </div>
             ))}

@@ -20,13 +20,13 @@ export default function ServersGroupedList({
   const getHealthColor = (health: string) => {
     switch (health) {
       case 'CRITICAL':
-        return 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800';
+        return 'text-red-600 bg-red-50 border-red-200';
       case 'DEGRADED':
-        return 'text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800';
+        return 'text-yellow-600 bg-yellow-50 border-yellow-200';
       case 'HEALTHY':
-        return 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800';
+        return 'text-green-600 bg-green-50 border-green-200';
       default:
-        return 'text-[var(--foreground-secondary)] dark:text-gray-400 bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700';
+        return 'text-[var(--foreground-secondary)] bg-gray-50 border-gray-200';
     }
   };
 
@@ -45,12 +45,12 @@ export default function ServersGroupedList({
 
   const getStatusColor = (status: string) => {
     if (status === 'DOWN' || status === 'UNREACHABLE') {
-      return 'text-red-600 dark:text-red-400';
+      return 'text-red-600';
     }
     if (status === 'MAINTENANCE' || status === 'RESTARTING') {
-      return 'text-yellow-600 dark:text-yellow-400';
+      return 'text-yellow-600';
     }
-    return 'text-green-600 dark:text-green-400';
+    return 'text-green-600';
   };
 
   return (
@@ -92,7 +92,7 @@ export default function ServersGroupedList({
                           e.stopPropagation();
                           onLoadMore?.(group.health);
                         }}
-                        className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+                        className="text-sm text-blue-600 hover:underline"
                       >
                         Load More ({group.count - group.servers.length} remaining)
                       </button>
@@ -135,7 +135,7 @@ function ServerRow({ server, router }: { server: Server; router: any }) {
             {server.downtime && (
               <>
                 <span>•</span>
-                <span className="text-red-600 dark:text-red-400">
+                <span className="text-red-600">
                   Down for {server.downtime.duration}
                 </span>
               </>
@@ -150,9 +150,9 @@ function ServerRow({ server, router }: { server: Server; router: any }) {
               </>
             )}
             <span className={`${
-              server.dataFreshness.agentStatus === 'OK' ? 'text-green-600 dark:text-green-400' :
-              server.dataFreshness.agentStatus === 'DELAYED' ? 'text-yellow-600 dark:text-yellow-400' :
-              'text-red-600 dark:text-red-400'
+              server.dataFreshness.agentStatus === 'OK' ? 'text-green-600' :
+              server.dataFreshness.agentStatus === 'DELAYED' ? 'text-yellow-600' :
+              'text-red-600'
             }`}>
               Agent: {server.dataFreshness.agentStatus}
               {server.dataFreshness.delayMinutes && ` (${server.dataFreshness.delayMinutes}m)`}
@@ -221,10 +221,10 @@ function ServerRow({ server, router }: { server: Server; router: any }) {
 
 function getStatusColor(status: string) {
   if (status === 'DOWN' || status === 'UNREACHABLE') {
-    return 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300';
+    return 'bg-red-100 text-red-700';
   }
   if (status === 'MAINTENANCE' || status === 'RESTARTING') {
-    return 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300';
+    return 'bg-yellow-100 text-yellow-700';
   }
-  return 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300';
+  return 'bg-green-100 text-green-700';
 }

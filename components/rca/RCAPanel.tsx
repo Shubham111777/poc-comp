@@ -61,7 +61,7 @@ export default function RCAPanel({ data, onClose }: RCAPanelProps) {
             )}
             <div className="flex items-center gap-3 text-xs">
               <span className={`font-semibold ${
-                data.health === 'CRITICAL' ? 'text-red-600 dark:text-red-400' : 'text-yellow-600 dark:text-yellow-400'
+                data.health === 'CRITICAL' ? 'text-red-600' : 'text-yellow-600'
               }`}>
                 Health: {data.health}
               </span>
@@ -83,10 +83,11 @@ export default function RCAPanel({ data, onClose }: RCAPanelProps) {
             <ul className="space-y-2">
               {data.primaryCauses.map((cause, index) => (
                 <li key={index} className="flex items-start gap-2">
-                  <span className="text-red-600 dark:text-red-400 mt-1">•</span>
+                  <span className="text-red-600 mt-1">•</span>
                   <div className="flex-1">
                     <div className="text-sm text-[var(--foreground)]">{cause.description}</div>
                     <div className="text-xs text-[var(--text-secondary)] mt-0.5">
+'
                       {cause.timestamp.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}
                     </div>
                   </div>
@@ -103,7 +104,7 @@ export default function RCAPanel({ data, onClose }: RCAPanelProps) {
             <ul className="space-y-2">
               {data.secondarySignals.map((signal, index) => (
                 <li key={index} className="flex items-start gap-2">
-                  <span className="text-yellow-600 dark:text-yellow-400 mt-1">•</span>
+                  <span className="text-yellow-600 mt-1">•</span>
                   <div className="flex-1">
                     <div className="text-sm text-[var(--foreground)]">{signal.description}</div>
                     {signal.evidence && (
@@ -127,7 +128,7 @@ export default function RCAPanel({ data, onClose }: RCAPanelProps) {
             <ul className="space-y-2">
               {data.contextualSignals.map((signal, index) => (
                 <li key={index} className="flex items-start gap-2">
-                  <span className="text-[var(--foreground-secondary)] dark:text-gray-400 mt-1">•</span>
+                  <span className="text-[var(--foreground-secondary)] mt-1">•</span>
                   <div className="text-sm text-[var(--text-secondary)]">{signal.description}</div>
                 </li>
               ))}
@@ -166,7 +167,7 @@ export default function RCAPanel({ data, onClose }: RCAPanelProps) {
                 <li key={index} className="text-sm">
                   <span className="text-[var(--foreground)] font-medium">{metric.metric}</span>
                   <span className={`ml-2 ${
-                    metric.trend === 'INCREASE' || metric.trend === 'SPIKE' ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400'
+                    metric.trend === 'INCREASE' || metric.trend === 'SPIKE' ? 'text-red-600' : 'text-green-600'
                   }`}>
                     {metric.trend === 'INCREASE' ? '↑' : metric.trend === 'DECREASE' ? '↓' : '⚡'} 
                   </span>
@@ -187,7 +188,7 @@ export default function RCAPanel({ data, onClose }: RCAPanelProps) {
               {data.relatedLogSignals.map((signal, index) => (
                 <li key={index} className="text-sm">
                   <span className={`${
-                    signal.type === 'ERROR' ? 'text-red-600 dark:text-red-400' : 'text-yellow-600 dark:text-yellow-400'
+                    signal.type === 'ERROR' ? 'text-red-600' : 'text-yellow-600'
                   }`}>
                     {signal.type}:
                   </span>

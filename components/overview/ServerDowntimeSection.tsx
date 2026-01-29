@@ -34,14 +34,14 @@ export default function ServerDowntimeSection({ data }: ServerDowntimeSectionPro
       <div className="space-y-4">
         <div className="grid grid-cols-3 gap-4">
           <div
-            className="cursor-pointer p-4 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors"
+            className="cursor-pointer p-4 rounded-lg bg-red-50 border border-red-200 hover:bg-red-100 transition-colors"
             onClick={() => router.push('/infrastructure/servers?status=DOWN&sort=downtime')}
           >
-            <div className="text-sm text-red-600 dark:text-red-400 mb-1">Currently Down</div>
-            <div className="text-2xl font-bold text-red-700 dark:text-red-300">{data.currentlyDown}</div>
+            <div className="text-sm text-red-600 mb-1">Currently Down</div>
+            <div className="text-2xl font-bold text-red-700">{data.currentlyDown}</div>
           </div>
 
-          <div className="p-4 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+          <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
             <div className="text-sm text-[var(--text-secondary)] mb-1">Longest Downtime</div>
             <div className="text-lg font-semibold text-[var(--foreground)]">
               {data.longestOngoingDowntime ? (
@@ -57,7 +57,7 @@ export default function ServerDowntimeSection({ data }: ServerDowntimeSectionPro
             </div>
           </div>
 
-          <div className="p-4 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+          <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
             <div className="text-sm text-[var(--text-secondary)] mb-1">Total Today</div>
             <div className="text-2xl font-bold text-[var(--foreground)]">{data.totalDowntimeToday}</div>
           </div>

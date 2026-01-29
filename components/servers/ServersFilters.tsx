@@ -114,7 +114,7 @@ export default function ServersFilters({
                 e.stopPropagation();
                 clearAllFilters();
               }}
-              className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+              className="text-sm text-blue-600 hover:underline"
             >
               Clear All
             </button>

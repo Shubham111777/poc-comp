@@ -248,13 +248,13 @@ export default function APIOperationsPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'healthy':
-        return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
+        return 'bg-green-100 text-green-800';
       case 'degraded':
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300';
+        return 'bg-yellow-100 text-yellow-800';
       case 'down':
-        return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
+        return 'bg-red-100 text-red-800';
       default:
-        return 'bg-[var(--surface)] text-gray-800 dark:bg-gray-800 dark:text-gray-300';
+        return 'bg-[var(--surface)] text-gray-800';
     }
   };
 
@@ -274,9 +274,9 @@ export default function APIOperationsPage() {
             <div
               key={api.id}
               onClick={() => setSelectedAPI(api.id)}
-              className={`bg-[var(--surface)] dark:bg-gray-800 border rounded-lg p-4 cursor-pointer transition-all ${
+              className={`bg-[var(--surface)] border rounded-lg p-4 cursor-pointer transition-all ${
                 selectedAPI === api.id
-                  ? 'border-blue-500 ring-2 ring-blue-200 dark:ring-blue-800'
+                  ? 'border-blue-500 ring-2 ring-blue-200'
                   : 'border-[var(--border-color)] hover:border-blue-300'
               }`}
             >
@@ -346,7 +346,7 @@ export default function APIOperationsPage() {
             {selectedAPIData.timeline && selectedAPIData.timeline.length > 0 && (
               <div className="mb-6">
                 <h3 className="text-sm font-semibold mb-3">Status Timeline</h3>
-                <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
+                <div className="bg-[var(--surface)] rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
                   <TimelineChart
                     events={selectedAPIData.timeline}
                     height={180}
@@ -360,19 +360,19 @@ export default function APIOperationsPage() {
             {selectedAPIData.status !== 'healthy' && selectedAPIData.rootCause && (
               <div className="mb-6">
                 <h3 className="text-sm font-semibold mb-3">Root Cause Analysis</h3>
-                <div className="bg-red-50 dark:bg-red-900/20 border-2 border-red-200 dark:border-red-800 rounded-lg p-4">
+                <div className="bg-red-50 border-2 border-red-200 rounded-lg p-4">
                   <div className="flex items-start justify-between mb-3">
                     <div>
-                      <div className="font-semibold text-red-900 dark:text-red-100 mb-1">
+                      <div className="font-semibold text-red-900 mb-1">
                         {selectedAPIData.rootCause.component}
                       </div>
-                      <div className="text-sm text-red-700 dark:text-red-300 mb-2">
+                      <div className="text-sm text-red-700 mb-2">
                         {selectedAPIData.rootCause.reason}
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-xs text-[var(--text-secondary)]">Confidence:</span>
-                      <span className="text-xs font-semibold bg-[var(--surface)] dark:bg-gray-800 px-2 py-1 rounded">
+                      <span className="text-xs font-semibold bg-[var(--surface)] px-2 py-1 rounded">
                         {selectedAPIData.rootCause.confidence}%
                       </span>
                     </div>
@@ -389,7 +389,7 @@ export default function APIOperationsPage() {
                     <div className="text-xs text-[var(--text-secondary)] mb-2">Impact:</div>
                     <div className="space-y-1">
                       {selectedAPIData.rootCause.impact.map((item, idx) => (
-                        <div key={idx} className="text-sm bg-[var(--surface)] dark:bg-gray-800 rounded px-2 py-1">
+                        <div key={idx} className="text-sm bg-[var(--surface)] rounded px-2 py-1">
                           • {item}
                         </div>
                       ))}
@@ -400,7 +400,7 @@ export default function APIOperationsPage() {
                     <div className="text-xs text-[var(--text-secondary)] mb-2">Suggested Actions:</div>
                     <div className="space-y-1">
                       {selectedAPIData.rootCause.suggestedActions.map((action, idx) => (
-                        <div key={idx} className="text-sm bg-[var(--surface)] dark:bg-gray-800 rounded px-2 py-1 flex items-center gap-2">
+                        <div key={idx} className="text-sm bg-[var(--surface)] rounded px-2 py-1 flex items-center gap-2">
                           <span className="text-blue-600">→</span>
                           <span>{action}</span>
                         </div>
@@ -408,7 +408,7 @@ export default function APIOperationsPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 pt-2 border-t border-red-200 dark:border-red-800">
+                  <div className="flex items-center gap-4 pt-2 border-t border-red-200">
                     <button
                       onClick={() => router.push(`/alerts?api=${selectedAPIData.id}`)}
                       className="text-xs text-blue-600 hover:text-blue-700 font-medium"
@@ -429,7 +429,7 @@ export default function APIOperationsPage() {
             {/* Request Volume Trend */}
             <div className="mb-6">
               <h3 className="text-sm font-semibold mb-3">Request Volume Trend</h3>
-              <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
+              <div className="bg-[var(--surface)] rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
                 <LineChart
                   data={getRequestVolumeData(selectedAPIData)}
                   height={180}
@@ -448,15 +448,15 @@ export default function APIOperationsPage() {
                   <div key={code} className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className={`px-2 py-1 rounded text-xs font-medium ${
-                        code.startsWith('2') ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300' :
-                        code.startsWith('4') ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300' :
-                        'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
+                        code.startsWith('2') ? 'bg-green-100 text-green-800' :
+                        code.startsWith('4') ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-red-100 text-red-800'
                       }`}>
                         {code}
                       </span>
                       <span className="text-sm">{percentage}%</span>
                     </div>
-                    <div className="w-32 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div className="w-32 bg-gray-200 rounded-full h-2">
                       <div
                         className={`h-2 rounded-full ${
                           code.startsWith('2') ? 'bg-green-500' :
@@ -474,12 +474,12 @@ export default function APIOperationsPage() {
             {/* Slow Endpoints */}
             <div className="mb-6">
               <h3 className="text-sm font-semibold mb-3">Endpoint Performance</h3>
-              <div className="bg-[var(--surface)] dark:bg-gray-800 rounded-lg border border-[var(--border-color)] p-4">
+              <div className="bg-[var(--surface)] rounded-lg border border-[var(--border-color)] p-4">
                 <div className="space-y-2">
                   {getSlowEndpoints(selectedAPIData).map((endpoint, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between p-2 rounded hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-900 transition-colors"
+                      className="flex items-center justify-between p-2 rounded hover:bg-[var(--surface-elevated)] transition-colors"
                     >
                       <span className="font-mono text-xs text-[var(--foreground)]">{endpoint.endpoint}</span>
                       {endpoint.status === 'down' ? (
@@ -505,7 +505,7 @@ export default function APIOperationsPage() {
               <h3 className="text-sm font-semibold mb-3">API Dependencies</h3>
               <div className="space-y-2">
                 {getAPIDependencies(selectedAPIData.id).upstream.length > 0 && (
-                  <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded p-3">
+                  <div className="bg-blue-50 border border-blue-200 rounded p-3">
                     <div className="text-sm font-medium mb-2">Upstream Dependencies</div>
                     <div className="space-y-1">
                       {getAPIDependencies(selectedAPIData.id).upstream.map((dep, idx) => (
@@ -518,7 +518,7 @@ export default function APIOperationsPage() {
                   </div>
                 )}
                 {getAPIDependencies(selectedAPIData.id).downstream.length > 0 && (
-                  <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded p-3">
+                  <div className="bg-yellow-50 border border-yellow-200 rounded p-3">
                     <div className="text-sm font-medium mb-2">Downstream Dependencies</div>
                     <div className="space-y-1">
                       {getAPIDependencies(selectedAPIData.id).downstream.map((dep, idx) => (
@@ -547,7 +547,7 @@ export default function APIOperationsPage() {
                   {getImpactedConsumers(selectedAPIData.id).map((consumer, idx) => (
                     <div
                       key={idx}
-                      className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded p-3"
+                      className="bg-red-50 border border-red-200 rounded p-3"
                     >
                       <div className="flex items-center justify-between mb-1">
                         <div className="text-sm font-medium">{consumer.name}</div>
@@ -562,7 +562,7 @@ export default function APIOperationsPage() {
                   ))}
                 </div>
               ) : (
-                <div className="bg-gray-50 dark:bg-gray-900 rounded-lg border border-[var(--border-color)] p-4">
+                <div className="bg-gray-50 rounded-lg border border-[var(--border-color)] p-4">
                   <div className="text-sm text-[var(--text-secondary)] text-center">
                     No impacted consumers detected
                   </div>

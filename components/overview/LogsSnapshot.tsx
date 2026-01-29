@@ -33,26 +33,26 @@ export default function LogsSnapshot({ data }: LogsSnapshotProps) {
       
       <div className="space-y-4">
         <div
-          className="cursor-pointer p-4 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors"
+          className="cursor-pointer p-4 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 transition-colors"
           onClick={() => router.push('/logs?severity=CRITICAL')}
         >
-          <div className="text-sm text-red-600 dark:text-red-400 mb-1">Critical Log Patterns Detected</div>
-          <div className="text-2xl font-bold text-red-700 dark:text-red-300">{data.criticalPatternsDetected}</div>
+          <div className="text-sm text-red-600 mb-1">Critical Log Patterns Detected</div>
+          <div className="text-2xl font-bold text-red-700">{data.criticalPatternsDetected}</div>
           <div className="text-xs text-[var(--text-secondary)] mt-1">on {data.affectedServers} servers</div>
         </div>
 
         <div className="grid grid-cols-3 gap-3">
-          <div className="p-3 rounded-lg bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800">
-            <div className="text-xs text-orange-600 dark:text-orange-400 mb-1">OOM Errors</div>
-            <div className="text-lg font-bold text-orange-700 dark:text-orange-300">{data.errorTypes.oom}</div>
+          <div className="p-3 rounded-lg bg-orange-50 border border-orange-200">
+            <div className="text-xs text-orange-600 mb-1">OOM Errors</div>
+            <div className="text-lg font-bold text-orange-700">{data.errorTypes.oom}</div>
           </div>
-          <div className="p-3 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800">
-            <div className="text-xs text-yellow-600 dark:text-yellow-400 mb-1">Disk Errors</div>
-            <div className="text-lg font-bold text-yellow-700 dark:text-yellow-300">{data.errorTypes.disk}</div>
+          <div className="p-3 rounded-lg bg-yellow-50 border border-yellow-200">
+            <div className="text-xs text-yellow-600 mb-1">Disk Errors</div>
+            <div className="text-lg font-bold text-yellow-700">{data.errorTypes.disk}</div>
           </div>
-          <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
-            <div className="text-xs text-red-600 dark:text-red-400 mb-1">Kernel Errors</div>
-            <div className="text-lg font-bold text-red-700 dark:text-red-300">{data.errorTypes.kernel}</div>
+          <div className="p-3 rounded-lg bg-red-50 border border-red-200">
+            <div className="text-xs text-red-600 mb-1">Kernel Errors</div>
+            <div className="text-lg font-bold text-red-700">{data.errorTypes.kernel}</div>
           </div>
         </div>
 

@@ -127,7 +127,7 @@ export default function PodDetailPage() {
                 onClick={() => setActiveTab(tab)}
                 className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors capitalize ${
                   activeTab === tab
-                    ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                    ? 'border-blue-600 text-blue-600'
                     : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--foreground)]'
                 }`}
               >
@@ -143,17 +143,17 @@ export default function PodDetailPage() {
             <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
               <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Pod Health</h3>
               <div className="space-y-4">
-                <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded">
+                <div className="p-4 bg-gray-50 rounded">
                   <div className="text-sm text-[var(--text-secondary)] mb-1">Created</div>
                   <div className="text-[var(--foreground)]">{pod.createdAt.toLocaleString()}</div>
                 </div>
-                <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded">
+                <div className="p-4 bg-gray-50 rounded">
                   <div className="text-sm text-[var(--text-secondary)] mb-1">Last Updated</div>
                   <div className="text-[var(--foreground)]">{pod.lastUpdated.toLocaleString()}</div>
                 </div>
                 {pod.restartCount > 0 && (
-                  <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded">
-                    <div className="text-sm font-medium text-yellow-800 dark:text-yellow-200">
+                  <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
+                    <div className="text-sm font-medium text-yellow-800">
                       Pod has restarted {pod.restartCount} time{pod.restartCount > 1 ? 's' : ''}
                     </div>
                   </div>

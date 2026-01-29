@@ -318,7 +318,7 @@ export default function FlowDiagram({
               onClick={() => onComponentClick(component.id)}
             >
               <div
-                className="flow-component-box bg-[var(--surface)] dark:bg-gray-800 border-2 rounded-lg cursor-pointer transition-all hover:shadow-xl"
+                className="flow-component-box bg-[var(--surface)] border-2 rounded-lg cursor-pointer transition-all hover:shadow-xl"
                 style={{
                   width: component.clusterInfo?.isCluster ? '240px' : component.haInfo?.isHA ? '240px' : '200px',
                   minHeight: '100px',
@@ -342,42 +342,42 @@ export default function FlowDiagram({
                 }}
               >
                 {/* Checkpoint badge */}
-                <div className="absolute -top-3 -left-3 w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold border-3 border-white dark:border-gray-800 shadow-lg z-10">
+                <div className="absolute -top-3 -left-3 w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold border-3 border-white shadow-lg z-10">
                   {component.checkpointId.split('-')[1]}
                 </div>
 
                 {/* Certificate badge */}
                 {component.certificateInfo?.tlsTermination && (
-                  <div className="absolute -top-3 -right-3 w-6 h-6 rounded-full bg-green-500 text-white flex items-center justify-center text-xs font-bold border-2 border-white dark:border-gray-800 shadow-md z-10" title="TLS Termination">
+                  <div className="absolute -top-3 -right-3 w-6 h-6 rounded-full bg-green-500 text-white flex items-center justify-center text-xs font-bold border-2 border-white shadow-md z-10" title="TLS Termination">
                     🔒
                   </div>
                 )}
 
                 {/* DR badge */}
                 {component.drInfo?.isDR && (
-                  <div className="absolute top-1 right-1 px-1.5 py-0.5 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded text-xs font-semibold border border-purple-200 dark:border-purple-800">
+                  <div className="absolute top-1 right-1 px-1.5 py-0.5 bg-purple-100 text-purple-700 rounded text-xs font-semibold border border-purple-200">
                     DR
                   </div>
                 )}
 
                 {/* Component content */}
                 <div className="p-4 pt-6">
-                  <div className="font-bold text-sm mb-2 leading-tight text-[var(--foreground)] dark:text-gray-100">
+                  <div className="font-bold text-sm mb-2 leading-tight text-[var(--foreground)]">
                     {component.name}
                     {component.isControlPlane && <span className="ml-1 text-purple-600">(Control)</span>}
                   </div>
                   
                   {/* Cluster info */}
                   {component.clusterInfo?.isCluster && (
-                    <div className="mb-2 p-2 bg-gray-50 dark:bg-gray-900 rounded border border-gray-200 dark:border-gray-700">
-                      <div className="text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
+                    <div className="mb-2 p-2 bg-gray-50 rounded border border-gray-200">
+                      <div className="text-xs font-semibold text-gray-700 mb-1">
                         {component.clusterInfo.instanceCount} instances ({component.clusterInfo.healthyCount} healthy)
                       </div>
                       <div className="flex gap-1 flex-wrap">
                         {component.clusterInfo.pods?.slice(0, 4).map((pod) => (
                           <div
                             key={pod.id}
-                            className={`w-3 h-3 rounded-full border border-white dark:border-gray-800 ${
+                            className={`w-3 h-3 rounded-full border border-white ${
                               pod.health === 'healthy' ? 'bg-green-500' :
                               pod.health === 'degraded' ? 'bg-yellow-500' :
                               pod.health === 'down' ? 'bg-red-500' :
@@ -392,8 +392,8 @@ export default function FlowDiagram({
 
                   {/* HA info */}
                   {component.haInfo?.isHA && (
-                    <div className="mb-2 p-2 bg-blue-50 dark:bg-blue-900/20 rounded border border-blue-200 dark:border-blue-800">
-                      <div className="text-xs font-semibold text-blue-700 dark:text-blue-300 mb-1">
+                    <div className="mb-2 p-2 bg-blue-50 rounded border border-blue-200">
+                      <div className="text-xs font-semibold text-blue-700 mb-1">
                         HA Pair - VIP: {component.haInfo.vip}
                       </div>
                       <div className="flex gap-2 text-xs">
@@ -409,31 +409,31 @@ export default function FlowDiagram({
 
                   <div className="flex items-center gap-2 mb-2">
                     <div
-                      className="w-4 h-4 rounded-full shadow-md border-2 border-white dark:border-gray-800"
+                      className="w-4 h-4 rounded-full shadow-md border-2 border-white"
                       style={{ backgroundColor: getHealthColor(component.health) }}
                     />
-                    <span className="text-xs text-gray-700 dark:text-gray-300 font-semibold">{component.layer}</span>
+                    <span className="text-xs text-gray-700 font-semibold">{component.layer}</span>
                   </div>
                   
-                  <div className="text-xs text-[var(--foreground-secondary)] dark:text-gray-400 font-medium mb-1">{component.zone}</div>
+                  <div className="text-xs text-[var(--foreground-secondary)] font-medium mb-1">{component.zone}</div>
                   
                   {/* Hostname */}
                   {component.hostname && (
-                    <div className="text-xs text-gray-500 dark:text-gray-500 font-mono mb-1">
+                    <div className="text-xs text-gray-500 font-mono mb-1">
                       {component.hostname}
                     </div>
                   )}
                   
                   {/* IP Address */}
                   {component.ipAddress && (
-                    <div className="text-xs text-gray-500 dark:text-gray-500 font-mono mb-1">
+                    <div className="text-xs text-gray-500 font-mono mb-1">
                       {component.ipAddress}
                     </div>
                   )}
                   
                   {/* Listener Port */}
                   {component.listenerPort && (
-                    <div className="text-xs text-gray-500 dark:text-gray-500">
+                    <div className="text-xs text-gray-500">
                       Port: {component.listenerPort}
                     </div>
                   )}
@@ -445,10 +445,10 @@ export default function FlowDiagram({
       </div>
 
       {/* Zoom controls - moved to bottom left to avoid overlap with legend */}
-      <div className="absolute bottom-4 left-4 flex flex-col gap-2 bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-2 shadow-lg z-10">
+      <div className="absolute bottom-4 left-4 flex flex-col gap-2 bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-2 shadow-lg z-10">
         <button
           onClick={() => setZoom(prev => Math.min(2, prev * 1.2))}
-          className="px-3 py-1.5 text-sm font-medium hover:bg-[var(--surface)] dark:hover:bg-gray-700 rounded transition-colors"
+          className="px-3 py-1.5 text-sm font-medium hover:bg-[var(--surface)] rounded transition-colors"
           title="Zoom in"
         >
           +
@@ -458,7 +458,7 @@ export default function FlowDiagram({
         </div>
         <button
           onClick={() => setZoom(prev => Math.max(0.5, prev * 0.8))}
-          className="px-3 py-1.5 text-sm font-medium hover:bg-[var(--surface)] dark:hover:bg-gray-700 rounded transition-colors"
+          className="px-3 py-1.5 text-sm font-medium hover:bg-[var(--surface)] rounded transition-colors"
           title="Zoom out"
         >
           −
@@ -468,7 +468,7 @@ export default function FlowDiagram({
             setZoom(0.75);
             setPan({ x: 50, y: 50 });
           }}
-          className="px-3 py-1.5 text-xs font-medium hover:bg-[var(--surface)] dark:hover:bg-gray-700 rounded border-t border-[var(--border-color)] mt-1 transition-colors"
+          className="px-3 py-1.5 text-xs font-medium hover:bg-[var(--surface)] rounded border-t border-[var(--border-color)] mt-1 transition-colors"
           title="Reset view"
         >
           Reset
@@ -476,7 +476,7 @@ export default function FlowDiagram({
       </div>
 
       {/* Legend - positioned top right to avoid overlap */}
-      <div className="absolute top-4 right-4 bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg p-3 shadow-lg z-10">
+      <div className="absolute top-4 right-4 bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-3 shadow-lg z-10">
         <div className="text-xs font-semibold mb-2 text-[var(--text-secondary)]">Health Status</div>
         <div className="grid grid-cols-2 gap-2 text-xs">
           <div className="flex items-center gap-2">

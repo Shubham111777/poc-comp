@@ -173,7 +173,7 @@ export default function NodeDetailPage() {
                 onClick={() => setActiveTab(tab)}
                 className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors capitalize ${
                   activeTab === tab
-                    ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                    ? 'border-blue-600 text-blue-600'
                     : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--foreground)]'
                 }`}
               >
@@ -190,8 +190,8 @@ export default function NodeDetailPage() {
               <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Node Health</h3>
               <div className="space-y-4">
                 {(node.pressure.cpu || node.pressure.memory || node.pressure.disk) && (
-                  <div className="p-4 bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded">
-                    <div className="font-semibold text-orange-800 dark:text-orange-200 mb-2">Pressure Conditions</div>
+                  <div className="p-4 bg-orange-50 border border-orange-200 rounded">
+                    <div className="font-semibold text-orange-800 mb-2">Pressure Conditions</div>
                     <div className="space-y-1">
                       {node.pressure.cpu && <div className="text-sm">• CPU Pressure</div>}
                       {node.pressure.memory && <div className="text-sm">• Memory Pressure</div>}
@@ -264,9 +264,9 @@ export default function NodeDetailPage() {
                         <div className="flex items-center gap-3 mb-2">
                           <h4 className="font-semibold text-[var(--foreground)]">{pod.name}</h4>
                           <span className={`text-xs px-2 py-1 rounded ${
-                            pod.status === 'CrashLoopBackOff' ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300' :
-                            pod.status === 'Pending' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300' :
-                            'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
+                            pod.status === 'CrashLoopBackOff' ? 'bg-red-100 text-red-700' :
+                            pod.status === 'Pending' ? 'bg-yellow-100 text-yellow-700' :
+                            'bg-green-100 text-green-700'
                           }`}>
                             {pod.status}
                           </span>
@@ -276,7 +276,7 @@ export default function NodeDetailPage() {
                           Restarts: {pod.restartCount} | CPU: {pod.cpuUsage.toFixed(1)}% | Memory: {pod.memoryUsage.toFixed(1)}%
                         </div>
                       </div>
-                      <button className="text-blue-600 dark:text-blue-400 hover:underline">
+                      <button className="text-blue-600 hover:underline">
                         View →
                       </button>
                     </div>

@@ -15,9 +15,9 @@ export default function TraceRow({ trace, onViewDetails }: TraceRowProps) {
 
   const getStatusColor = (status: Trace['status']) => {
     switch (status) {
-      case 'ERROR': return 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20';
-      case 'TIMEOUT': return 'text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20';
-      case 'SUCCESS': return 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20';
+      case 'ERROR': return 'text-red-600 bg-red-50';
+      case 'TIMEOUT': return 'text-orange-600 bg-orange-50';
+      case 'SUCCESS': return 'text-green-600 bg-green-50';
     }
   };
 
@@ -79,7 +79,7 @@ export default function TraceRow({ trace, onViewDetails }: TraceRowProps) {
                 {trace.status}
               </span>
               <span className={`text-xs font-semibold ${
-                isSlow ? 'text-orange-600 dark:text-orange-400' : 'text-[var(--foreground)]'
+                isSlow ? 'text-orange-600' : 'text-[var(--foreground)]'
               }`}>
                 Duration: {trace.duration} ms
               </span>
@@ -116,7 +116,7 @@ export default function TraceRow({ trace, onViewDetails }: TraceRowProps) {
                         e.stopPropagation();
                         handleViewLogs();
                       }}
-                      className="text-blue-600 dark:text-blue-400 hover:underline block"
+                      className="text-blue-600 hover:underline block"
                     >
                       View Related Logs ({trace.relatedLogs.length})
                     </button>
@@ -127,7 +127,7 @@ export default function TraceRow({ trace, onViewDetails }: TraceRowProps) {
                         e.stopPropagation();
                         handleViewMetrics();
                       }}
-                      className="text-blue-600 dark:text-blue-400 hover:underline block"
+                      className="text-blue-600 hover:underline block"
                     >
                       View Related Metrics ({trace.relatedMetrics.length})
                     </button>
@@ -137,7 +137,7 @@ export default function TraceRow({ trace, onViewDetails }: TraceRowProps) {
                       e.stopPropagation();
                       handleJumpToDetails();
                     }}
-                    className="text-blue-600 dark:text-blue-400 hover:underline block"
+                    className="text-blue-600 hover:underline block"
                   >
                     Jump to Server/Node/Pod Details
                   </button>

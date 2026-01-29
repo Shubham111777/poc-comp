@@ -613,7 +613,7 @@ export default function SystemFlowPage() {
       </div>
 
       {/* Right Flow Diagram Canvas - 80% */}
-      <div className="flex-1 overflow-hidden bg-gray-50 dark:bg-gray-900 relative">
+      <div className="flex-1 overflow-hidden bg-gray-50 relative">
         <FlowDiagram
           components={mockComponents}
           selectedComponentId={selectedComponent?.id || null}

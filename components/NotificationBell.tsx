@@ -75,15 +75,15 @@ export default function NotificationBell() {
   const getTypeColor = (type: string) => {
     switch (type) {
       case 'critical':
-        return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300 border-red-200 dark:border-red-800';
+        return 'bg-red-100 text-red-800 border-red-200';
       case 'warning':
-        return 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300 border-amber-200 dark:border-amber-800';
+        return 'bg-amber-100 text-amber-800 border-amber-200';
       case 'degraded':
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300 border-yellow-200 dark:border-yellow-800';
+        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
       case 'info':
-        return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+        return 'bg-blue-100 text-blue-800 border-blue-200';
       default:
-        return 'bg-[var(--surface)] text-gray-800 dark:bg-gray-800 dark:text-gray-300';
+        return 'bg-[var(--surface)] text-gray-800';
     }
   };
 
@@ -187,7 +187,7 @@ export default function NotificationBell() {
 
       {/* Notification Panel */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-96 bg-[var(--surface)] dark:bg-gray-800 border border-[var(--border-color)] rounded-lg shadow-xl z-50 max-h-[600px] overflow-hidden flex flex-col">
+        <div className="absolute right-0 top-full mt-2 w-96 bg-[var(--surface)] border border-[var(--border-color)] rounded-lg shadow-xl z-50 max-h-[600px] overflow-hidden flex flex-col">
           {/* Header */}
           <div className="p-4 border-b border-[var(--border-color)] flex items-center justify-between">
             <h3 className="text-lg font-semibold">Notifications</h3>
@@ -225,13 +225,13 @@ export default function NotificationBell() {
                 {/* Critical Notifications */}
                 {groupedNotifications.critical.length > 0 && (
                   <div>
-                    <div className="px-4 py-2 bg-red-50 dark:bg-red-900/20 text-sm font-semibold text-red-800 dark:text-red-300">
+                    <div className="px-4 py-2 bg-red-50 text-sm font-semibold text-red-800">
                       🔴 Critical ({groupedNotifications.critical.length})
                     </div>
                     {groupedNotifications.critical.map((notif) => (
                       <div
                         key={notif.id}
-                        className="p-4 hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-900 transition-colors"
+                        className="p-4 hover:bg-[var(--surface-elevated)] transition-colors"
                       >
                         <div className="flex items-start justify-between mb-2">
                           <div className="flex-1">
@@ -260,7 +260,7 @@ export default function NotificationBell() {
                             </button>
                             <button
                               onClick={(e) => handleView(notif, e)}
-                              className="text-xs px-3 py-1 border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-700 transition-colors"
+                              className="text-xs px-3 py-1 border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] transition-colors"
                             >
                               View
                             </button>
@@ -274,13 +274,13 @@ export default function NotificationBell() {
                 {/* Warning Notifications */}
                 {groupedNotifications.warning.length > 0 && (
                   <div>
-                    <div className="px-4 py-2 bg-amber-50 dark:bg-amber-900/20 text-sm font-semibold text-amber-800 dark:text-amber-300">
+                    <div className="px-4 py-2 bg-amber-50 text-sm font-semibold text-amber-800">
                       🟠 Warning ({groupedNotifications.warning.length})
                     </div>
                     {groupedNotifications.warning.map((notif) => (
                       <div
                         key={notif.id}
-                        className="p-4 hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-900 transition-colors"
+                        className="p-4 hover:bg-[var(--surface-elevated)] transition-colors"
                       >
                         <div className="flex items-start justify-between mb-2">
                           <div className="flex-1">
@@ -309,7 +309,7 @@ export default function NotificationBell() {
                             </button>
                             <button
                               onClick={(e) => handleView(notif, e)}
-                              className="text-xs px-3 py-1 border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-700 transition-colors"
+                              className="text-xs px-3 py-1 border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] transition-colors"
                             >
                               View
                             </button>
@@ -323,13 +323,13 @@ export default function NotificationBell() {
                 {/* Info Notifications */}
                 {groupedNotifications.info.length > 0 && (
                   <div>
-                    <div className="px-4 py-2 bg-blue-50 dark:bg-blue-900/20 text-sm font-semibold text-blue-800 dark:text-blue-300">
+                    <div className="px-4 py-2 bg-blue-50 text-sm font-semibold text-blue-800">
                       🔵 Info ({groupedNotifications.info.length})
                     </div>
                     {groupedNotifications.info.map((notif) => (
                       <div
                         key={notif.id}
-                        className="p-4 hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-900 transition-colors opacity-75"
+                        className="p-4 hover:bg-[var(--surface-elevated)] transition-colors opacity-75"
                       >
                         <div className="flex items-start justify-between mb-2">
                           <div className="flex-1">
@@ -351,7 +351,7 @@ export default function NotificationBell() {
                           </span>
                           <button
                             onClick={(e) => handleView(notif, e)}
-                            className="text-xs px-3 py-1 border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] dark:hover:bg-gray-700 transition-colors"
+                            className="text-xs px-3 py-1 border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] transition-colors"
                           >
                             View
                           </button>
