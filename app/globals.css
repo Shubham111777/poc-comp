@@ -2,30 +2,30 @@
 
 /* Dark Theme First - Enterprise Monitoring Platform */
 :root {
-  /* Background Hierarchy - Layered Dark Surfaces */
-  --background: #0a0a0a; /* App background - very dark gray (not pure black) */
-  --surface: #141414; /* Cards / panels - slightly lighter */
-  --surface-elevated: #1a1a1a; /* Hover panels, modals - one level lighter */
-  --surface-highest: #222222; /* Highest contrast for modals */
+  /* Background Hierarchy - Layered Dark Surfaces - Enhanced Contrast */
+  --background: #0d0d0d; /* App background - slightly lighter for better contrast */
+  --surface: #161616; /* Cards / panels - better contrast */
+  --surface-elevated: #1f1f1f; /* Hover panels, modals - more visible */
+  --surface-highest: #2a2a2a; /* Highest contrast for modals */
   
-  /* Text Hierarchy */
-  --foreground: #e5e5e5; /* Primary text - soft white / light gray */
-  --foreground-secondary: #a3a3a3; /* Secondary text - muted gray */
-  --foreground-disabled: #525252; /* Disabled text - low-contrast gray */
-  --foreground-heading: #f5f5f5; /* Headings - slightly brighter */
+  /* Text Hierarchy - Enhanced Readability */
+  --foreground: #f0f0f0; /* Primary text - brighter for better readability */
+  --foreground-secondary: #b0b0b0; /* Secondary text - more visible */
+  --foreground-disabled: #606060; /* Disabled text - better contrast */
+  --foreground-heading: #ffffff; /* Headings - pure white for emphasis */
   
-  /* Sidebar & Header */
-  --sidebar-bg: #111111; /* Dark, matte background */
-  --sidebar-hover: #1f1f1f; /* Hover state - gentle */
-  --sidebar-active: #262626; /* Active item - clearly highlighted */
-  --header-bg: #141414; /* Slight contrast from body */
+  /* Sidebar & Header - Enhanced */
+  --sidebar-bg: #121212; /* Dark, matte background */
+  --sidebar-hover: #242424; /* Hover state - more visible */
+  --sidebar-active: #2d2d2d; /* Active item - clearly highlighted */
+  --header-bg: #161616; /* Better contrast from body */
   
-  /* Borders & Separators */
-  --border-color: #262626; /* Subtle borders */
-  --border-color-strong: #333333; /* Strong section separators */
+  /* Borders & Separators - Enhanced Visibility */
+  --border-color: #2d2d2d; /* More visible borders */
+  --border-color-strong: #3a3a3a; /* Strong section separators */
   
-  /* Status Colors - Semantic & Consistent */
-  --status-healthy: #22c55e; /* Muted green */
+  /* Status Colors - Semantic & Consistent - Enhanced for Dark Theme */
+  --status-healthy: #10b981; /* Brighter green for better visibility */
   --status-degraded: #f59e0b; /* Amber / yellow */
   --status-critical: #ef4444; /* Red */
   --status-maintenance: #3b82f6; /* Blue */
