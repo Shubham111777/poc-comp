@@ -289,79 +289,38 @@ const generateAPILogs = (): LogEntry[] => {
 };
 
 // ==================== DEFAULT VALUES ====================
-
-const defaultHealthScore: GlobalAPIHealthScore = {
-  score: 75,
-  status: 'degraded',
-  factors: {
-    slaBreaches: 1.2,
-    p95LatencyDeviation: 8.5,
-    errorRateAnomaly: 2.3,
-    impactedRequestsPercent: 4.1,
-  },
-  lastUpdated: new Date(),
-};
-
-const defaultImpactSummary: RealTimeImpactSummary = {
-  requestsPerMinute: 47500,
-  impactedRequestsPercent: 3.2,
-  errorRatePercent: 1.1,
-  p95Latency: 95,
-  timestamp: new Date(),
-};
-
-const defaultSLASummary: SLASummary = {
-  slaTarget: 99.9,
-  currentCompliance: 99.7,
-  errorBudgetRemaining: 85.5,
-  activeBreach: false,
-};
+// Note: Default values are now generated inline using lazy initializers
 
 // ==================== MAIN COMPONENT ====================
 
 export default function APIObservabilityPage() {
   const router = useRouter();
   
-  // Overview State
-  const [healthScore, setHealthScore] = useState<GlobalAPIHealthScore>(defaultHealthScore);
-  const [impactSummary, setImpactSummary] = useState<RealTimeImpactSummary>(defaultImpactSummary);
-  const [slaSummary, setSlaSummary] = useState<SLASummary>(defaultSLASummary);
+  // Overview State - Initialize with lazy initializers to avoid setState in useEffect
+  const [healthScore, setHealthScore] = useState<GlobalAPIHealthScore>(() => generateHealthScore());
+  const [impactSummary, setImpactSummary] = useState<RealTimeImpactSummary>(() => generateImpactSummary());
+  const [slaSummary, setSlaSummary] = useState<SLASummary>(() => generateSLASummary());
 
   // Monitoring State
-  const [hotspots, setHotspots] = useState<APIEndpointHotspot[]>([]);
-  const [errorGroups, setErrorGroups] = useState<ErrorGroup[]>([]);
+  const [hotspots, setHotspots] = useState<APIEndpointHotspot[]>(() => generateHotspots());
+  const [errorGroups, setErrorGroups] = useState<ErrorGroup[]>(() => generateErrorGroups());
   const [selectedEndpoint, setSelectedEndpoint] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<'impact' | 'latency' | 'error'>('impact');
 
   // RTA State
-  const [rtaLogs, setRtaLogs] = useState<LogEntry[]>([]);
-  const [streamingMetrics, setStreamingMetrics] = useState({
-    requestsProcessed: 0,
-    anomaliesDetected: 0,
-    baselineUpdates: 0,
+  const [rtaLogs, setRtaLogs] = useState<LogEntry[]>(() => generateAPILogs());
+  const [streamingMetrics, setStreamingMetrics] = useState(() => ({
+    requestsProcessed: Math.round(45000 + Math.random() * 5000),
+    anomaliesDetected: Math.round(Math.random() * 5),
+    baselineUpdates: Math.round(Math.random() * 3),
     lastUpdate: new Date(),
-  });
+  }));
 
   // API List State
-  const [inventory, setInventory] = useState<APIInventoryItem[]>([]);
+  const [inventory] = useState<APIInventoryItem[]>(() => generateInventory());
   const [filter, setFilter] = useState<'all' | 'no_sla' | 'new' | 'unused'>('all');
 
   useEffect(() => {
-    // Initialize all data
-    setHealthScore(generateHealthScore());
-    setImpactSummary(generateImpactSummary());
-    setSlaSummary(generateSLASummary());
-    setHotspots(generateHotspots());
-    setErrorGroups(generateErrorGroups());
-    setInventory(generateInventory());
-    setRtaLogs(generateAPILogs());
-    setStreamingMetrics({
-      requestsProcessed: Math.round(45000 + Math.random() * 5000),
-      anomaliesDetected: Math.round(Math.random() * 5),
-      baselineUpdates: Math.round(Math.random() * 3),
-      lastUpdate: new Date(),
-    });
-
     // Update every 5 seconds
     const interval = setInterval(() => {
       setHealthScore(generateHealthScore());
@@ -511,7 +470,7 @@ export default function APIObservabilityPage() {
         <div className="border-b-2 border-blue-600 pb-2">
           <h2 className="text-2xl font-bold">1. Overview - Health & Impact</h2>
           <p className="text-sm text-(--text-secondary) mt-1">
-            Answer: "Are users impacted right now?" (Most Critical)
+            Answer: &quot;Are users impacted right now?&quot; (Most Critical)
           </p>
         </div>
 
@@ -668,7 +627,7 @@ export default function APIObservabilityPage() {
         <div className="border-b-2 border-blue-600 pb-2">
           <h2 className="text-2xl font-bold">2. Monitoring - Debug & Prioritization</h2>
           <p className="text-sm text-(--text-secondary) mt-1">
-            Answer: "What is broken and what should I fix first?"
+            Answer: &quot;What is broken and what should I fix first?&quot;
           </p>
         </div>
 
@@ -1085,7 +1044,7 @@ export default function APIObservabilityPage() {
         <div className="border-b-2 border-blue-600 pb-2">
           <h2 className="text-2xl font-bold">3. API List - Inventory & Governance</h2>
           <p className="text-sm text-(--text-secondary) mt-1">
-            Answer: "What APIs do we have and who owns them?"
+            Answer: &quot;What APIs do we have and who owns them?&quot;
           </p>
         </div>
 
@@ -1165,7 +1124,7 @@ export default function APIObservabilityPage() {
                     </td>
                     <td className="px-4 py-3 text-sm">{item.service}</td>
                     <td className="px-4 py-3 text-sm">{item.owner}</td>
-                    <td className="px-4 py-3 text-sm font-mono text-xs">{item.runtime}</td>
+                    <td className="px-4 py-3 text-xs font-mono">{item.runtime}</td>
                     <td className="px-4 py-3 text-sm text-(--text-secondary)">
                       {item.lastSeen.toLocaleString()}
                     </td>
