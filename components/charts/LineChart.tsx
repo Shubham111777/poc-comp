@@ -27,7 +27,7 @@ export default function LineChart({
 }: LineChartProps) {
   if (data.length === 0) {
     return (
-      <div className="h-full flex items-center justify-center text-[var(--text-secondary)]">
+      <div className="h-full flex items-center justify-center text-(--text-secondary)">
         No data available
       </div>
     );
@@ -171,7 +171,7 @@ export default function LineChart({
         </svg>
       </div>
       {yAxisLabel && (
-        <div className="text-xs text-[var(--text-secondary)] mt-1 text-center">{yAxisLabel}</div>
+        <div className="text-xs text-(--text-secondary) mt-1 text-center">{yAxisLabel}</div>
       )}
     </div>
   );

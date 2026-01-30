@@ -94,13 +94,13 @@ export default function ServersFilters({
     (filters.downtimeDuration ? 1 : 0);
 
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg shadow-sm">
+    <div className="bg-(--surface) border border-(--border-color) rounded-lg shadow-sm">
       <div
-        className="flex items-center justify-between p-4 cursor-pointer hover:bg-[var(--surface-elevated)] transition-colors"
+        className="flex items-center justify-between p-4 cursor-pointer hover:bg-(--surface-elevated) transition-colors"
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <div className="flex items-center gap-2">
-          <h3 className="text-lg font-semibold text-[var(--foreground)]">Filters</h3>
+          <h3 className="text-lg font-semibold text-(--foreground)">Filters</h3>
           {activeFilterCount > 0 && (
             <span className="px-2 py-0.5 bg-blue-600 text-white text-xs rounded-full">
               {activeFilterCount}
@@ -124,11 +124,11 @@ export default function ServersFilters({
       </div>
 
       {isExpanded && (
-        <div className="p-4 pt-0 border-t border-[var(--border-color)]">
+        <div className="p-4 pt-0 border-t border-(--border-color)">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {/* Health Filter */}
             <div>
-              <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">
+              <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">
                 Health
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -143,7 +143,7 @@ export default function ServersFilters({
                           : health === 'DEGRADED'
                           ? 'bg-yellow-600 text-white'
                           : 'bg-green-600 text-white'
-                        : 'bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
+                        : 'bg-(--surface) text-(--foreground) hover:bg-(--surface-elevated)'
                     }`}
                   >
                     {health}
@@ -154,7 +154,7 @@ export default function ServersFilters({
 
             {/* Status Filter */}
             <div>
-              <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">
+              <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">
                 Status
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -168,7 +168,7 @@ export default function ServersFilters({
                           ? status === 'DOWN' || status === 'UNREACHABLE'
                             ? 'bg-red-600 text-white'
                             : 'bg-blue-600 text-white'
-                          : 'bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
+                          : 'bg-(--surface) text-(--foreground) hover:bg-(--surface-elevated)'
                       }`}
                     >
                       {status}
@@ -180,7 +180,7 @@ export default function ServersFilters({
 
             {/* OS Type Filter */}
             <div>
-              <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">
+              <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">
                 OS Type
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -191,7 +191,7 @@ export default function ServersFilters({
                     className={`px-2 py-1 rounded text-xs transition-colors ${
                       filters.osType.includes(osType)
                         ? 'bg-blue-600 text-white'
-                        : 'bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
+                        : 'bg-(--surface) text-(--foreground) hover:bg-(--surface-elevated)'
                     }`}
                   >
                     {osType}
@@ -203,7 +203,7 @@ export default function ServersFilters({
             {/* Tags Filter */}
             {availableTags.length > 0 && (
               <div>
-                <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">
+                <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">
                   Tags
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -214,7 +214,7 @@ export default function ServersFilters({
                       className={`px-2 py-1 rounded text-xs transition-colors ${
                         filters.tags.includes(tag)
                           ? 'bg-purple-600 text-white'
-                          : 'bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
+                          : 'bg-(--surface) text-(--foreground) hover:bg-(--surface-elevated)'
                       }`}
                     >
                       {tag}
@@ -227,7 +227,7 @@ export default function ServersFilters({
             {/* Groups Filter */}
             {availableGroups.length > 0 && (
               <div>
-                <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">
+                <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">
                   Groups
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -238,7 +238,7 @@ export default function ServersFilters({
                       className={`px-2 py-1 rounded text-xs transition-colors ${
                         filters.groups.includes(group)
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
+                          : 'bg-(--surface) text-(--foreground) hover:bg-(--surface-elevated)'
                       }`}
                     >
                       {group}
@@ -251,7 +251,7 @@ export default function ServersFilters({
             {/* Owner Team Filter */}
             {availableOwnerTeams.length > 0 && (
               <div>
-                <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">
+                <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">
                   Owner Team
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -267,7 +267,7 @@ export default function ServersFilters({
                       className={`px-2 py-1 rounded text-xs transition-colors ${
                         filters.ownerTeam?.includes(team)
                           ? 'bg-teal-600 text-white'
-                          : 'bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
+                          : 'bg-(--surface) text-(--foreground) hover:bg-(--surface-elevated)'
                       }`}
                     >
                       {team}
@@ -279,13 +279,13 @@ export default function ServersFilters({
 
             {/* Downtime Duration Filter */}
             <div>
-              <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">
+              <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">
                 Downtime Duration
               </label>
               <select
                 value={filters.downtimeDuration || ''}
                 onChange={(e) => updateFilter('downtimeDuration', e.target.value || undefined)}
-                className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">All</option>
                 <option value="5m">Less than 5 min</option>
@@ -299,13 +299,13 @@ export default function ServersFilters({
 
             {/* Time Range Filter */}
             <div>
-              <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">
+              <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">
                 Time Range
               </label>
               <select
                 value={filters.timeRange}
                 onChange={(e) => updateFilter('timeRange', e.target.value)}
-                className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="1h">Last 1 hour</option>
                 <option value="6h">Last 6 hours</option>

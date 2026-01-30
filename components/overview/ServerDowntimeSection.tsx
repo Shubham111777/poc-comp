@@ -17,14 +17,14 @@ export default function ServerDowntimeSection({ data }: ServerDowntimeSectionPro
   }));
 
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
+    <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-[var(--foreground)]">Server Downtime</h2>
+        <h2 className="text-lg font-semibold text-(--foreground)">Server Downtime</h2>
         <button
           onClick={(e) => {
             e.stopPropagation();
           }}
-          className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+          className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
           title="Current server downtime status and historical trends"
         >
           ℹ️
@@ -42,12 +42,12 @@ export default function ServerDowntimeSection({ data }: ServerDowntimeSectionPro
           </div>
 
           <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-            <div className="text-sm text-[var(--text-secondary)] mb-1">Longest Downtime</div>
-            <div className="text-lg font-semibold text-[var(--foreground)]">
+            <div className="text-sm text-(--text-secondary) mb-1">Longest Downtime</div>
+            <div className="text-lg font-semibold text-(--foreground)">
               {data.longestOngoingDowntime ? (
                 <>
                   <div>{data.longestOngoingDowntime.duration}</div>
-                  <div className="text-xs text-[var(--text-secondary)] mt-1">
+                  <div className="text-xs text-(--text-secondary) mt-1">
                     {data.longestOngoingDowntime.serverName}
                   </div>
                 </>
@@ -58,15 +58,15 @@ export default function ServerDowntimeSection({ data }: ServerDowntimeSectionPro
           </div>
 
           <div className="p-4 rounded-lg bg-gray-50 border border-gray-200">
-            <div className="text-sm text-[var(--text-secondary)] mb-1">Total Today</div>
-            <div className="text-2xl font-bold text-[var(--foreground)]">{data.totalDowntimeToday}</div>
+            <div className="text-sm text-(--text-secondary) mb-1">Total Today</div>
+            <div className="text-2xl font-bold text-(--foreground)">{data.totalDowntimeToday}</div>
           </div>
         </div>
 
         {/* Sparkline Chart */}
         {chartData.length > 0 && (
           <div className="mt-4">
-            <div className="text-xs text-[var(--text-secondary)] mb-2">Downtime Trend (Last 24h)</div>
+            <div className="text-xs text-(--text-secondary) mb-2">Downtime Trend (Last 24h)</div>
             <div className="h-24">
               <LineChart
                 data={chartData}

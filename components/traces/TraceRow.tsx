@@ -53,7 +53,7 @@ export default function TraceRow({ trace, onViewDetails }: TraceRowProps) {
   };
 
   return (
-    <div className={`border-b border-[var(--border-color)] ${
+    <div className={`border-b border-(--border-color) ${
       isFailed ? 'bg-red-900/10' : isSlow ? 'bg-yellow-900/10' : ''
     }`}>
       <div
@@ -62,7 +62,7 @@ export default function TraceRow({ trace, onViewDetails }: TraceRowProps) {
       >
         <div className="flex items-center gap-4">
           <div className="flex-shrink-0 w-24">
-            <div className="text-xs font-mono text-[var(--text-secondary)]">
+            <div className="text-xs font-mono text-(--text-secondary)">
               {trace.startTime.toLocaleTimeString('en-US', {
                 hour: 'numeric',
                 minute: '2-digit',
@@ -74,17 +74,17 @@ export default function TraceRow({ trace, onViewDetails }: TraceRowProps) {
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-mono text-[var(--foreground)]">Trace ID: {trace.id}</span>
+              <span className="text-xs font-mono text-(--foreground)">Trace ID: {trace.id}</span>
               <span className={`text-xs px-2 py-0.5 rounded ${getStatusColor(trace.status)}`}>
                 {trace.status}
               </span>
               <span className={`text-xs font-semibold ${
-                isSlow ? 'text-orange-600' : 'text-[var(--foreground)]'
+                isSlow ? 'text-orange-600' : 'text-(--foreground)'
               }`}>
                 Duration: {trace.duration} ms
               </span>
             </div>
-            <div className="text-xs text-[var(--text-secondary)]">
+            <div className="text-xs text-(--text-secondary)">
               Path: {trace.path}
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function TraceRow({ trace, onViewDetails }: TraceRowProps) {
                 e.stopPropagation();
                 onViewDetails(trace);
               }}
-                    className="text-xs text-[var(--status-maintenance)] hover:underline"
+                    className="text-xs text-(--status-maintenance) hover:underline"
             >
               View Details
             </button>
@@ -105,10 +105,10 @@ export default function TraceRow({ trace, onViewDetails }: TraceRowProps) {
 
         {/* Expanded Details */}
         {isExpanded && (
-          <div className="mt-3 pt-3 border-t border-[var(--border-color)]">
+          <div className="mt-3 pt-3 border-t border-(--border-color)">
             <div className="grid grid-cols-3 gap-4 text-xs">
               <div>
-                <div className="font-semibold text-[var(--text-secondary)] mb-1">Correlation</div>
+                <div className="font-semibold text-(--text-secondary) mb-1">Correlation</div>
                 <div className="space-y-1">
                   {trace.relatedLogs && trace.relatedLogs.length > 0 && (
                     <button
@@ -144,21 +144,21 @@ export default function TraceRow({ trace, onViewDetails }: TraceRowProps) {
                 </div>
               </div>
               <div>
-                <div className="font-semibold text-[var(--text-secondary)] mb-1">Spans</div>
+                <div className="font-semibold text-(--text-secondary) mb-1">Spans</div>
                 <div className="space-y-1">
                   {trace.spans.slice(0, 3).map((span) => (
-                    <div key={span.id} className="text-[var(--foreground)]">
+                    <div key={span.id} className="text-(--foreground)">
                       {span.name}: {span.duration}ms
                     </div>
                   ))}
                   {trace.spans.length > 3 && (
-                    <div className="text-[var(--text-secondary)]">+{trace.spans.length - 3} more</div>
+                    <div className="text-(--text-secondary)">+{trace.spans.length - 3} more</div>
                   )}
                 </div>
               </div>
               <div>
-                <div className="font-semibold text-[var(--text-secondary)] mb-1">Context</div>
-                <div className="space-y-1 text-[var(--foreground)]">
+                <div className="font-semibold text-(--text-secondary) mb-1">Context</div>
+                <div className="space-y-1 text-(--foreground)">
                   {trace.serverId && <div>Server: {trace.serverId}</div>}
                   {trace.nodeId && <div>Node: {trace.nodeId}</div>}
                   {trace.podId && <div>Pod: {trace.podId}</div>}

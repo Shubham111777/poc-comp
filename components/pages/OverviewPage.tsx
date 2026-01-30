@@ -343,18 +343,18 @@ export default function OverviewPage() {
   if (loading || !data) {
     return (
       <div className="flex items-center justify-center h-full">
-        <div className="text-[var(--text-secondary)]">Loading overview data...</div>
+        <div className="text-(--text-secondary)">Loading overview data...</div>
       </div>
     );
   }
 
   return (
-    <div className="h-full overflow-y-auto p-6 bg-[var(--background)]">
+    <div className="h-full overflow-y-auto p-6 bg-(--background)">
       <div className="max-w-[1800px] mx-auto space-y-6">
         {/* Page Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-[var(--foreground)]">Infrastructure Overview</h1>
-          <p className="text-sm text-[var(--text-secondary)] mt-1">
+          <h1 className="text-2xl font-bold text-(--foreground)">Infrastructure Overview</h1>
+          <p className="text-sm text-(--text-secondary) mt-1">
             Zone: {zone} | Environment: {environment} | Scope: {serverScope.replace('_', ' ')}
           </p>
         </div>

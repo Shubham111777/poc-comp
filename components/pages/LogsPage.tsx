@@ -231,9 +231,9 @@ export default function LogsPage() {
       />
 
       {/* Header */}
-      <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm mb-6">
-        <h1 className="text-2xl font-bold text-[var(--foreground)] mb-4">Logs</h1>
-        <div className="text-sm text-[var(--text-secondary)]">
+      <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm mb-6">
+        <h1 className="text-2xl font-bold text-(--foreground) mb-4">Logs</h1>
+        <div className="text-sm text-(--text-secondary)">
           <div>Context:</div>
           {contextServer && <div>Server: {contextServer}</div>}
           <div>Environment: {contextEnv}</div>
@@ -256,21 +256,21 @@ export default function LogsPage() {
       />
 
       {/* Logs List */}
-      <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg shadow-sm">
-        <div className="p-4 border-b border-[var(--border-color)]">
+      <div className="bg-(--surface) border border-(--border-color) rounded-lg shadow-sm">
+        <div className="p-4 border-b border-(--border-color)">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="text-lg font-semibold text-(--foreground)">
               Log Entries ({filteredLogs.length})
             </h2>
           </div>
         </div>
 
         {loading ? (
-          <div className="p-8 text-center text-[var(--text-secondary)]">Loading logs...</div>
+          <div className="p-8 text-center text-(--text-secondary)">Loading logs...</div>
         ) : filteredLogs.length === 0 ? (
-          <div className="p-8 text-center text-[var(--text-secondary)]">No logs found matching filters</div>
+          <div className="p-8 text-center text-(--text-secondary)">No logs found matching filters</div>
         ) : (
-          <div className="divide-y divide-[var(--border-color)]">
+          <div className="divide-y divide-(--border-color)">
             {filteredLogs.map((log) => (
               <LogEntryComponent key={log.id} entry={log} keyword={filters.keyword} />
             ))}

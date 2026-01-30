@@ -84,7 +84,7 @@ export default function APIListTab() {
     <div className="h-full overflow-y-auto p-6 space-y-6">
       <div>
         <h1 className="text-2xl font-bold mb-2">API Observability - API List</h1>
-        <p className="text-sm text-[var(--text-secondary)]">
+        <p className="text-sm text-(--text-secondary)">
           Inventory and governance. Answer: "What APIs do we have and who owns them?"
         </p>
       </div>
@@ -126,22 +126,22 @@ export default function APIListTab() {
       </div>
 
       {/* API Inventory Table */}
-      <div className="bg-white border border-[var(--border-color)] rounded-lg">
+      <div className="bg-white border border-(--border-color) rounded-lg">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">API Name</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Service</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Owner</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Runtime</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Last Seen</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Traffic (24h)</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">SLA Defined</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Health</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">API Name</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Service</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Owner</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Runtime</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Last Seen</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Traffic (24h)</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">SLA Defined</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Health</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--border-color)]">
+            <tbody className="divide-y divide-(--border-color)">
               {filteredInventory.map((item, idx) => (
                 <tr
                   key={idx}
@@ -151,7 +151,7 @@ export default function APIListTab() {
                 >
                   <td className="px-4 py-3">
                     <div className="font-semibold text-sm">{item.name}</div>
-                    <div className="font-mono text-xs text-[var(--text-secondary)]">{item.endpoint}</div>
+                    <div className="font-mono text-xs text-(--text-secondary)">{item.endpoint}</div>
                     {item.isNewlyDiscovered && (
                       <span className="inline-block mt-1 px-2 py-0.5 bg-blue-100 text-blue-800 rounded text-xs">
                         NEW
@@ -166,7 +166,7 @@ export default function APIListTab() {
                   <td className="px-4 py-3 text-sm">{item.service}</td>
                   <td className="px-4 py-3 text-sm">{item.owner}</td>
                   <td className="px-4 py-3 text-sm font-mono text-xs">{item.runtime}</td>
-                  <td className="px-4 py-3 text-sm text-[var(--text-secondary)]">
+                  <td className="px-4 py-3 text-sm text-(--text-secondary)">
                     {item.lastSeen.toLocaleString()}
                   </td>
                   <td className="px-4 py-3 text-sm font-semibold">
@@ -197,24 +197,24 @@ export default function APIListTab() {
 
       {/* Summary Stats */}
       <div className="grid grid-cols-4 gap-4">
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
-          <div className="text-xs text-[var(--text-secondary)] mb-1">Total APIs</div>
+        <div className="bg-white border border-(--border-color) rounded-lg p-4">
+          <div className="text-xs text-(--text-secondary) mb-1">Total APIs</div>
           <div className="text-2xl font-bold">{inventory.length}</div>
         </div>
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
-          <div className="text-xs text-[var(--text-secondary)] mb-1">Without SLA</div>
+        <div className="bg-white border border-(--border-color) rounded-lg p-4">
+          <div className="text-xs text-(--text-secondary) mb-1">Without SLA</div>
           <div className="text-2xl font-bold text-red-600">
             {inventory.filter(i => !i.slaDefined).length}
           </div>
         </div>
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
-          <div className="text-xs text-[var(--text-secondary)] mb-1">Newly Discovered</div>
+        <div className="bg-white border border-(--border-color) rounded-lg p-4">
+          <div className="text-xs text-(--text-secondary) mb-1">Newly Discovered</div>
           <div className="text-2xl font-bold text-blue-600">
             {inventory.filter(i => i.isNewlyDiscovered).length}
           </div>
         </div>
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
-          <div className="text-xs text-[var(--text-secondary)] mb-1">Unused</div>
+        <div className="bg-white border border-(--border-color) rounded-lg p-4">
+          <div className="text-xs text-(--text-secondary) mb-1">Unused</div>
           <div className="text-2xl font-bold text-gray-600">
             {inventory.filter(i => i.isUnused).length}
           </div>

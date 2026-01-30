@@ -34,20 +34,20 @@ export default function TracesFilters({
 
   const getStatusColor = (status: TraceStatus) => {
     switch (status) {
-      case 'ERROR': return 'bg-[var(--status-critical)]';
-      case 'TIMEOUT': return 'bg-[var(--status-degraded)]';
-      case 'SUCCESS': return 'bg-[var(--status-healthy)]';
+      case 'ERROR': return 'bg-(--status-critical)';
+      case 'TIMEOUT': return 'bg-(--status-degraded)';
+      case 'SUCCESS': return 'bg-(--status-healthy)';
     }
   };
 
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4 shadow-sm mb-6">
-      <h3 className="text-sm font-semibold text-[var(--foreground)] mb-4">Filters</h3>
+    <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4 shadow-sm mb-6">
+      <h3 className="text-sm font-semibold text-(--foreground) mb-4">Filters</h3>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {/* Status */}
         <div>
-          <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Status</label>
+          <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Status</label>
           <div className="flex flex-wrap gap-1.5">
             {statusOptions.map((status) => (
               <button
@@ -56,7 +56,7 @@ export default function TracesFilters({
                 className={`px-2 py-1 rounded text-xs transition-colors ${
                   filters.status.includes(status)
                     ? `${getStatusColor(status)} text-white`
-                    : 'bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
+                    : 'bg-(--surface) text-(--foreground) hover:bg-(--surface-elevated)'
                 }`}
               >
                 {status}
@@ -67,7 +67,7 @@ export default function TracesFilters({
 
         {/* Component Type */}
         <div>
-          <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Component</label>
+          <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Component</label>
           <div className="flex flex-wrap gap-1.5">
             {componentTypes.map((component) => (
               <button
@@ -76,7 +76,7 @@ export default function TracesFilters({
                 className={`px-2 py-1 rounded text-xs transition-colors ${
                   filters.componentType.includes(component)
                     ? 'bg-blue-600 text-white'
-                    : 'bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
+                    : 'bg-(--surface) text-(--foreground) hover:bg-(--surface-elevated)'
                 }`}
               >
                 {component}
@@ -87,55 +87,55 @@ export default function TracesFilters({
 
         {/* Latency Range */}
         <div>
-          <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Latency (ms)</label>
+          <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Latency (ms)</label>
           <div className="flex gap-2">
             <input
               type="number"
               placeholder="Min"
               value={filters.latencyMin || ''}
               onChange={(e) => updateFilter('latencyMin', e.target.value ? Number(e.target.value) : undefined)}
-              className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <input
               type="number"
               placeholder="Max"
               value={filters.latencyMax || ''}
               onChange={(e) => updateFilter('latencyMax', e.target.value ? Number(e.target.value) : undefined)}
-              className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
         </div>
 
         {/* Duration Range */}
         <div>
-          <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Duration (ms)</label>
+          <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Duration (ms)</label>
           <div className="flex gap-2">
             <input
               type="number"
               placeholder="Min"
               value={filters.durationMin || ''}
               onChange={(e) => updateFilter('durationMin', e.target.value ? Number(e.target.value) : undefined)}
-              className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <input
               type="number"
               placeholder="Max"
               value={filters.durationMax || ''}
               onChange={(e) => updateFilter('durationMax', e.target.value ? Number(e.target.value) : undefined)}
-              className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
         </div>
 
         {/* Keyword Search */}
         <div>
-          <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Keyword Search</label>
+          <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Keyword Search</label>
           <input
             type="text"
             value={filters.keyword}
             onChange={(e) => updateFilter('keyword', e.target.value)}
             placeholder="Search traces..."
-            className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
       </div>

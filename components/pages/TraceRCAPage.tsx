@@ -261,8 +261,8 @@ export default function TraceRCAPage() {
             node.error ? 'bg-red-500' : 'bg-blue-500'
           }`} />
           <span className="font-semibold">{node.name}</span>
-          <span className="text-xs text-[var(--text-secondary)]">({node.type})</span>
-          <span className="text-xs font-mono text-[var(--text-secondary)]">
+          <span className="text-xs text-(--text-secondary)">({node.type})</span>
+          <span className="text-xs font-mono text-(--text-secondary)">
             {node.timeSpent}ms
           </span>
           {node.error && (
@@ -282,59 +282,59 @@ export default function TraceRCAPage() {
     <div className="h-full overflow-y-auto p-6 space-y-6">
       <div>
         <h1 className="text-2xl font-bold mb-2">Trace / Root Cause Analysis (TRA)</h1>
-        <p className="text-sm text-[var(--text-secondary)]">
+        <p className="text-sm text-(--text-secondary)">
           Deep-dive investigation. Answer: "Why did THIS request fail or become slow?"
         </p>
       </div>
 
       {/* Trace Summary */}
-      <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+      <div className="bg-white border border-(--border-color) rounded-lg p-6">
         <h2 className="text-lg font-semibold mb-4">Trace Summary</h2>
         <div className="grid grid-cols-4 gap-6">
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Trace ID</div>
+            <div className="text-xs text-(--text-secondary) mb-1">Trace ID</div>
             <div className="font-mono text-sm font-semibold">{traceSummary.traceId}</div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">API Name</div>
+            <div className="text-xs text-(--text-secondary) mb-1">API Name</div>
             <div className="text-sm font-semibold">{traceSummary.apiName}</div>
-            <div className="font-mono text-xs text-[var(--text-secondary)]">
+            <div className="font-mono text-xs text-(--text-secondary)">
               {traceSummary.httpMethod} {traceSummary.endpoint}
             </div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Status</div>
+            <div className="text-xs text-(--text-secondary) mb-1">Status</div>
             <div className={`text-lg font-bold ${getStatusColor(traceSummary.status)}`}>
               {traceSummary.status}
             </div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Total Duration</div>
+            <div className="text-xs text-(--text-secondary) mb-1">Total Duration</div>
             <div className="text-lg font-bold">{traceSummary.totalDuration}ms</div>
           </div>
         </div>
         <div className="grid grid-cols-4 gap-6 mt-4">
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Timestamp</div>
+            <div className="text-xs text-(--text-secondary) mb-1">Timestamp</div>
             <div className="text-sm">{traceSummary.timestamp.toLocaleString()}</div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Service</div>
+            <div className="text-xs text-(--text-secondary) mb-1">Service</div>
             <div className="text-sm">{traceSummary.service}</div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Zone</div>
+            <div className="text-xs text-(--text-secondary) mb-1">Zone</div>
             <div className="text-sm">{traceSummary.zone}</div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Servers</div>
+            <div className="text-xs text-(--text-secondary) mb-1">Servers</div>
             <div className="text-sm">{traceSummary.servers.join(', ')}</div>
           </div>
         </div>
       </div>
 
       {/* Execution Timeline */}
-      <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+      <div className="bg-white border border-(--border-color) rounded-lg p-6">
         <h2 className="text-lg font-semibold mb-4">Execution Timeline</h2>
         <div className="space-y-3">
           {executionSteps.map((step, idx) => (
@@ -346,21 +346,21 @@ export default function TraceRCAPage() {
                     {step.status.toUpperCase()}
                   </span>
                   {step.duration > 0 && (
-                    <span className="text-xs text-[var(--text-secondary)]">
+                    <span className="text-xs text-(--text-secondary)">
                       {step.duration}ms
                     </span>
                   )}
                 </div>
                 {step.details && (
-                  <div className="text-xs text-[var(--text-secondary)] ml-4">{step.details}</div>
+                  <div className="text-xs text-(--text-secondary) ml-4">{step.details}</div>
                 )}
                 {step.dependency && (
-                  <div className="text-xs text-[var(--text-secondary)] ml-4 mt-1">
+                  <div className="text-xs text-(--text-secondary) ml-4 mt-1">
                     {step.dependency.type}: {step.dependency.name} ({step.dependency.duration}ms)
                   </div>
                 )}
               </div>
-              <div className="text-xs text-[var(--text-secondary)] font-mono">
+              <div className="text-xs text-(--text-secondary) font-mono">
                 {step.timestamp.toLocaleTimeString()}
               </div>
             </div>
@@ -376,25 +376,25 @@ export default function TraceRCAPage() {
           </h2>
           <div className="space-y-3">
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">What Failed</div>
+              <div className="text-xs text-(--text-secondary) mb-1">What Failed</div>
               <div className="text-sm font-semibold">{rootCause.whatFailed}</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">Where It Failed</div>
+              <div className="text-xs text-(--text-secondary) mb-1">Where It Failed</div>
               <div className="text-sm font-semibold">{rootCause.whereFailed}</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">Why It Failed</div>
+              <div className="text-xs text-(--text-secondary) mb-1">Why It Failed</div>
               <div className="text-sm">{rootCause.whyFailed}</div>
             </div>
             {rootCause.whatChanged && (
               <div>
-                <div className="text-xs text-[var(--text-secondary)] mb-1">What Changed</div>
+                <div className="text-xs text-(--text-secondary) mb-1">What Changed</div>
                 <div className="text-sm">{rootCause.whatChanged}</div>
               </div>
             )}
             <div className="flex items-center gap-2 pt-2 border-t border-red-200">
-              <span className="text-xs text-[var(--text-secondary)]">Confidence:</span>
+              <span className="text-xs text-(--text-secondary)">Confidence:</span>
               <span className="text-sm font-semibold">{rootCause.confidence}%</span>
             </div>
           </div>
@@ -403,7 +403,7 @@ export default function TraceRCAPage() {
 
       {/* Dependency Tree */}
       {dependencyTree && (
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+        <div className="bg-white border border-(--border-color) rounded-lg p-6">
           <h2 className="text-lg font-semibold mb-4">Dependency Tree (Request-scoped)</h2>
           <div className="font-mono text-sm">
             {renderDependencyTree(dependencyTree)}
@@ -413,11 +413,11 @@ export default function TraceRCAPage() {
 
       {/* Server Context */}
       {serverContext && (
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+        <div className="bg-white border border-(--border-color) rounded-lg p-6">
           <h2 className="text-lg font-semibold mb-4">Server Context (at request time)</h2>
           <div className="grid grid-cols-3 gap-6">
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">CPU Usage</div>
+              <div className="text-xs text-(--text-secondary) mb-1">CPU Usage</div>
               <div className={`text-lg font-bold ${
                 serverContext.cpuUsage > 80 ? 'text-red-600' : 
                 serverContext.cpuUsage > 60 ? 'text-yellow-600' : 
@@ -427,7 +427,7 @@ export default function TraceRCAPage() {
               </div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">Memory Usage</div>
+              <div className="text-xs text-(--text-secondary) mb-1">Memory Usage</div>
               <div className={`text-lg font-bold ${
                 serverContext.memoryUsage > 80 ? 'text-red-600' : 
                 serverContext.memoryUsage > 60 ? 'text-yellow-600' : 
@@ -437,7 +437,7 @@ export default function TraceRCAPage() {
               </div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">Thread Pool Saturation</div>
+              <div className="text-xs text-(--text-secondary) mb-1">Thread Pool Saturation</div>
               <div className={`text-lg font-bold ${
                 serverContext.threadPoolSaturation > 80 ? 'text-red-600' : 
                 serverContext.threadPoolSaturation > 60 ? 'text-yellow-600' : 
@@ -447,14 +447,14 @@ export default function TraceRCAPage() {
               </div>
             </div>
           </div>
-          <div className="mt-4 text-xs text-[var(--text-secondary)]">
+          <div className="mt-4 text-xs text-(--text-secondary)">
             Timestamp: {serverContext.timestamp.toLocaleString()}
           </div>
         </div>
       )}
 
       {/* Logs Preview */}
-      <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+      <div className="bg-white border border-(--border-color) rounded-lg p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold">Logs Preview (filtered by trace ID)</h2>
           <button
@@ -467,7 +467,7 @@ export default function TraceRCAPage() {
         <div className="space-y-2 font-mono text-xs">
           {logs.map((log, idx) => (
             <div key={idx} className="flex items-start gap-4 p-2 rounded hover:bg-gray-50">
-              <div className="text-[var(--text-secondary)] min-w-[120px]">
+              <div className="text-(--text-secondary) min-w-[120px]">
                 {log.timestamp.toLocaleTimeString()}
               </div>
               <div className={`min-w-[60px] font-semibold ${getLogLevelColor(log.level)}`}>
@@ -477,7 +477,7 @@ export default function TraceRCAPage() {
             </div>
           ))}
         </div>
-        <div className="mt-4 text-xs text-[var(--text-secondary)] text-center">
+        <div className="mt-4 text-xs text-(--text-secondary) text-center">
           Showing {logs.length} log entries. Click "View Full Logs" to see all logs for this trace.
         </div>
       </div>

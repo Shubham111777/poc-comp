@@ -36,20 +36,20 @@ export default function RecentChanges({ data }: RecentChangesProps) {
       case 'MAINTENANCE_WINDOW':
         return 'bg-yellow-900/20 border-yellow-800/50';
       default:
-        return 'bg-[var(--surface)] border-[var(--border-color)]';
+        return 'bg-(--surface) border-(--border-color)';
     }
   };
 
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
+    <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <h2 className="text-lg font-semibold text-[var(--foreground)]">Recent Changes</h2>
+          <h2 className="text-lg font-semibold text-(--foreground)">Recent Changes</h2>
           <button
             onClick={(e) => {
               e.stopPropagation();
             }}
-            className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+            className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
             title="Recent infrastructure changes including server restarts, config changes, and maintenance windows"
           >
             ℹ️
@@ -65,7 +65,7 @@ export default function RecentChanges({ data }: RecentChangesProps) {
 
       <div className="space-y-3">
         {data.length === 0 ? (
-          <div className="text-center py-8 text-[var(--text-secondary)]">No recent changes</div>
+          <div className="text-center py-8 text-(--text-secondary)">No recent changes</div>
         ) : (
           data.map((change) => (
             <div
@@ -76,10 +76,10 @@ export default function RecentChanges({ data }: RecentChangesProps) {
               <div className="flex items-start gap-2">
                 <span className="text-lg">{getChangeTypeIcon(change.type)}</span>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium text-[var(--foreground)] mb-1">
+                  <div className="text-sm font-medium text-(--foreground) mb-1">
                     {change.description}
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] flex-wrap">
+                  <div className="flex items-center gap-2 text-xs text-(--text-secondary) flex-wrap">
                     <span>{change.timestamp.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}</span>
                     {change.serverName && (
                       <>
@@ -100,7 +100,7 @@ export default function RecentChanges({ data }: RecentChangesProps) {
                     <span className={`px-1.5 py-0.5 rounded text-xs ${
                       change.source === 'AUTOMATION' 
                         ? 'bg-blue-100 text-blue-700'
-                        : 'bg-[var(--surface)] text-gray-700'
+                        : 'bg-(--surface) text-gray-700'
                     }`}>
                       {change.source}
                     </span>

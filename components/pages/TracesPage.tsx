@@ -219,9 +219,9 @@ export default function TracesPage() {
       />
 
       {/* Header */}
-      <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm mb-6">
-        <h1 className="text-2xl font-bold text-[var(--foreground)] mb-4">Traces</h1>
-        <div className="text-sm text-[var(--text-secondary)]">
+      <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm mb-6">
+        <h1 className="text-2xl font-bold text-(--foreground) mb-4">Traces</h1>
+        <div className="text-sm text-(--text-secondary)">
           <div>Context:</div>
           <div>Environment: {contextEnv}</div>
           <div>Zone: {contextZone}</div>
@@ -237,21 +237,21 @@ export default function TracesPage() {
       <TracesFilters filters={filters} onFiltersChange={setFilters} />
 
       {/* Traces List */}
-      <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg shadow-sm">
-        <div className="p-4 border-b border-[var(--border-color)]">
+      <div className="bg-(--surface) border border-(--border-color) rounded-lg shadow-sm">
+        <div className="p-4 border-b border-(--border-color)">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="text-lg font-semibold text-(--foreground)">
               Trace Entries ({filteredTraces.length})
             </h2>
           </div>
         </div>
 
         {loading ? (
-          <div className="p-8 text-center text-[var(--text-secondary)]">Loading traces...</div>
+          <div className="p-8 text-center text-(--text-secondary)">Loading traces...</div>
         ) : filteredTraces.length === 0 ? (
-          <div className="p-8 text-center text-[var(--text-secondary)]">No traces found matching filters</div>
+          <div className="p-8 text-center text-(--text-secondary)">No traces found matching filters</div>
         ) : (
-          <div className="divide-y divide-[var(--border-color)]">
+          <div className="divide-y divide-(--border-color)">
             {filteredTraces.map((trace) => (
               <TraceRow key={trace.id} trace={trace} onViewDetails={setSelectedTrace} />
             ))}

@@ -47,52 +47,52 @@ export default function PodDetailPage() {
   if (loading || !pod) {
     return (
       <div className="flex items-center justify-center h-full">
-        <div className="text-[var(--text-secondary)]">Loading pod details...</div>
+        <div className="text-(--text-secondary)">Loading pod details...</div>
       </div>
     );
   }
 
   return (
-    <div className="h-full overflow-y-auto p-6 bg-[var(--background)]">
+    <div className="h-full overflow-y-auto p-6 bg-(--background)">
       <div className="max-w-[1800px] mx-auto space-y-6">
         {/* Breadcrumbs */}
-        <div className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-          <button onClick={() => router.push('/')} className="hover:text-[var(--foreground)]">
+        <div className="flex items-center gap-2 text-sm text-(--text-secondary)">
+          <button onClick={() => router.push('/')} className="hover:text-(--foreground)">
             Overview
           </button>
           <span>›</span>
           <button
             onClick={() => router.push('/infrastructure/kubernetes')}
-            className="hover:text-[var(--foreground)]"
+            className="hover:text-(--foreground)"
           >
             Kubernetes
           </button>
           <span>›</span>
           <button
             onClick={() => router.push(`/infrastructure/kubernetes/${clusterId}`)}
-            className="hover:text-[var(--foreground)]"
+            className="hover:text-(--foreground)"
           >
             {pod.clusterName}
           </button>
           <span>›</span>
           <button
             onClick={() => router.push(`/infrastructure/kubernetes/${clusterId}/nodes/${nodeId}`)}
-            className="hover:text-[var(--foreground)]"
+            className="hover:text-(--foreground)"
           >
             {pod.nodeName}
           </button>
           <span>›</span>
-          <span className="text-[var(--foreground)]">{pod.name}</span>
+          <span className="text-(--foreground)">{pod.name}</span>
         </div>
 
         {/* Pod Header */}
-        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
-          <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">
+        <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
+          <h1 className="text-2xl font-bold text-(--foreground) mb-2">
             {pod.name} | {pod.status} | {pod.namespace}
           </h1>
           <div className="grid grid-cols-4 gap-6 mt-4">
             <div>
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Status</div>
+              <div className="text-sm text-(--text-secondary) mb-1">Status</div>
               <div className={`text-xl font-bold ${
                 pod.status === 'CrashLoopBackOff' ? 'text-red-600' :
                 pod.status === 'Pending' ? 'text-yellow-600' : 'text-green-600'
@@ -101,25 +101,25 @@ export default function PodDetailPage() {
               </div>
             </div>
             <div>
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Restart Count</div>
+              <div className="text-sm text-(--text-secondary) mb-1">Restart Count</div>
               <div className="text-xl font-bold">{pod.restartCount}</div>
             </div>
             <div>
-              <div className="text-sm text-[var(--text-secondary)] mb-1">CPU Usage</div>
+              <div className="text-sm text-(--text-secondary) mb-1">CPU Usage</div>
               <div className="text-xl font-bold">{pod.cpuUsage.toFixed(1)}%</div>
             </div>
             <div>
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Memory Usage</div>
+              <div className="text-sm text-(--text-secondary) mb-1">Memory Usage</div>
               <div className="text-xl font-bold">{pod.memoryUsage.toFixed(1)}%</div>
             </div>
           </div>
-          <div className="mt-4 text-sm text-[var(--text-secondary)]">
+          <div className="mt-4 text-sm text-(--text-secondary)">
             Node: {pod.nodeName} | Cluster: {pod.clusterName}
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="border-b border-[var(--border-color)]">
+        <div className="border-b border-(--border-color)">
           <nav className="flex gap-1">
             {(['health', 'logs', 'events', 'traces'] as const).map((tab) => (
               <button
@@ -128,7 +128,7 @@ export default function PodDetailPage() {
                 className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors capitalize ${
                   activeTab === tab
                     ? 'border-blue-600 text-blue-600'
-                    : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--foreground)]'
+                    : 'border-transparent text-(--text-secondary) hover:text-(--foreground)'
                 }`}
               >
                 {tab}
@@ -140,16 +140,16 @@ export default function PodDetailPage() {
         {/* Tab Content */}
         <div className="mt-6">
           {activeTab === 'health' && (
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
-              <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Pod Health</h3>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6">
+              <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Pod Health</h3>
               <div className="space-y-4">
                 <div className="p-4 bg-gray-50 rounded">
-                  <div className="text-sm text-[var(--text-secondary)] mb-1">Created</div>
-                  <div className="text-[var(--foreground)]">{pod.createdAt.toLocaleString()}</div>
+                  <div className="text-sm text-(--text-secondary) mb-1">Created</div>
+                  <div className="text-(--foreground)">{pod.createdAt.toLocaleString()}</div>
                 </div>
                 <div className="p-4 bg-gray-50 rounded">
-                  <div className="text-sm text-[var(--text-secondary)] mb-1">Last Updated</div>
-                  <div className="text-[var(--foreground)]">{pod.lastUpdated.toLocaleString()}</div>
+                  <div className="text-sm text-(--text-secondary) mb-1">Last Updated</div>
+                  <div className="text-(--foreground)">{pod.lastUpdated.toLocaleString()}</div>
                 </div>
                 {pod.restartCount > 0 && (
                   <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
@@ -163,23 +163,23 @@ export default function PodDetailPage() {
           )}
 
           {activeTab === 'logs' && (
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
-              <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Pod Logs</h3>
-              <div className="text-center py-8 text-[var(--text-secondary)]">Pod logs will be displayed here</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6">
+              <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Pod Logs</h3>
+              <div className="text-center py-8 text-(--text-secondary)">Pod logs will be displayed here</div>
             </div>
           )}
 
           {activeTab === 'events' && (
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
-              <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Pod Events</h3>
-              <div className="text-center py-8 text-[var(--text-secondary)]">Pod events timeline will be displayed here</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6">
+              <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Pod Events</h3>
+              <div className="text-center py-8 text-(--text-secondary)">Pod events timeline will be displayed here</div>
             </div>
           )}
 
           {activeTab === 'traces' && (
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
-              <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Request Traces</h3>
-              <div className="text-center py-8 text-[var(--text-secondary)]">
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6">
+              <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Request Traces</h3>
+              <div className="text-center py-8 text-(--text-secondary)">
                 Request path: Ingress → Service → Pod traces will be displayed here
               </div>
             </div>

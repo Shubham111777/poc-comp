@@ -19,7 +19,7 @@ export default function TimelineChart({
 }: TimelineChartProps) {
   if (events.length === 0) {
     return (
-      <div className="h-full flex items-center justify-center text-[var(--text-secondary)]">
+      <div className="h-full flex items-center justify-center text-(--text-secondary)">
         No timeline data available
       </div>
     );

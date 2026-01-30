@@ -130,21 +130,21 @@ export default function DependenciesTopologyPage() {
   return (
     <div className="h-full flex">
       {/* Dependency List - 50% */}
-      <div className="w-[50%] border-r border-[var(--border-color)] overflow-y-auto p-6">
+      <div className="w-[50%] border-r border-(--border-color) overflow-y-auto p-6">
         <div className="mb-6">
           <h1 className="text-2xl font-bold mb-2">Dependencies & Topology</h1>
-          <p className="text-sm text-[var(--text-secondary)] mb-4">
+          <p className="text-sm text-(--text-secondary) mb-4">
             Expose service dependencies and hidden coupling
           </p>
 
           {/* Filters */}
           <div className="flex gap-4">
             <div>
-              <label className="text-xs text-[var(--text-secondary)] mb-1 block">Team</label>
+              <label className="text-xs text-(--text-secondary) mb-1 block">Team</label>
               <select
                 value={teamFilter}
                 onChange={(e) => setTeamFilter(e.target.value)}
-                className="px-3 py-2 border border-[var(--border-color)] rounded-lg bg-[var(--background)] text-sm"
+                className="px-3 py-2 border border-(--border-color) rounded-lg bg-(--background) text-sm"
               >
                 {teams.map(team => (
                   <option key={team} value={team}>{team}</option>
@@ -152,11 +152,11 @@ export default function DependenciesTopologyPage() {
               </select>
             </div>
             <div>
-              <label className="text-xs text-[var(--text-secondary)] mb-1 block">Zone</label>
+              <label className="text-xs text-(--text-secondary) mb-1 block">Zone</label>
               <select
                 value={zoneFilter}
                 onChange={(e) => setZoneFilter(e.target.value)}
-                className="px-3 py-2 border border-[var(--border-color)] rounded-lg bg-[var(--background)] text-sm"
+                className="px-3 py-2 border border-(--border-color) rounded-lg bg-(--background) text-sm"
               >
                 {zones.map(zone => (
                   <option key={zone} value={zone}>{zone}</option>
@@ -171,10 +171,10 @@ export default function DependenciesTopologyPage() {
             <div
               key={dep.id}
               onClick={() => setSelectedService(dep.id)}
-              className={`bg-[var(--surface)] border rounded-lg p-4 cursor-pointer transition-all ${
+              className={`bg-(--surface) border rounded-lg p-4 cursor-pointer transition-all ${
                 selectedService === dep.id
                   ? 'border-blue-500 ring-2 ring-blue-200'
-                  : 'border-[var(--border-color)] hover:border-blue-300'
+                  : 'border-(--border-color) hover:border-blue-300'
               }`}
             >
               <h3 className="text-lg font-semibold mb-2">{dep.name}</h3>
@@ -182,17 +182,17 @@ export default function DependenciesTopologyPage() {
                 <span className="px-2 py-1 rounded text-xs bg-blue-100 text-blue-800">
                   {dep.team}
                 </span>
-                <span className="px-2 py-1 rounded text-xs bg-[var(--surface)] text-gray-800">
+                <span className="px-2 py-1 rounded text-xs bg-(--surface) text-gray-800">
                   {dep.zone}
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-4 text-xs">
                 <div>
-                  <div className="text-[var(--text-secondary)] mb-1">Upstream</div>
+                  <div className="text-(--text-secondary) mb-1">Upstream</div>
                   <div className="font-medium">{dep.upstream.length} services</div>
                 </div>
                 <div>
-                  <div className="text-[var(--text-secondary)] mb-1">Downstream</div>
+                  <div className="text-(--text-secondary) mb-1">Downstream</div>
                   <div className="font-medium">{dep.downstream.length} services</div>
                 </div>
               </div>
@@ -215,11 +215,11 @@ export default function DependenciesTopologyPage() {
                   selectedDependency.upstream.map((upstream, idx) => (
                     <div key={idx} className="bg-blue-50 border border-blue-200 rounded p-3">
                       <div className="text-sm font-medium">{upstream}</div>
-                      <div className="text-xs text-[var(--text-secondary)] mt-1">Depends on this service</div>
+                      <div className="text-xs text-(--text-secondary) mt-1">Depends on this service</div>
                     </div>
                   ))
                 ) : (
-                  <div className="text-sm text-[var(--text-secondary)]">No upstream dependencies</div>
+                  <div className="text-sm text-(--text-secondary)">No upstream dependencies</div>
                 )}
               </div>
             </div>
@@ -232,11 +232,11 @@ export default function DependenciesTopologyPage() {
                   selectedDependency.downstream.map((downstream, idx) => (
                     <div key={idx} className="bg-green-50 border border-green-200 rounded p-3">
                       <div className="text-sm font-medium">{downstream}</div>
-                      <div className="text-xs text-[var(--text-secondary)] mt-1">This service depends on</div>
+                      <div className="text-xs text-(--text-secondary) mt-1">This service depends on</div>
                     </div>
                   ))
                 ) : (
-                  <div className="text-sm text-[var(--text-secondary)]">No downstream dependencies</div>
+                  <div className="text-sm text-(--text-secondary)">No downstream dependencies</div>
                 )}
               </div>
             </div>
@@ -249,7 +249,7 @@ export default function DependenciesTopologyPage() {
                   {selectedDependency.externalDeps.map((external, idx) => (
                     <div key={idx} className="bg-yellow-50 border border-yellow-200 rounded p-3">
                       <div className="text-sm font-medium">{external}</div>
-                      <div className="text-xs text-[var(--text-secondary)] mt-1">External dependency</div>
+                      <div className="text-xs text-(--text-secondary) mt-1">External dependency</div>
                     </div>
                   ))}
                 </div>
@@ -266,12 +266,12 @@ export default function DependenciesTopologyPage() {
                 <div className="space-y-2 mt-3">
                   {calculateBlastRadius(selectedDependency.id).length > 0 ? (
                     calculateBlastRadius(selectedDependency.id).map((service, idx) => (
-                      <div key={idx} className="text-sm bg-[var(--surface)] rounded px-3 py-2">
+                      <div key={idx} className="text-sm bg-(--surface) rounded px-3 py-2">
                         {service}
                       </div>
                     ))
                   ) : (
-                    <div className="text-sm text-[var(--text-secondary)]">
+                    <div className="text-sm text-(--text-secondary)">
                       No downstream services would be impacted
                     </div>
                   )}
@@ -282,7 +282,7 @@ export default function DependenciesTopologyPage() {
             {/* Dependency Graph */}
             <div>
               <h3 className="text-sm font-semibold mb-3">Dependency Graph</h3>
-              <div className="bg-[var(--surface)] rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
+              <div className="bg-(--surface) rounded-lg border border-(--border-color) p-4 overflow-hidden">
                 {selectedDependency && graphNodes.length > 0 ? (
                   <DependencyGraph
                     nodes={graphNodes}
@@ -294,7 +294,7 @@ export default function DependenciesTopologyPage() {
                     }}
                   />
                 ) : (
-                  <div className="h-64 flex items-center justify-center text-[var(--text-secondary)]">
+                  <div className="h-64 flex items-center justify-center text-(--text-secondary)">
                     Select a service to view dependency graph
                   </div>
                 )}
@@ -302,7 +302,7 @@ export default function DependenciesTopologyPage() {
             </div>
           </>
         ) : (
-          <div className="text-center text-[var(--text-secondary)] mt-20">
+          <div className="text-center text-(--text-secondary) mt-20">
             <p>Select a service to view dependency information</p>
           </div>
         )}

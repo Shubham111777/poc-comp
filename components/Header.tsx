@@ -31,15 +31,15 @@ export default function Header() {
   };
 
   return (
-    <header className="h-16 bg-[var(--header-bg)] border-b border-[var(--border-color-strong)] flex items-center justify-between px-6 fixed top-0 left-64 right-0 z-40">
+    <header className="h-16 bg-(--header-bg) border-b border-(--border-color-strong) flex items-center justify-between px-6 fixed top-0 left-64 right-0 z-40">
       <div className="flex items-center gap-4 flex-1">
         {/* Zone Selector */}
         <div className="flex items-center gap-2">
-          <label className="text-xs text-[var(--text-secondary)] whitespace-nowrap">Zone:</label>
+          <label className="text-xs text-(--text-secondary) whitespace-nowrap">Zone:</label>
           <select
             value={zone}
             onChange={(e) => setZone(e.target.value as Zone)}
-            className="px-2 py-1 text-sm border border-[var(--border-color)] rounded-md bg-[var(--surface)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[140px]"
+            className="px-2 py-1 text-sm border border-(--border-color) rounded-md bg-(--surface) text-(--foreground) focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[140px]"
           >
             {zones.map((z) => (
               <option key={z} value={z}>{z}</option>
@@ -49,11 +49,11 @@ export default function Header() {
 
         {/* Environment Selector */}
         <div className="flex items-center gap-2">
-          <label className="text-xs text-[var(--text-secondary)] whitespace-nowrap">Environment:</label>
+          <label className="text-xs text-(--text-secondary) whitespace-nowrap">Environment:</label>
           <select
             value={environment}
             onChange={(e) => setEnvironment(e.target.value as Environment)}
-            className="px-2 py-1 text-sm border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[100px]"
+            className="px-2 py-1 text-sm border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[100px]"
           >
             {environments.map((env) => (
               <option key={env} value={env}>{env}</option>
@@ -63,11 +63,11 @@ export default function Header() {
 
         {/* Server Scope Selector */}
         <div className="flex items-center gap-2">
-          <label className="text-xs text-[var(--text-secondary)] whitespace-nowrap">Scope:</label>
+          <label className="text-xs text-(--text-secondary) whitespace-nowrap">Scope:</label>
           <select
             value={serverScope}
             onChange={(e) => setServerScope(e.target.value as ServerScope)}
-            className="px-2 py-1 text-sm border border-[var(--border-color)] rounded-md bg-[var(--surface)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[140px]"
+            className="px-2 py-1 text-sm border border-(--border-color) rounded-md bg-(--surface) text-(--foreground) focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[140px]"
           >
             {serverScopes.map((scope) => (
               <option key={scope} value={scope}>{formatServerScope(scope)}</option>
@@ -77,11 +77,11 @@ export default function Header() {
 
         {/* Global Time Range Selector */}
         <div className="flex items-center gap-2">
-          <label className="text-xs text-[var(--text-secondary)] whitespace-nowrap">Time Range:</label>
+          <label className="text-xs text-(--text-secondary) whitespace-nowrap">Time Range:</label>
           <select
             value={timeRange}
             onChange={(e) => setTimeRange(e.target.value as TimeRange)}
-            className="px-2 py-1 text-sm border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[120px]"
+            className="px-2 py-1 text-sm border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[120px]"
           >
             <option value="15m">Last 15 min</option>
             <option value="1h">Last 1 hour</option>
@@ -95,13 +95,13 @@ export default function Header() {
 
         {/* Global Search */}
         <div className="flex items-center gap-2 flex-1 max-w-md">
-          <label className="text-xs text-[var(--text-secondary)] whitespace-nowrap">Search:</label>
+          <label className="text-xs text-(--text-secondary) whitespace-nowrap">Search:</label>
           <input
             type="text"
             placeholder="Server name, IP, Node, Pod..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-                className="flex-1 px-3 py-1.5 text-sm border border-[var(--border-color)] rounded-md bg-[var(--surface)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 px-3 py-1.5 text-sm border border-(--border-color) rounded-md bg-(--surface) text-(--foreground) focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
       </div>
@@ -120,12 +120,12 @@ export default function Header() {
             onChange={(e) => setAutoRefresh(e.target.checked)}
             className="w-4 h-4"
           />
-          <label htmlFor="auto-refresh" className="text-sm text-[var(--text-secondary)] whitespace-nowrap">
+          <label htmlFor="auto-refresh" className="text-sm text-(--text-secondary) whitespace-nowrap">
             Auto-refresh
           </label>
         </div>
 
-        <div className="text-xs text-[var(--text-secondary)] whitespace-nowrap">
+        <div className="text-xs text-(--text-secondary) whitespace-nowrap">
           Updated: {currentTime ? currentTime.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true }) : '--:--:--'}
         </div>
 

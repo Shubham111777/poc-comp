@@ -95,7 +95,7 @@ export default function SLOReliabilityPage() {
     <div className="h-full overflow-y-auto p-6">
       <div className="mb-6">
         <h1 className="text-2xl font-bold mb-2">SLO / MTTR & Reliability</h1>
-        <p className="text-sm text-[var(--text-secondary)] mb-4">
+        <p className="text-sm text-(--text-secondary) mb-4">
           Reliability insights for SREs and leadership
         </p>
 
@@ -105,7 +105,7 @@ export default function SLOReliabilityPage() {
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               selectedView === 'slo'
                 ? 'bg-blue-600 text-white'
-                : 'bg-[var(--surface)] border border-[var(--border-color)] hover:bg-[var(--surface-elevated)]'
+                : 'bg-(--surface) border border-(--border-color) hover:bg-(--surface-elevated)'
             }`}
           >
             SLO Compliance
@@ -115,7 +115,7 @@ export default function SLOReliabilityPage() {
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               selectedView === 'mttr'
                 ? 'bg-blue-600 text-white'
-                : 'bg-[var(--surface)] border border-[var(--border-color)] hover:bg-[var(--surface-elevated)]'
+                : 'bg-(--surface) border border-(--border-color) hover:bg-(--surface-elevated)'
             }`}
           >
             MTTR Analysis
@@ -128,47 +128,47 @@ export default function SLOReliabilityPage() {
         <>
           {/* SLO Summary */}
           <div className="grid grid-cols-4 gap-4 mb-6">
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4">
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Overall Compliance</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4">
+              <div className="text-sm text-(--text-secondary) mb-1">Overall Compliance</div>
               <div className="text-2xl font-bold">71.25%</div>
               <div className="text-xs text-yellow-600 mt-1">2 services below SLO</div>
             </div>
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4">
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Services Meeting SLO</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4">
+              <div className="text-sm text-(--text-secondary) mb-1">Services Meeting SLO</div>
               <div className="text-2xl font-bold text-green-600">2</div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">of 4 services</div>
+              <div className="text-xs text-(--text-secondary) mt-1">of 4 services</div>
             </div>
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4">
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Error Budget Remaining</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4">
+              <div className="text-sm text-(--text-secondary) mb-1">Error Budget Remaining</div>
               <div className="text-2xl font-bold">53.7%</div>
               <div className="text-xs text-yellow-600 mt-1">Average across services</div>
             </div>
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4">
-              <div className="text-sm text-[var(--text-secondary)] mb-1">At Risk Services</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4">
+              <div className="text-sm text-(--text-secondary) mb-1">At Risk Services</div>
               <div className="text-2xl font-bold text-red-600">2</div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">Below SLO threshold</div>
+              <div className="text-xs text-(--text-secondary) mt-1">Below SLO threshold</div>
             </div>
           </div>
 
           {/* SLO Table */}
-          <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg overflow-hidden">
+          <div className="bg-(--surface) border border-(--border-color) rounded-lg overflow-hidden">
             <table className="w-full">
-              <thead className="bg-gray-50 border-b border-[var(--border-color)]">
+              <thead className="bg-gray-50 border-b border-(--border-color)">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-[var(--text-secondary)] uppercase">Service</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-[var(--text-secondary)] uppercase">Team</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-[var(--text-secondary)] uppercase">SLO Target</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-[var(--text-secondary)] uppercase">Current</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-[var(--text-secondary)] uppercase">Compliance</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-[var(--text-secondary)] uppercase">Error Budget</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-[var(--text-secondary)] uppercase">MTTR</th>
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-(--text-secondary) uppercase">Service</th>
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-(--text-secondary) uppercase">Team</th>
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-(--text-secondary) uppercase">SLO Target</th>
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-(--text-secondary) uppercase">Current</th>
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-(--text-secondary) uppercase">Compliance</th>
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-(--text-secondary) uppercase">Error Budget</th>
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-(--text-secondary) uppercase">MTTR</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border-color)]">
+              <tbody className="divide-y divide-(--border-color)">
                 {mockSLOData.map((service, idx) => (
-                  <tr key={idx} className="hover:bg-[var(--surface-elevated)]">
+                  <tr key={idx} className="hover:bg-(--surface-elevated)">
                     <td className="px-6 py-4 text-sm font-medium">{service.service}</td>
-                    <td className="px-6 py-4 text-sm text-[var(--text-secondary)]">{service.team}</td>
+                    <td className="px-6 py-4 text-sm text-(--text-secondary)">{service.team}</td>
                     <td className="px-6 py-4 text-sm">{service.slo}%</td>
                     <td className={`px-6 py-4 text-sm font-semibold ${
                       service.current >= service.slo ? 'text-green-600' : 'text-red-600'
@@ -213,7 +213,7 @@ export default function SLOReliabilityPage() {
           </div>
 
           {/* Reliability Trends */}
-          <div className="mt-6 bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 overflow-hidden">
+          <div className="mt-6 bg-(--surface) border border-(--border-color) rounded-lg p-6 overflow-hidden">
             <h2 className="text-lg font-semibold mb-4">Reliability Trends</h2>
             <MultiLineChart
               series={sloComplianceTrend}
@@ -227,31 +227,31 @@ export default function SLOReliabilityPage() {
         <>
           {/* MTTR Summary */}
           <div className="grid grid-cols-4 gap-4 mb-6">
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4">
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Average MTTR</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4">
+              <div className="text-sm text-(--text-secondary) mb-1">Average MTTR</div>
               <div className="text-2xl font-bold">20.4 min</div>
               <div className="text-xs text-green-600 mt-1">↓ 5.2 min</div>
             </div>
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4">
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Total Incidents</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4">
+              <div className="text-sm text-(--text-secondary) mb-1">Total Incidents</div>
               <div className="text-2xl font-bold">9</div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">Last 30 days</div>
+              <div className="text-xs text-(--text-secondary) mt-1">Last 30 days</div>
             </div>
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4">
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Best Performing Team</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4">
+              <div className="text-sm text-(--text-secondary) mb-1">Best Performing Team</div>
               <div className="text-2xl font-bold text-green-600">SAPI Team</div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">12 min avg</div>
+              <div className="text-xs text-(--text-secondary) mt-1">12 min avg</div>
             </div>
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4">
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Needs Improvement</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4">
+              <div className="text-sm text-(--text-secondary) mb-1">Needs Improvement</div>
               <div className="text-2xl font-bold text-red-600">Backend Team</div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">45 min avg</div>
+              <div className="text-xs text-(--text-secondary) mt-1">45 min avg</div>
             </div>
           </div>
 
           {/* MTTR by Team */}
-          <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg overflow-hidden mb-6">
-            <div className="p-6 border-b border-[var(--border-color)]">
+          <div className="bg-(--surface) border border-(--border-color) rounded-lg overflow-hidden mb-6">
+            <div className="p-6 border-b border-(--border-color)">
               <h2 className="text-lg font-semibold">MTTR by Team</h2>
             </div>
             <div className="p-6">
@@ -261,7 +261,7 @@ export default function SLOReliabilityPage() {
                     <div className="flex items-center justify-between mb-2">
                       <div>
                         <div className="text-sm font-medium">{team.team}</div>
-                        <div className="text-xs text-[var(--text-secondary)]">{team.incidents} incidents</div>
+                        <div className="text-xs text-(--text-secondary)">{team.incidents} incidents</div>
                       </div>
                       <div className={`text-lg font-semibold ${
                         team.avgMTTR <= 15 ? 'text-green-600' :
@@ -288,7 +288,7 @@ export default function SLOReliabilityPage() {
           </div>
 
           {/* MTTR Trends */}
-          <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 overflow-hidden">
+          <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 overflow-hidden">
             <h2 className="text-lg font-semibold mb-4">MTTR Trends</h2>
             <MultiLineChart
               series={mttrTrend}

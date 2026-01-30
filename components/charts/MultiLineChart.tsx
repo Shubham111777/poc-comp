@@ -31,7 +31,7 @@ export default function MultiLineChart({
 }: MultiLineChartProps) {
   if (series.length === 0 || series.every(s => s.data.length === 0)) {
     return (
-      <div className="h-full flex items-center justify-center text-[var(--text-secondary)]">
+      <div className="h-full flex items-center justify-center text-(--text-secondary)">
         No data available
       </div>
     );
@@ -163,7 +163,7 @@ export default function MultiLineChart({
         </svg>
       </div>
       {yAxisLabel && (
-        <div className="text-xs text-[var(--text-secondary)] mt-1 text-center">{yAxisLabel}</div>
+        <div className="text-xs text-(--text-secondary) mt-1 text-center">{yAxisLabel}</div>
       )}
       {/* Legend */}
       <div className="flex flex-wrap gap-3 mt-2 text-xs">
@@ -172,7 +172,7 @@ export default function MultiLineChart({
           return (
             <div key={index} className="flex items-center gap-1.5">
               <div className="w-4 h-1" style={{ backgroundColor: color }} />
-              <span className="text-[var(--text-secondary)]">{serie.name}</span>
+              <span className="text-(--text-secondary)">{serie.name}</span>
             </div>
           );
         })}

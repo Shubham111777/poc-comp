@@ -48,13 +48,13 @@ export default function TraceDetailPanel({ trace, onClose }: TraceDetailPanelPro
 
   return (
     <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
-      <div className="bg-[var(--surface-highest)] rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[var(--border-color-strong)]">
+      <div className="bg-(--surface-highest) rounded-lg shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-(--border-color-strong)">
         <div className="p-6">
           {/* Header */}
-          <div className="flex items-start justify-between mb-6 pb-4 border-b border-[var(--border-color)]">
+          <div className="flex items-start justify-between mb-6 pb-4 border-b border-(--border-color)">
             <div>
-              <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">Trace Detail</h2>
-              <div className="text-sm text-[var(--text-secondary)]">
+              <h2 className="text-xl font-bold text-(--foreground) mb-2">Trace Detail</h2>
+              <div className="text-sm text-(--text-secondary)">
                 <div>Trace ID: {trace.id}</div>
                 <div>Start Time: {trace.startTime.toLocaleString()}</div>
                 <div className="flex items-center gap-2 mt-1">
@@ -67,7 +67,7 @@ export default function TraceDetailPanel({ trace, onClose }: TraceDetailPanelPro
             </div>
             <button
               onClick={onClose}
-              className="text-[var(--text-secondary)] hover:text-[var(--foreground)] text-2xl"
+              className="text-(--text-secondary) hover:text-(--foreground) text-2xl"
             >
               ×
             </button>
@@ -75,11 +75,11 @@ export default function TraceDetailPanel({ trace, onClose }: TraceDetailPanelPro
 
           {/* Trace Timeline */}
           <div className="mb-6">
-            <h3 className="text-sm font-semibold text-[var(--foreground)] mb-3">Trace Timeline</h3>
+            <h3 className="text-sm font-semibold text-(--foreground) mb-3">Trace Timeline</h3>
             <div className="space-y-3">
               {trace.spans.map((span, index) => (
                 <div key={span.id} className="flex items-center gap-4">
-                  <div className="w-32 text-xs text-[var(--foreground)] font-medium">
+                  <div className="w-32 text-xs text-(--foreground) font-medium">
                     {span.name}
                   </div>
                   <div className="flex-1 relative h-8 bg-gray-200 rounded">
@@ -96,7 +96,7 @@ export default function TraceDetailPanel({ trace, onClose }: TraceDetailPanelPro
                       </div>
                     </div>
                   </div>
-                  <div className="w-24 text-xs text-[var(--text-secondary)] text-right">
+                  <div className="w-24 text-xs text-(--text-secondary) text-right">
                     {span.startTime.toLocaleTimeString('en-US', {
                       hour: 'numeric',
                       minute: '2-digit',
@@ -111,17 +111,17 @@ export default function TraceDetailPanel({ trace, onClose }: TraceDetailPanelPro
 
           {/* Span Details */}
           <div className="mb-6">
-            <h3 className="text-sm font-semibold text-[var(--foreground)] mb-3">Span Details</h3>
+            <h3 className="text-sm font-semibold text-(--foreground) mb-3">Span Details</h3>
             <div className="space-y-3">
               {trace.spans.map((span) => (
-                <div key={span.id} className="border border-[var(--border-color)] rounded-lg p-3">
+                <div key={span.id} className="border border-(--border-color) rounded-lg p-3">
                   <div className="flex items-center justify-between mb-2">
-                    <div className="font-medium text-[var(--foreground)]">{span.name}</div>
-                    <div className="text-xs text-[var(--text-secondary)]">
+                    <div className="font-medium text-(--foreground)">{span.name}</div>
+                    <div className="text-xs text-(--text-secondary)">
                       {span.component} • {span.duration}ms
                     </div>
                   </div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-1">
+                  <div className="text-xs text-(--text-secondary) mb-1">
                     Start: {span.startTime.toLocaleTimeString()} | Duration: {span.duration}ms
                   </div>
                   {span.error && (
@@ -130,7 +130,7 @@ export default function TraceDetailPanel({ trace, onClose }: TraceDetailPanelPro
                     </div>
                   )}
                   {span.metadata && Object.keys(span.metadata).length > 0 && (
-                    <div className="text-xs text-[var(--text-secondary)] mt-2">
+                    <div className="text-xs text-(--text-secondary) mt-2">
                       Metadata: {JSON.stringify(span.metadata, null, 2)}
                     </div>
                   )}
@@ -141,7 +141,7 @@ export default function TraceDetailPanel({ trace, onClose }: TraceDetailPanelPro
 
           {/* Correlation */}
           <div className="mb-6">
-            <h3 className="text-sm font-semibold text-[var(--foreground)] mb-3">Correlation</h3>
+            <h3 className="text-sm font-semibold text-(--foreground) mb-3">Correlation</h3>
             <div className="flex gap-2">
               {trace.relatedLogs && trace.relatedLogs.length > 0 && (
                 <button
@@ -166,7 +166,7 @@ export default function TraceDetailPanel({ trace, onClose }: TraceDetailPanelPro
           <div className="flex justify-end">
             <button
               onClick={onClose}
-              className="px-4 py-2 bg-[var(--surface)] text-[var(--foreground)] rounded-md hover:bg-[var(--surface-elevated)] transition-colors text-sm"
+              className="px-4 py-2 bg-(--surface) text-(--foreground) rounded-md hover:bg-(--surface-elevated) transition-colors text-sm"
             >
               Close
             </button>

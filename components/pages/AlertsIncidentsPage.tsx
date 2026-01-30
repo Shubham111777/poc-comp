@@ -114,7 +114,7 @@ export default function AlertsIncidentsPage() {
       case 'info':
         return 'bg-blue-100 text-blue-800 border-blue-200';
       default:
-        return 'bg-[var(--surface)] text-gray-800';
+        return 'bg-(--surface) text-gray-800';
     }
   };
 
@@ -127,7 +127,7 @@ export default function AlertsIncidentsPage() {
       case 'resolved':
         return 'bg-green-100 text-green-800';
       default:
-        return 'bg-[var(--surface)] text-gray-800';
+        return 'bg-(--surface) text-gray-800';
     }
   };
 
@@ -200,10 +200,10 @@ export default function AlertsIncidentsPage() {
   return (
     <div className="h-full flex">
       {/* Incident List - 60% */}
-      <div className="w-[60%] border-r border-[var(--border-color)] overflow-y-auto">
-        <div className="p-6 border-b border-[var(--border-color)] sticky top-0 bg-[var(--background)] z-10">
+      <div className="w-[60%] border-r border-(--border-color) overflow-y-auto">
+        <div className="p-6 border-b border-(--border-color) sticky top-0 bg-(--background) z-10">
           <h1 className="text-2xl font-bold mb-2">Alerts & Incidents</h1>
-          <p className="text-sm text-[var(--text-secondary)] mb-4">
+          <p className="text-sm text-(--text-secondary) mb-4">
             Single operational view of active and historical incidents
           </p>
 
@@ -215,7 +215,7 @@ export default function AlertsIncidentsPage() {
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   statusFilter === status
                     ? 'bg-blue-600 text-white'
-                    : 'bg-[var(--surface)] border border-[var(--border-color)] hover:bg-[var(--surface-elevated)]'
+                    : 'bg-(--surface) border border-(--border-color) hover:bg-(--surface-elevated)'
                 }`}
               >
                 {status.charAt(0).toUpperCase() + status.slice(1)}
@@ -235,10 +235,10 @@ export default function AlertsIncidentsPage() {
                   key={incident.id}
                   id={`incident-${incident.id}`}
                   onClick={() => setSelectedIncident(incident.id)}
-                  className={`bg-[var(--surface)] border rounded-lg p-4 cursor-pointer transition-all ${
+                  className={`bg-(--surface) border rounded-lg p-4 cursor-pointer transition-all ${
                     selectedIncident === incident.id
                       ? 'border-blue-500 ring-2 ring-blue-200'
-                      : 'border-[var(--border-color)] hover:border-blue-300'
+                      : 'border-(--border-color) hover:border-blue-300'
                   }`}
                 >
                   <div className="flex items-start justify-between mb-2">
@@ -252,8 +252,8 @@ export default function AlertsIncidentsPage() {
                       </span>
                     </div>
                   </div>
-                  <p className="text-sm text-[var(--text-secondary)] mb-3">{incident.description}</p>
-                  <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+                  <p className="text-sm text-(--text-secondary) mb-3">{incident.description}</p>
+                  <div className="flex items-center justify-between text-xs text-(--text-secondary)">
                     <span>Created: {incident.createdAt.toLocaleString('en-US', { 
                       year: 'numeric', 
                       month: 'numeric', 
@@ -273,7 +273,7 @@ export default function AlertsIncidentsPage() {
 
         {/* Historical Incidents */}
         {statusFilter === 'All' || statusFilter === 'resolved' ? (
-          <div className="p-6 border-t border-[var(--border-color)]">
+          <div className="p-6 border-t border-(--border-color)">
             <h2 className="text-lg font-semibold mb-4">Historical Incidents ({historicalIncidents.length})</h2>
             <div className="space-y-4">
               {historicalIncidents.map((incident) => (
@@ -281,10 +281,10 @@ export default function AlertsIncidentsPage() {
                   key={incident.id}
                   id={`incident-${incident.id}`}
                   onClick={() => setSelectedIncident(incident.id)}
-                  className={`bg-[var(--surface)] border rounded-lg p-4 cursor-pointer transition-all opacity-75 ${
+                  className={`bg-(--surface) border rounded-lg p-4 cursor-pointer transition-all opacity-75 ${
                     selectedIncident === incident.id
                       ? 'border-blue-500 ring-2 ring-blue-200'
-                      : 'border-[var(--border-color)] hover:border-blue-300'
+                      : 'border-(--border-color) hover:border-blue-300'
                   }`}
                 >
                   <div className="flex items-start justify-between mb-2">
@@ -298,8 +298,8 @@ export default function AlertsIncidentsPage() {
                       </span>
                     </div>
                   </div>
-                  <p className="text-sm text-[var(--text-secondary)] mb-3">{incident.description}</p>
-                  <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+                  <p className="text-sm text-(--text-secondary) mb-3">{incident.description}</p>
+                  <div className="flex items-center justify-between text-xs text-(--text-secondary)">
                     <span>Resolved: {incident.resolvedAt?.toLocaleString('en-US', { 
                       year: 'numeric', 
                       month: 'numeric', 
@@ -335,12 +335,12 @@ export default function AlertsIncidentsPage() {
               </div>
 
               <div>
-                <div className="text-xs text-[var(--text-secondary)] mb-1">Description</div>
+                <div className="text-xs text-(--text-secondary) mb-1">Description</div>
                 <div className="text-sm">{selectedIncidentData.description}</div>
               </div>
 
               <div>
-                <div className="text-xs text-[var(--text-secondary)] mb-1">Created</div>
+                <div className="text-xs text-(--text-secondary) mb-1">Created</div>
                 <div className="text-sm">{selectedIncidentData.createdAt.toLocaleString('en-US', { 
                   year: 'numeric', 
                   month: 'numeric', 
@@ -354,7 +354,7 @@ export default function AlertsIncidentsPage() {
 
               {selectedIncidentData.resolvedAt && (
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-1">Resolved</div>
+                  <div className="text-xs text-(--text-secondary) mb-1">Resolved</div>
                   <div className="text-sm">{selectedIncidentData.resolvedAt.toLocaleString('en-US', { 
                     year: 'numeric', 
                     month: 'numeric', 
@@ -374,44 +374,44 @@ export default function AlertsIncidentsPage() {
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={() => handleViewMetrics(selectedIncidentData)}
-                  className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] transition-colors text-left"
+                  className="px-3 py-2 text-sm border border-(--border-color) rounded hover:bg-(--surface-elevated) transition-colors text-left"
                   disabled={!selectedIncidentData.service && !selectedIncidentData.api}
                 >
                   <div className="font-medium">View Metrics</div>
-                  <div className="text-xs text-[var(--text-secondary)]">Server / API Metrics</div>
+                  <div className="text-xs text-(--text-secondary)">Server / API Metrics</div>
                 </button>
                 <button
                   onClick={() => handleViewTraces(selectedIncidentData)}
-                  className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] transition-colors text-left"
+                  className="px-3 py-2 text-sm border border-(--border-color) rounded hover:bg-(--surface-elevated) transition-colors text-left"
                   disabled={!selectedIncidentData.service && !selectedIncidentData.api}
                 >
                   <div className="font-medium">View Traces</div>
-                  <div className="text-xs text-[var(--text-secondary)]">Trace Explorer</div>
+                  <div className="text-xs text-(--text-secondary)">Trace Explorer</div>
                 </button>
                 <button
                   onClick={() => handleViewLogs(selectedIncidentData)}
-                  className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] transition-colors text-left"
+                  className="px-3 py-2 text-sm border border-(--border-color) rounded hover:bg-(--surface-elevated) transition-colors text-left"
                   disabled={!selectedIncidentData.service}
                 >
                   <div className="font-medium">View Logs</div>
-                  <div className="text-xs text-[var(--text-secondary)]">Log Explorer</div>
+                  <div className="text-xs text-(--text-secondary)">Log Explorer</div>
                 </button>
                 {selectedIncidentData.api && (
                   <button
                     onClick={() => handleViewAPI(selectedIncidentData)}
-                    className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] transition-colors text-left"
+                    className="px-3 py-2 text-sm border border-(--border-color) rounded hover:bg-(--surface-elevated) transition-colors text-left"
                   >
                     <div className="font-medium">View API</div>
-                    <div className="text-xs text-[var(--text-secondary)]">API Detail Page</div>
+                    <div className="text-xs text-(--text-secondary)">API Detail Page</div>
                   </button>
                 )}
                 {selectedIncidentData.host && (
                   <button
                     onClick={() => handleViewServer(selectedIncidentData)}
-                    className="px-3 py-2 text-sm border border-[var(--border-color)] rounded hover:bg-[var(--surface-elevated)] transition-colors text-left"
+                    className="px-3 py-2 text-sm border border-(--border-color) rounded hover:bg-(--surface-elevated) transition-colors text-left"
                   >
                     <div className="font-medium">View Server</div>
-                    <div className="text-xs text-[var(--text-secondary)]">Server Detail</div>
+                    <div className="text-xs text-(--text-secondary)">Server Detail</div>
                   </button>
                 )}
               </div>
@@ -462,7 +462,7 @@ export default function AlertsIncidentsPage() {
                       )}
                     </div>
                     <div className="flex-1 pb-4">
-                      <div className="text-xs text-[var(--text-secondary)] mb-1">
+                      <div className="text-xs text-(--text-secondary) mb-1">
                         {event.time.toLocaleString('en-US', { 
                           year: 'numeric', 
                           month: 'numeric', 
@@ -481,7 +481,7 @@ export default function AlertsIncidentsPage() {
             </div>
           </>
         ) : (
-          <div className="text-center text-[var(--text-secondary)] mt-20">
+          <div className="text-center text-(--text-secondary) mt-20">
             <p>Select an incident to view detailed information</p>
           </div>
         )}

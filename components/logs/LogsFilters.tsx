@@ -42,21 +42,21 @@ export default function LogsFilters({
 
   const getLevelColor = (level: LogLevel) => {
     switch (level) {
-      case 'ERROR': return 'bg-[var(--log-error)]';
-      case 'WARN': return 'bg-[var(--log-warn)]';
-      case 'INFO': return 'bg-[var(--log-info)]';
-      case 'DEBUG': return 'bg-[var(--log-debug)]';
+      case 'ERROR': return 'bg-(--log-error)';
+      case 'WARN': return 'bg-(--log-warn)';
+      case 'INFO': return 'bg-(--log-info)';
+      case 'DEBUG': return 'bg-(--log-debug)';
     }
   };
 
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4 shadow-sm mb-6">
-      <h3 className="text-sm font-semibold text-[var(--foreground)] mb-4">Filters</h3>
+    <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4 shadow-sm mb-6">
+      <h3 className="text-sm font-semibold text-(--foreground) mb-4">Filters</h3>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {/* Log Level */}
         <div>
-          <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Log Level</label>
+          <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Log Level</label>
           <div className="flex flex-wrap gap-1.5">
             {logLevels.map((level) => (
               <button
@@ -65,7 +65,7 @@ export default function LogsFilters({
                 className={`px-2 py-1 rounded text-xs transition-colors ${
                   filters.levels.includes(level)
                     ? `${getLevelColor(level)} text-white`
-                    : 'bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
+                    : 'bg-(--surface) text-(--foreground) hover:bg-(--surface-elevated)'
                 }`}
               >
                 {level}
@@ -76,7 +76,7 @@ export default function LogsFilters({
 
         {/* Error Type */}
         <div>
-          <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Error Type</label>
+          <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Error Type</label>
           <div className="flex flex-wrap gap-1.5">
             {errorTypes.map((type) => (
               <button
@@ -85,7 +85,7 @@ export default function LogsFilters({
                 className={`px-2 py-1 rounded text-xs transition-colors ${
                   filters.errorType.includes(type)
                     ? 'bg-purple-600 text-white'
-                    : 'bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
+                    : 'bg-(--surface) text-(--foreground) hover:bg-(--surface-elevated)'
                 }`}
               >
                 {type}
@@ -96,11 +96,11 @@ export default function LogsFilters({
 
         {/* Time Range */}
         <div>
-          <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Time Range</label>
+          <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Time Range</label>
           <select
             value={filters.timeRange}
             onChange={(e) => updateFilter('timeRange', e.target.value)}
-            className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="15m">Last 15 minutes</option>
             <option value="1h">Last 1 hour</option>
@@ -112,24 +112,24 @@ export default function LogsFilters({
 
         {/* Keyword Search */}
         <div>
-          <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Keyword Search</label>
+          <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Keyword Search</label>
           <input
             type="text"
             value={filters.keyword}
             onChange={(e) => updateFilter('keyword', e.target.value)}
             placeholder="Search logs..."
-            className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
 
         {/* Component */}
         {availableComponents.length > 0 && (
           <div>
-            <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Component</label>
+            <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Component</label>
             <select
               value={filters.component}
               onChange={(e) => updateFilter('component', e.target.value)}
-              className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="">All</option>
               {availableComponents.map((comp) => (
@@ -142,11 +142,11 @@ export default function LogsFilters({
         {/* Host */}
         {availableHosts.length > 0 && (
           <div>
-            <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Host</label>
+            <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Host</label>
             <select
               value={filters.host}
               onChange={(e) => updateFilter('host', e.target.value)}
-              className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="">All</option>
               {availableHosts.map((host) => (
@@ -159,11 +159,11 @@ export default function LogsFilters({
         {/* Pod */}
         {availablePods.length > 0 && (
           <div>
-            <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Pod</label>
+            <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Pod</label>
             <select
               value={filters.pod}
               onChange={(e) => updateFilter('pod', e.target.value)}
-              className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="">All</option>
               {availablePods.map((pod) => (
@@ -176,11 +176,11 @@ export default function LogsFilters({
         {/* Container */}
         {availableContainers.length > 0 && (
           <div>
-            <label className="text-xs font-medium text-[var(--text-secondary)] mb-1.5 block">Container</label>
+            <label className="text-xs font-medium text-(--text-secondary) mb-1.5 block">Container</label>
             <select
               value={filters.container}
               onChange={(e) => updateFilter('container', e.target.value)}
-              className="w-full px-2 py-1 text-xs border border-[var(--border-color)] rounded-md bg-[var(--background)] focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-2 py-1 text-xs border border-(--border-color) rounded-md bg-(--background) focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="">All</option>
               {availableContainers.map((container) => (

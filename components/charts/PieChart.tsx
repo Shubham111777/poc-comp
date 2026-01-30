@@ -21,7 +21,7 @@ export default function PieChart({
 }: PieChartProps) {
   if (data.length === 0) {
     return (
-      <div className="h-full flex items-center justify-center text-[var(--text-secondary)]">
+      <div className="h-full flex items-center justify-center text-(--text-secondary)">
         No data available
       </div>
     );
@@ -30,7 +30,7 @@ export default function PieChart({
   const total = data.reduce((sum, d) => sum + d.value, 0);
   if (total === 0) {
     return (
-      <div className="h-full flex items-center justify-center text-[var(--text-secondary)]">
+      <div className="h-full flex items-center justify-center text-(--text-secondary)">
         No data available
       </div>
     );
@@ -122,7 +122,7 @@ export default function PieChart({
                 style={{ backgroundColor: slice.color }}
               />
               <span className="text-sm">{slice.label}</span>
-              <span className="text-sm text-[var(--text-secondary)] ml-auto">
+              <span className="text-sm text-(--text-secondary) ml-auto">
                 {slice.value} ({slice.percentage}%)
               </span>
             </div>

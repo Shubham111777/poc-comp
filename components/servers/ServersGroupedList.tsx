@@ -26,7 +26,7 @@ export default function ServersGroupedList({
       case 'HEALTHY':
         return 'text-green-600 bg-green-50 border-green-200';
       default:
-        return 'text-[var(--foreground-secondary)] bg-gray-50 border-gray-200';
+        return 'text-(--foreground-secondary) bg-gray-50 border-gray-200';
     }
   };
 
@@ -77,7 +77,7 @@ export default function ServersGroupedList({
           {group.expanded && (
             <div className="border-t border-current/20">
               {group.servers.length === 0 ? (
-                <div className="p-8 text-center text-[var(--text-secondary)]">
+                <div className="p-8 text-center text-(--text-secondary)">
                   No servers in this group
                 </div>
               ) : (
@@ -117,18 +117,18 @@ function ServerRow({ server, router }: { server: Server; router: any }) {
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 mb-2">
-            <h4 className="font-semibold text-[var(--foreground)] truncate">{server.name}</h4>
+            <h4 className="font-semibold text-(--foreground) truncate">{server.name}</h4>
             <span className={`text-xs px-2 py-0.5 rounded ${getStatusColor(server.status)}`}>
               {server.status}
             </span>
-            <span className="text-xs text-[var(--text-secondary)]">{server.osType}</span>
+            <span className="text-xs text-(--text-secondary)">{server.osType}</span>
           </div>
 
           {server.issueSummary && (
-            <div className="text-sm text-[var(--foreground)] mb-2">{server.issueSummary}</div>
+            <div className="text-sm text-(--foreground) mb-2">{server.issueSummary}</div>
           )}
 
-          <div className="flex items-center gap-4 text-xs text-[var(--text-secondary)]">
+          <div className="flex items-center gap-4 text-xs text-(--text-secondary)">
             <span>{server.environment}</span>
             <span>•</span>
             <span>{server.zone}</span>
@@ -142,7 +142,7 @@ function ServerRow({ server, router }: { server: Server; router: any }) {
             )}
           </div>
 
-          <div className="flex items-center gap-4 text-xs text-[var(--text-secondary)] mt-2">
+          <div className="flex items-center gap-4 text-xs text-(--text-secondary) mt-2">
             {server.ownership && (
               <>
                 <span>Team: {server.ownership.ownerTeam}</span>

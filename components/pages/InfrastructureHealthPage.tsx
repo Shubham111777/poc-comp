@@ -100,7 +100,7 @@ export default function InfrastructureHealthPage() {
       case 'down':
         return 'bg-red-100 text-red-800 border-red-200';
       default:
-        return 'bg-[var(--surface)] text-gray-800 border-gray-200';
+        return 'bg-(--surface) text-gray-800 border-gray-200';
     }
   };
 
@@ -108,15 +108,15 @@ export default function InfrastructureHealthPage() {
     <div className="h-full overflow-y-auto p-6">
       <div className="mb-6">
         <h1 className="text-2xl font-bold mb-2">Infrastructure Health</h1>
-        <p className="text-sm text-[var(--text-secondary)]">
+        <p className="text-sm text-(--text-secondary)">
           Network and infrastructure operational view for Infra and DevOps teams
         </p>
       </div>
 
       {/* KPI Summary Strip with Sparklines */}
       <div className="grid grid-cols-4 gap-4 mb-6">
-        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
-          <div className="text-sm text-[var(--text-secondary)] mb-1">Infra Availability</div>
+        <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4 overflow-hidden">
+          <div className="text-sm text-(--text-secondary) mb-1">Infra Availability</div>
           <div className="text-2xl font-bold">{kpiData.availability}%</div>
           <div className="text-xs text-green-600 mt-1 mb-2">↑ 0.02%</div>
           <div className="h-12 -mx-2">
@@ -128,8 +128,8 @@ export default function InfrastructureHealthPage() {
             />
           </div>
         </div>
-        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
-          <div className="text-sm text-[var(--text-secondary)] mb-1">Average Latency</div>
+        <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4 overflow-hidden">
+          <div className="text-sm text-(--text-secondary) mb-1">Average Latency</div>
           <div className="text-2xl font-bold">{kpiData.avgLatency}ms</div>
           <div className="text-xs text-green-600 mt-1 mb-2">↓ 1.2ms</div>
           <div className="h-12 -mx-2">
@@ -141,8 +141,8 @@ export default function InfrastructureHealthPage() {
             />
           </div>
         </div>
-        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
-          <div className="text-sm text-[var(--text-secondary)] mb-1">Packet Drops</div>
+        <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4 overflow-hidden">
+          <div className="text-sm text-(--text-secondary) mb-1">Packet Drops</div>
           <div className="text-2xl font-bold">{kpiData.packetDrops}%</div>
           <div className="text-xs text-yellow-600 mt-1 mb-2">↑ 0.1%</div>
           <div className="h-12 -mx-2">
@@ -154,16 +154,16 @@ export default function InfrastructureHealthPage() {
             />
           </div>
         </div>
-        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4">
-          <div className="text-sm text-[var(--text-secondary)] mb-1">Active Incidents</div>
+        <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4">
+          <div className="text-sm text-(--text-secondary) mb-1">Active Incidents</div>
           <div className="text-2xl font-bold text-red-600">{kpiData.activeIncidents}</div>
-          <div className="text-xs text-[var(--text-secondary)] mt-1">1 degraded</div>
+          <div className="text-xs text-(--text-secondary) mt-1">1 degraded</div>
         </div>
       </div>
 
       {/* Zone-level Trend Charts - Multiple Servers */}
       <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
+        <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4 overflow-hidden">
           <MultiLineChart
             series={mockInfraComponents.map((component, index) => ({
               name: component.name,
@@ -175,7 +175,7 @@ export default function InfrastructureHealthPage() {
             yAxisLabel="Availability %"
           />
         </div>
-        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
+        <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4 overflow-hidden">
           <MultiLineChart
             series={mockInfraComponents.map((component, index) => ({
               name: component.name,
@@ -187,7 +187,7 @@ export default function InfrastructureHealthPage() {
             yAxisLabel="Latency (ms)"
           />
         </div>
-        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-4 overflow-hidden">
+        <div className="bg-(--surface) border border-(--border-color) rounded-lg p-4 overflow-hidden">
           <MultiLineChart
             series={mockInfraComponents.map((component, index) => ({
               name: component.name,
@@ -210,7 +210,7 @@ export default function InfrastructureHealthPage() {
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               selectedZone === zone
                 ? 'bg-blue-600 text-white'
-                : 'bg-[var(--surface)] border border-[var(--border-color)] hover:bg-[var(--surface-elevated)]'
+                : 'bg-(--surface) border border-(--border-color) hover:bg-(--surface-elevated)'
             }`}
           >
             {zone}
@@ -231,7 +231,7 @@ export default function InfrastructureHealthPage() {
               {zoneComponents.map((component) => (
                 <div
                   key={component.id}
-                  className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6"
+                  className="bg-(--surface) border border-(--border-color) rounded-lg p-6"
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div>
@@ -247,19 +247,19 @@ export default function InfrastructureHealthPage() {
 
                   <div className="grid grid-cols-4 gap-4 mb-4">
                     <div>
-                      <div className="text-xs text-[var(--text-secondary)] mb-1">Availability</div>
+                      <div className="text-xs text-(--text-secondary) mb-1">Availability</div>
                       <div className="text-lg font-semibold">{component.availability}%</div>
                     </div>
                     <div>
-                      <div className="text-xs text-[var(--text-secondary)] mb-1">Avg Latency</div>
+                      <div className="text-xs text-(--text-secondary) mb-1">Avg Latency</div>
                       <div className="text-lg font-semibold">{component.avgLatency}ms</div>
                     </div>
                     <div>
-                      <div className="text-xs text-[var(--text-secondary)] mb-1">Packet Drops</div>
+                      <div className="text-xs text-(--text-secondary) mb-1">Packet Drops</div>
                       <div className="text-lg font-semibold">{component.packetDrops}%</div>
                     </div>
                     <div>
-                      <div className="text-xs text-[var(--text-secondary)] mb-1">Throughput</div>
+                      <div className="text-xs text-(--text-secondary) mb-1">Throughput</div>
                       <div className="text-lg font-semibold">{component.throughput} req/s</div>
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export default function InfrastructureHealthPage() {
 
                   {/* Expanded Trend Charts */}
                   {expandedComponent === component.id && (
-                    <div className="mt-4 space-y-4 border-t border-[var(--border-color)] pt-4">
+                    <div className="mt-4 space-y-4 border-t border-(--border-color) pt-4">
                       <div className="grid grid-cols-2 gap-4">
                         <div>
                           <LineChart

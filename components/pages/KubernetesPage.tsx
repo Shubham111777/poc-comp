@@ -94,7 +94,7 @@ export default function KubernetesPage() {
   if (loading || !data) {
     return (
       <div className="flex items-center justify-center h-full">
-        <div className="text-[var(--text-secondary)]">Loading Kubernetes data...</div>
+        <div className="text-(--text-secondary)">Loading Kubernetes data...</div>
       </div>
     );
   }
@@ -117,12 +117,12 @@ export default function KubernetesPage() {
   };
 
   return (
-    <div className="h-full overflow-y-auto p-6 bg-[var(--background)]">
+    <div className="h-full overflow-y-auto p-6 bg-(--background)">
       <div className="max-w-[1800px] mx-auto space-y-6">
         {/* Page Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">Kubernetes</h1>
-          <div className="text-sm text-[var(--text-secondary)]">
+          <h1 className="text-2xl font-bold text-(--foreground) mb-2">Kubernetes</h1>
+          <div className="text-sm text-(--text-secondary)">
             Zone: {zone} | Environment: {environment}
           </div>
         </div>
@@ -130,8 +130,8 @@ export default function KubernetesPage() {
         {/* Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Cluster Health */}
-          <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
-            <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Cluster Health</h3>
+          <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
+            <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Cluster Health</h3>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-green-600">Healthy</span>
@@ -142,18 +142,18 @@ export default function KubernetesPage() {
                 <span className="text-xl font-bold">{summary.clusters.degraded}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[var(--text-secondary)]">Total</span>
+                <span className="text-(--text-secondary)">Total</span>
                 <span className="text-xl font-bold">{summary.clusters.total}</span>
               </div>
             </div>
           </div>
 
           {/* Nodes */}
-          <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
-            <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Nodes</h3>
+          <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
+            <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Nodes</h3>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[var(--text-secondary)]">Total</span>
+                <span className="text-(--text-secondary)">Total</span>
                 <span className="text-xl font-bold">{summary.nodes.total}</span>
               </div>
               <div className="flex items-center justify-between">
@@ -170,11 +170,11 @@ export default function KubernetesPage() {
           </div>
 
           {/* Pods */}
-          <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
-            <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Pods</h3>
+          <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
+            <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Pods</h3>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[var(--text-secondary)]">Total</span>
+                <span className="text-(--text-secondary)">Total</span>
                 <span className="text-xl font-bold">{summary.pods.total}</span>
               </div>
               <div className="flex items-center justify-between">
@@ -191,8 +191,8 @@ export default function KubernetesPage() {
 
         {/* Pod Restarts Trend */}
         {podRestartsData.length > 0 && (
-          <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
-            <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Pod Restarts Trend (Last 24h)</h3>
+          <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
+            <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Pod Restarts Trend (Last 24h)</h3>
             <div className="h-64">
               <LineChart data={podRestartsData} height={256} color="#8b5cf6" showPoints={false} />
             </div>
@@ -200,21 +200,21 @@ export default function KubernetesPage() {
         )}
 
         {/* Clusters List */}
-        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg shadow-sm">
-          <div className="p-6 border-b border-[var(--border-color)]">
-            <h2 className="text-lg font-semibold text-[var(--foreground)]">Clusters</h2>
+        <div className="bg-(--surface) border border-(--border-color) rounded-lg shadow-sm">
+          <div className="p-6 border-b border-(--border-color)">
+            <h2 className="text-lg font-semibold text-(--foreground)">Clusters</h2>
           </div>
-          <div className="divide-y divide-[var(--border-color)]">
+          <div className="divide-y divide-(--border-color)">
             {clusters.map((cluster) => (
               <div
                 key={cluster.id}
-                className="p-6 hover:bg-[var(--surface-elevated)] transition-colors cursor-pointer"
+                className="p-6 hover:bg-(--surface-elevated) transition-colors cursor-pointer"
                 onClick={() => router.push(`/infrastructure/kubernetes/${cluster.id}`)}
               >
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-lg font-semibold text-[var(--foreground)]">{cluster.name}</h3>
+                      <h3 className="text-lg font-semibold text-(--foreground)">{cluster.name}</h3>
                       <span className={`w-3 h-3 rounded-full ${getHealthColor(cluster.health)}`}></span>
                       <span className={`text-sm px-2 py-1 rounded ${
                         cluster.health === 'DEGRADED' ? 'bg-yellow-100 text-yellow-700' :
@@ -223,7 +223,7 @@ export default function KubernetesPage() {
                         {cluster.health}
                       </span>
                     </div>
-                    <div className="flex items-center gap-4 text-sm text-[var(--text-secondary)] mb-2">
+                    <div className="flex items-center gap-4 text-sm text-(--text-secondary) mb-2">
                       <span>{cluster.environment}</span>
                       <span>•</span>
                       <span>{cluster.zone}</span>
@@ -231,10 +231,10 @@ export default function KubernetesPage() {
                       <span>{cluster.nodeCount} nodes</span>
                     </div>
                     <div className="flex items-center gap-4 text-sm">
-                      <span className="text-[var(--text-secondary)]">
+                      <span className="text-(--text-secondary)">
                         Control Plane: <span className="text-green-600">{cluster.controlPlaneHealth}</span>
                       </span>
-                      <span className="text-[var(--text-secondary)]">
+                      <span className="text-(--text-secondary)">
                         API Latency: <span className={cluster.apiServerLatency > 50 ? 'text-yellow-600' : 'text-green-600'}>
                           {cluster.apiServerLatency}ms
                         </span>

@@ -15,10 +15,10 @@ export default function LogEntry({ entry, keyword }: LogEntryProps) {
 
   const getLevelColor = (level: LogEntryType['level']) => {
     switch (level) {
-      case 'ERROR': return 'text-[var(--log-error)]';
-      case 'WARN': return 'text-[var(--log-warn)]';
-      case 'INFO': return 'text-[var(--log-info)]';
-      case 'DEBUG': return 'text-[var(--log-debug)]';
+      case 'ERROR': return 'text-(--log-error)';
+      case 'WARN': return 'text-(--log-warn)';
+      case 'INFO': return 'text-(--log-info)';
+      case 'DEBUG': return 'text-(--log-debug)';
     }
   };
 
@@ -27,7 +27,7 @@ export default function LogEntry({ entry, keyword }: LogEntryProps) {
       case 'ERROR': return 'bg-red-900/20';
       case 'WARN': return 'bg-yellow-900/20';
       case 'INFO': return 'bg-blue-900/20';
-      case 'DEBUG': return 'bg-[var(--surface)]';
+      case 'DEBUG': return 'bg-(--surface)';
     }
   };
 
@@ -70,7 +70,7 @@ export default function LogEntry({ entry, keyword }: LogEntryProps) {
   };
 
   return (
-    <div className={`border-b border-[var(--border-color)] ${getLevelBgColor(entry.level)}`}>
+    <div className={`border-b border-(--border-color) ${getLevelBgColor(entry.level)}`}>
       <div className="p-3 hover:bg-opacity-50 transition-colors">
         <div className="flex items-start gap-3">
           <div className="flex-shrink-0 w-20">
@@ -89,19 +89,19 @@ export default function LogEntry({ entry, keyword }: LogEntryProps) {
               <span className={`text-xs font-semibold ${getLevelColor(entry.level)}`}>
                 {entry.level}
               </span>
-              <span className="text-xs text-[var(--text-secondary)]">{entry.component}</span>
+              <span className="text-xs text-(--text-secondary)">{entry.component}</span>
               {entry.host && (
-                <span className="text-xs text-[var(--text-secondary)]">• {entry.host}</span>
+                <span className="text-xs text-(--text-secondary)">• {entry.host}</span>
               )}
               {entry.pod && (
-                <span className="text-xs text-[var(--text-secondary)]">• Pod: {entry.pod}</span>
+                <span className="text-xs text-(--text-secondary)">• Pod: {entry.pod}</span>
               )}
               {entry.container && (
-                <span className="text-xs text-[var(--text-secondary)]">• Container: {entry.container}</span>
+                <span className="text-xs text-(--text-secondary)">• Container: {entry.container}</span>
               )}
             </div>
             
-            <div className="text-sm text-[var(--foreground)] mb-2">
+            <div className="text-sm text-(--foreground) mb-2">
               {highlightKeyword(entry.message, keyword)}
             </div>
 
@@ -135,19 +135,19 @@ export default function LogEntry({ entry, keyword }: LogEntryProps) {
 
             {/* Expanded Details */}
             {isExpanded && (
-              <div className="mt-3 pt-3 border-t border-[var(--border-color)]">
+              <div className="mt-3 pt-3 border-t border-(--border-color)">
                 {entry.raw && (
                   <div className="mb-2">
-                    <div className="text-xs font-semibold text-[var(--text-secondary)] mb-1">Raw Log</div>
-                    <pre className="text-xs bg-[var(--background)] p-2 rounded overflow-x-auto font-mono">
+                    <div className="text-xs font-semibold text-(--text-secondary) mb-1">Raw Log</div>
+                    <pre className="text-xs bg-(--background) p-2 rounded overflow-x-auto font-mono">
                       {entry.raw}
                     </pre>
                   </div>
                 )}
                 {entry.relatedMetrics && entry.relatedMetrics.length > 0 && (
                   <div className="mb-2">
-                    <div className="text-xs font-semibold text-[var(--text-secondary)] mb-1">Related Metrics</div>
-                    <ul className="text-xs text-[var(--foreground)] space-y-1">
+                    <div className="text-xs font-semibold text-(--text-secondary) mb-1">Related Metrics</div>
+                    <ul className="text-xs text-(--foreground) space-y-1">
                       {entry.relatedMetrics.map((metric, i) => (
                         <li key={i}>
                           {metric.metric}: {metric.value} at {metric.timestamp.toLocaleTimeString()}
@@ -158,8 +158,8 @@ export default function LogEntry({ entry, keyword }: LogEntryProps) {
                 )}
                 {entry.relatedTraces && entry.relatedTraces.length > 0 && (
                   <div>
-                    <div className="text-xs font-semibold text-[var(--text-secondary)] mb-1">Related Traces</div>
-                    <ul className="text-xs text-[var(--foreground)] space-y-1">
+                    <div className="text-xs font-semibold text-(--text-secondary) mb-1">Related Traces</div>
+                    <ul className="text-xs text-(--foreground) space-y-1">
                       {entry.relatedTraces.map((trace, i) => (
                         <li key={i}>
                           Trace {trace.traceId}: {trace.latency}ms at {trace.timestamp.toLocaleTimeString()}
@@ -175,14 +175,14 @@ export default function LogEntry({ entry, keyword }: LogEntryProps) {
           <div className="flex-shrink-0 flex items-start gap-2">
             <button
               onClick={copyToClipboard}
-              className="text-xs text-[var(--text-secondary)] hover:text-[var(--foreground)]"
+              className="text-xs text-(--text-secondary) hover:text-(--foreground)"
               title="Copy log"
             >
               📋
             </button>
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="text-xs text-[var(--text-secondary)] hover:text-[var(--foreground)]"
+              className="text-xs text-(--text-secondary) hover:text-(--foreground)"
             >
               {isExpanded ? '▼' : '▶'}
             </button>

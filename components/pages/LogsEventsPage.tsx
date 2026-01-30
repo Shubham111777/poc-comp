@@ -176,9 +176,9 @@ export default function LogsEventsPage() {
   return (
     <div className="h-full flex flex-col">
       {/* Summary Charts Section */}
-      <div className="p-6 border-b border-[var(--border-color)] bg-gray-50">
+      <div className="p-6 border-b border-(--border-color) bg-gray-50">
         <h1 className="text-2xl font-bold mb-4">Logs & Events</h1>
-        <p className="text-sm text-[var(--text-secondary)] mb-4">
+        <p className="text-sm text-(--text-secondary) mb-4">
           Centralized log and event analysis correlated with system flow
         </p>
 
@@ -203,7 +203,7 @@ export default function LogsEventsPage() {
 
         {/* Charts Grid */}
         <div className="grid grid-cols-3 gap-4">
-          <div className="bg-[var(--surface)] rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
+          <div className="bg-(--surface) rounded-lg p-4 border border-(--border-color) overflow-hidden">
             <LineChart
               data={logVolumeData}
               height={150}
@@ -212,14 +212,14 @@ export default function LogsEventsPage() {
               yAxisLabel="Logs per minute"
             />
           </div>
-          <div className="bg-[var(--surface)] rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
+          <div className="bg-(--surface) rounded-lg p-4 border border-(--border-color) overflow-hidden">
             <PieChart
               data={severityDistribution}
               size={150}
               title="Severity Distribution"
             />
           </div>
-          <div className="bg-[var(--surface)] rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
+          <div className="bg-(--surface) rounded-lg p-4 border border-(--border-color) overflow-hidden">
             <BarChart
               data={componentLogVolume}
               height={150}
@@ -232,16 +232,16 @@ export default function LogsEventsPage() {
       {/* Main Content Area */}
       <div className="flex-1 flex overflow-hidden">
         {/* Log Stream - 60% */}
-        <div className="w-[60%] border-r border-[var(--border-color)] flex flex-col">
-          <div className="p-4 border-b border-[var(--border-color)] bg-[var(--surface)]">
+        <div className="w-[60%] border-r border-(--border-color) flex flex-col">
+          <div className="p-4 border-b border-(--border-color) bg-(--surface)">
             {/* Filters */}
             <div className="flex gap-4">
               <div>
-                <label className="text-xs text-[var(--text-secondary)] mb-1 block">Component</label>
+                <label className="text-xs text-(--text-secondary) mb-1 block">Component</label>
                 <select
                   value={selectedComponent}
                   onChange={(e) => setSelectedComponent(e.target.value)}
-                  className="px-3 py-2 border border-[var(--border-color)] rounded-lg bg-[var(--background)] text-sm"
+                  className="px-3 py-2 border border-(--border-color) rounded-lg bg-(--background) text-sm"
                 >
                   {components.map(comp => (
                     <option key={comp} value={comp}>{comp}</option>
@@ -249,11 +249,11 @@ export default function LogsEventsPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs text-[var(--text-secondary)] mb-1 block">Zone</label>
+                <label className="text-xs text-(--text-secondary) mb-1 block">Zone</label>
                 <select
                   value={selectedZone}
                   onChange={(e) => setSelectedZone(e.target.value)}
-                  className="px-3 py-2 border border-[var(--border-color)] rounded-lg bg-[var(--background)] text-sm"
+                  className="px-3 py-2 border border-(--border-color) rounded-lg bg-(--background) text-sm"
                 >
                   {zones.map(zone => (
                     <option key={zone} value={zone}>{zone}</option>
@@ -261,11 +261,11 @@ export default function LogsEventsPage() {
                 </select>
               </div>
               <div>
-                <label className="text-xs text-[var(--text-secondary)] mb-1 block">Severity</label>
+                <label className="text-xs text-(--text-secondary) mb-1 block">Severity</label>
                 <select
                   value={selectedSeverity}
                   onChange={(e) => setSelectedSeverity(e.target.value)}
-                  className="px-3 py-2 border border-[var(--border-color)] rounded-lg bg-[var(--background)] text-sm"
+                  className="px-3 py-2 border border-(--border-color) rounded-lg bg-(--background) text-sm"
                 >
                   {severities.map(sev => (
                     <option key={sev} value={sev}>{sev}</option>
@@ -324,7 +324,7 @@ export default function LogsEventsPage() {
                 <h2 className="text-xl font-bold">Log Details</h2>
                 <button
                   onClick={() => setSelectedLog(null)}
-                  className="text-sm text-[var(--text-secondary)] hover:text-[var(--foreground)]"
+                  className="text-sm text-(--text-secondary) hover:text-(--foreground)"
                 >
                   Clear
                 </button>
@@ -334,17 +334,17 @@ export default function LogsEventsPage() {
               {fullContextLog && fullContextLog.id === selectedLogData.id ? (
                 <div className="space-y-6">
                   {/* Tabs */}
-                  <div className="flex gap-2 border-b border-[var(--border-color)]">
+                  <div className="flex gap-2 border-b border-(--border-color)">
                     <button className="px-4 py-2 text-sm font-medium border-b-2 border-blue-600 text-blue-600">
                       Structured
                     </button>
-                    <button className="px-4 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--foreground)]">
+                    <button className="px-4 py-2 text-sm text-(--text-secondary) hover:text-(--foreground)">
                       Trace
                     </button>
-                    <button className="px-4 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--foreground)]">
+                    <button className="px-4 py-2 text-sm text-(--text-secondary) hover:text-(--foreground)">
                       Metrics
                     </button>
-                    <button className="px-4 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--foreground)]">
+                    <button className="px-4 py-2 text-sm text-(--text-secondary) hover:text-(--foreground)">
                       Alerts
                     </button>
                   </div>
@@ -352,7 +352,7 @@ export default function LogsEventsPage() {
                   {/* Structured Fields Tab */}
                   <div>
                     <h3 className="text-sm font-semibold mb-3">Structured Fields</h3>
-                    <div className="bg-[var(--surface)] rounded-lg p-4 border border-[var(--border-color)]">
+                    <div className="bg-(--surface) rounded-lg p-4 border border-(--border-color)">
                       <pre className="text-xs font-mono overflow-x-auto">
                         {JSON.stringify(
                           {
@@ -376,7 +376,7 @@ export default function LogsEventsPage() {
                   {selectedLogData.relatedMetrics && (
                     <div>
                       <h3 className="text-sm font-semibold mb-3">Related Metrics</h3>
-                      <div className="bg-[var(--surface)] rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
+                      <div className="bg-(--surface) rounded-lg p-4 border border-(--border-color) overflow-hidden">
                         <LineChart
                           data={errorRateData}
                           height={150}
@@ -399,12 +399,12 @@ export default function LogsEventsPage() {
               ) : (
                 <div className="space-y-4">
                   <div>
-                    <div className="text-xs text-[var(--text-secondary)] mb-1">Timestamp</div>
+                    <div className="text-xs text-(--text-secondary) mb-1">Timestamp</div>
                     <div className="text-sm font-mono">{selectedLogData.timestamp.toLocaleString()}</div>
                   </div>
 
                   <div>
-                    <div className="text-xs text-[var(--text-secondary)] mb-1">Component</div>
+                    <div className="text-xs text-(--text-secondary) mb-1">Component</div>
                     <div className="text-sm font-medium">{selectedLogData.component}</div>
                     <button className="text-xs text-blue-600 hover:text-blue-700 mt-1">
                       View in Flow →
@@ -412,14 +412,14 @@ export default function LogsEventsPage() {
                   </div>
 
                   <div>
-                    <div className="text-xs text-[var(--text-secondary)] mb-1">Zone</div>
+                    <div className="text-xs text-(--text-secondary) mb-1">Zone</div>
                     <div className="text-sm">{selectedLogData.zone}</div>
                   </div>
 
                   {selectedLogData.requestId && (
                     <div>
-                      <div className="text-xs text-[var(--text-secondary)] mb-1">Request ID</div>
-                      <div className="text-sm font-mono bg-[var(--surface)] rounded p-3 border border-[var(--border-color)]">
+                      <div className="text-xs text-(--text-secondary) mb-1">Request ID</div>
+                      <div className="text-sm font-mono bg-(--surface) rounded p-3 border border-(--border-color)">
                         {selectedLogData.requestId}
                       </div>
                     </div>
@@ -443,7 +443,7 @@ export default function LogsEventsPage() {
                   {/* Error Rate Chart */}
                   <div>
                     <h3 className="text-sm font-semibold mb-2">Error Rate Trend</h3>
-                    <div className="bg-[var(--surface)] rounded-lg p-4 border border-[var(--border-color)] overflow-hidden">
+                    <div className="bg-(--surface) rounded-lg p-4 border border-(--border-color) overflow-hidden">
                       <LineChart
                         data={errorRateData}
                         height={120}
@@ -456,7 +456,7 @@ export default function LogsEventsPage() {
               )}
             </>
           ) : (
-            <div className="text-center text-[var(--text-secondary)] mt-20">
+            <div className="text-center text-(--text-secondary) mt-20">
               <p>Select a log entry to view detailed information</p>
               <p className="text-xs mt-2">Click "View Details" on any log entry to expand it</p>
             </div>

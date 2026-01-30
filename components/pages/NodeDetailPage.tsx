@@ -100,7 +100,7 @@ export default function NodeDetailPage() {
   if (loading || !data) {
     return (
       <div className="flex items-center justify-center h-full">
-        <div className="text-[var(--text-secondary)]">Loading node details...</div>
+        <div className="text-(--text-secondary)">Loading node details...</div>
       </div>
     );
   }
@@ -108,64 +108,64 @@ export default function NodeDetailPage() {
   const { node, pods, metrics } = data;
 
   return (
-    <div className="h-full overflow-y-auto p-6 bg-[var(--background)]">
+    <div className="h-full overflow-y-auto p-6 bg-(--background)">
       <div className="max-w-[1800px] mx-auto space-y-6">
         {/* Breadcrumbs */}
-        <div className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-          <button onClick={() => router.push('/')} className="hover:text-[var(--foreground)]">
+        <div className="flex items-center gap-2 text-sm text-(--text-secondary)">
+          <button onClick={() => router.push('/')} className="hover:text-(--foreground)">
             Overview
           </button>
           <span>›</span>
           <button
             onClick={() => router.push('/infrastructure/kubernetes')}
-            className="hover:text-[var(--foreground)]"
+            className="hover:text-(--foreground)"
           >
             Kubernetes
           </button>
           <span>›</span>
           <button
             onClick={() => router.push(`/infrastructure/kubernetes/${clusterId}`)}
-            className="hover:text-[var(--foreground)]"
+            className="hover:text-(--foreground)"
           >
             {node.clusterName}
           </button>
           <span>›</span>
-          <span className="text-[var(--foreground)]">{node.name}</span>
+          <span className="text-(--foreground)">{node.name}</span>
         </div>
 
         {/* Node Header */}
-        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
-          <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">
+        <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
+          <h1 className="text-2xl font-bold text-(--foreground) mb-2">
             {node.name} | {node.status} | {node.clusterName}
           </h1>
           <div className="grid grid-cols-4 gap-6 mt-4">
             <div>
-              <div className="text-sm text-[var(--text-secondary)] mb-1">CPU Usage</div>
-              <div className={`text-xl font-bold ${node.cpuUsage > 80 ? 'text-red-600' : 'text-[var(--foreground)]'}`}>
+              <div className="text-sm text-(--text-secondary) mb-1">CPU Usage</div>
+              <div className={`text-xl font-bold ${node.cpuUsage > 80 ? 'text-red-600' : 'text-(--foreground)'}`}>
                 {node.cpuUsage.toFixed(1)}%
               </div>
             </div>
             <div>
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Memory Usage</div>
-              <div className={`text-xl font-bold ${node.memoryUsage > 85 ? 'text-red-600' : 'text-[var(--foreground)]'}`}>
+              <div className="text-sm text-(--text-secondary) mb-1">Memory Usage</div>
+              <div className={`text-xl font-bold ${node.memoryUsage > 85 ? 'text-red-600' : 'text-(--foreground)'}`}>
                 {node.memoryUsage.toFixed(1)}%
               </div>
             </div>
             <div>
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Disk Usage</div>
-              <div className={`text-xl font-bold ${node.diskUsage > 90 ? 'text-red-600' : 'text-[var(--foreground)]'}`}>
+              <div className="text-sm text-(--text-secondary) mb-1">Disk Usage</div>
+              <div className={`text-xl font-bold ${node.diskUsage > 90 ? 'text-red-600' : 'text-(--foreground)'}`}>
                 {node.diskUsage.toFixed(1)}%
               </div>
             </div>
             <div>
-              <div className="text-sm text-[var(--text-secondary)] mb-1">Pods</div>
+              <div className="text-sm text-(--text-secondary) mb-1">Pods</div>
               <div className="text-xl font-bold">{node.podCount}</div>
             </div>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="border-b border-[var(--border-color)]">
+        <div className="border-b border-(--border-color)">
           <nav className="flex gap-1">
             {(['health', 'performance', 'pods', 'logs', 'events', 'traces'] as const).map((tab) => (
               <button
@@ -174,7 +174,7 @@ export default function NodeDetailPage() {
                 className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors capitalize ${
                   activeTab === tab
                     ? 'border-blue-600 text-blue-600'
-                    : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--foreground)]'
+                    : 'border-transparent text-(--text-secondary) hover:text-(--foreground)'
                 }`}
               >
                 {tab}
@@ -186,8 +186,8 @@ export default function NodeDetailPage() {
         {/* Tab Content */}
         <div className="mt-6">
           {activeTab === 'health' && (
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
-              <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Node Health</h3>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6">
+              <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Node Health</h3>
               <div className="space-y-4">
                 {(node.pressure.cpu || node.pressure.memory || node.pressure.disk) && (
                   <div className="p-4 bg-orange-50 border border-orange-200 rounded">
@@ -199,7 +199,7 @@ export default function NodeDetailPage() {
                     </div>
                   </div>
                 )}
-                <div className="text-sm text-[var(--text-secondary)]">
+                <div className="text-sm text-(--text-secondary)">
                   OS: {node.osImage} | Kernel: {node.kernelVersion}
                 </div>
               </div>
@@ -208,20 +208,20 @@ export default function NodeDetailPage() {
 
           {activeTab === 'performance' && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
-                <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">CPU</h3>
+              <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6">
+                <h3 className="text-lg font-semibold mb-4 text-(--foreground)">CPU</h3>
                 <div className="h-48">
                   <LineChart data={metrics.cpu.map((m: { timestamp: Date; value: number }) => ({ timestamp: m.timestamp, value: m.value }))} height={192} color="#3b82f6" showPoints={false} />
                 </div>
               </div>
-              <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
-                <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Memory</h3>
+              <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6">
+                <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Memory</h3>
                 <div className="h-48">
                   <LineChart data={metrics.memory.map((m: { timestamp: Date; value: number }) => ({ timestamp: m.timestamp, value: m.value }))} height={192} color="#10b981" showPoints={false} />
                 </div>
               </div>
-              <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
-                <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Disk</h3>
+              <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6">
+                <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Disk</h3>
                 <div className="h-48">
                   <LineChart data={metrics.disk.map((m: { timestamp: Date; value: number }) => ({ timestamp: m.timestamp, value: m.value }))} height={192} color="#f59e0b" showPoints={false} />
                 </div>
@@ -230,11 +230,11 @@ export default function NodeDetailPage() {
           )}
 
           {activeTab === 'pods' && (
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg shadow-sm">
-              <div className="p-6 border-b border-[var(--border-color)]">
-                <h3 className="text-lg font-semibold text-[var(--foreground)]">Pods on this Node</h3>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg shadow-sm">
+              <div className="p-6 border-b border-(--border-color)">
+                <h3 className="text-lg font-semibold text-(--foreground)">Pods on this Node</h3>
               </div>
-              <div className="divide-y divide-[var(--border-color)]">
+              <div className="divide-y divide-(--border-color)">
                 {pods.map((pod) => {
                   const shouldShowRCA = pod.status === 'CrashLoopBackOff' || 
                                         pod.status === 'Failed' || 
@@ -244,7 +244,7 @@ export default function NodeDetailPage() {
                   return (
                   <div
                     key={pod.id}
-                    className="p-6 hover:bg-[var(--surface-elevated)] transition-colors cursor-pointer relative"
+                    className="p-6 hover:bg-(--surface-elevated) transition-colors cursor-pointer relative"
                     onClick={() => router.push(`/infrastructure/kubernetes/${clusterId}/nodes/${nodeId}/pods/${pod.id}`)}
                     onMouseEnter={() => {
                       if (shouldShowRCA && data) {
@@ -262,7 +262,7 @@ export default function NodeDetailPage() {
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                          <h4 className="font-semibold text-[var(--foreground)]">{pod.name}</h4>
+                          <h4 className="font-semibold text-(--foreground)">{pod.name}</h4>
                           <span className={`text-xs px-2 py-1 rounded ${
                             pod.status === 'CrashLoopBackOff' ? 'bg-red-100 text-red-700' :
                             pod.status === 'Pending' ? 'bg-yellow-100 text-yellow-700' :
@@ -270,9 +270,9 @@ export default function NodeDetailPage() {
                           }`}>
                             {pod.status}
                           </span>
-                          <span className="text-xs text-[var(--text-secondary)]">{pod.namespace}</span>
+                          <span className="text-xs text-(--text-secondary)">{pod.namespace}</span>
                         </div>
-                        <div className="text-sm text-[var(--text-secondary)]">
+                        <div className="text-sm text-(--text-secondary)">
                           Restarts: {pod.restartCount} | CPU: {pod.cpuUsage.toFixed(1)}% | Memory: {pod.memoryUsage.toFixed(1)}%
                         </div>
                       </div>
@@ -288,23 +288,23 @@ export default function NodeDetailPage() {
           )}
 
           {activeTab === 'logs' && (
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
-              <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Node Logs</h3>
-              <div className="text-center py-8 text-[var(--text-secondary)]">Logs will be displayed here</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6">
+              <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Node Logs</h3>
+              <div className="text-center py-8 text-(--text-secondary)">Logs will be displayed here</div>
             </div>
           )}
 
           {activeTab === 'events' && (
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
-              <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Node Events</h3>
-              <div className="text-center py-8 text-[var(--text-secondary)]">Events timeline will be displayed here</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6">
+              <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Node Events</h3>
+              <div className="text-center py-8 text-(--text-secondary)">Events timeline will be displayed here</div>
             </div>
           )}
 
           {activeTab === 'traces' && (
-            <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6">
-              <h3 className="text-lg font-semibold mb-4 text-[var(--foreground)]">Infrastructure Traces</h3>
-              <div className="text-center py-8 text-[var(--text-secondary)]">Traces will be displayed here</div>
+            <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6">
+              <h3 className="text-lg font-semibold mb-4 text-(--foreground)">Infrastructure Traces</h3>
+              <div className="text-center py-8 text-(--text-secondary)">Traces will be displayed here</div>
             </div>
           )}
         </div>

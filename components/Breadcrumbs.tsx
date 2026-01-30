@@ -17,9 +17,9 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
       <ol className="flex items-center space-x-2 text-sm">
         {items.map((item, index) => (
           <li key={item.href} className="flex items-center">
-            {index > 0 && <span className="text-[var(--text-secondary)] mx-2">/</span>}
+            {index > 0 && <span className="text-(--text-secondary) mx-2">/</span>}
             {index === items.length - 1 ? (
-              <span className="text-[var(--foreground)] font-medium">{item.label}</span>
+              <span className="text-(--foreground) font-medium">{item.label}</span>
             ) : (
               <Link
                 href={item.href}

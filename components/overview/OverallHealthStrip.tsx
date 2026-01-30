@@ -13,57 +13,57 @@ export default function OverallHealthStrip({ data }: OverallHealthStripProps) {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'HEALTHY':
-        return 'bg-[var(--status-healthy)]';
+        return 'bg-(--status-healthy)';
       case 'DEGRADED':
-        return 'bg-[var(--status-degraded)]';
+        return 'bg-(--status-degraded)';
       case 'CRITICAL':
-        return 'bg-[var(--status-critical)]';
+        return 'bg-(--status-critical)';
       default:
-        return 'bg-[var(--status-unknown)]';
+        return 'bg-(--status-unknown)';
     }
   };
 
   const getStatusTextColor = (status: string) => {
     switch (status) {
       case 'HEALTHY':
-        return 'text-[var(--status-healthy)]';
+        return 'text-(--status-healthy)';
       case 'DEGRADED':
-        return 'text-[var(--status-degraded)]';
+        return 'text-(--status-degraded)';
       case 'CRITICAL':
-        return 'text-[var(--status-critical)]';
+        return 'text-(--status-critical)';
       default:
-        return 'text-[var(--status-unknown)]';
+        return 'text-(--status-unknown)';
     }
   };
 
   const getDataHealthColor = (status: string) => {
     switch (status) {
       case 'OK':
-        return 'text-[var(--status-healthy)]';
+        return 'text-(--status-healthy)';
       case 'DELAYED':
-        return 'text-[var(--status-degraded)]';
+        return 'text-(--status-degraded)';
       case 'DEGRADED':
-        return 'text-[var(--status-critical)]';
+        return 'text-(--status-critical)';
       default:
-        return 'text-[var(--status-unknown)]';
+        return 'text-(--status-unknown)';
     }
   };
 
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
+    <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
         {/* Overall Infra Health */}
         <div
-          className="cursor-pointer hover:bg-[var(--surface-elevated)] p-4 rounded-lg transition-colors relative"
+          className="cursor-pointer hover:bg-(--surface-elevated) p-4 rounded-lg transition-colors relative"
           onClick={() => router.push('/infrastructure/servers')}
         >
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm text-[var(--text-secondary)]">Overall Infra Health</div>
+            <div className="text-sm text-(--text-secondary)">Overall Infra Health</div>
             <button
               onClick={(e) => {
                 e.stopPropagation();
               }}
-              className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+              className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
               title="Overall health status of all infrastructure components"
             >
               ℹ️
@@ -79,75 +79,75 @@ export default function OverallHealthStrip({ data }: OverallHealthStripProps) {
 
         {/* Active Critical Issues */}
         <div
-          className="cursor-pointer hover:bg-[var(--surface-elevated)] p-4 rounded-lg transition-colors relative"
+          className="cursor-pointer hover:bg-(--surface-elevated) p-4 rounded-lg transition-colors relative"
           onClick={() => router.push('/infrastructure/servers?filter=critical')}
         >
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm text-[var(--text-secondary)]">Active Critical Issues</div>
+            <div className="text-sm text-(--text-secondary)">Active Critical Issues</div>
             <button
               onClick={(e) => {
                 e.stopPropagation();
               }}
-              className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+              className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
               title="Number of servers currently in critical state requiring immediate attention"
             >
               ℹ️
             </button>
           </div>
-          <div className="text-2xl font-bold text-[var(--status-critical)]">{data.activeCriticalIssues}</div>
+          <div className="text-2xl font-bold text-(--status-critical)">{data.activeCriticalIssues}</div>
         </div>
 
         {/* Production Impact */}
         <div
-          className="cursor-pointer hover:bg-[var(--surface-elevated)] p-4 rounded-lg transition-colors relative"
+          className="cursor-pointer hover:bg-(--surface-elevated) p-4 rounded-lg transition-colors relative"
           onClick={() => router.push('/operations/incidents')}
         >
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm text-[var(--text-secondary)]">Production Impact</div>
+            <div className="text-sm text-(--text-secondary)">Production Impact</div>
             <button
               onClick={(e) => {
                 e.stopPropagation();
               }}
-              className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+              className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
               title="Indicates if any critical issues are affecting production services"
             >
               ℹ️
             </button>
           </div>
-          <div className={`text-xl font-bold ${data.productionImpact ? 'text-[var(--status-critical)]' : 'text-[var(--status-healthy)]'}`}>
+          <div className={`text-xl font-bold ${data.productionImpact ? 'text-(--status-critical)' : 'text-(--status-healthy)'}`}>
             {data.productionImpact ? 'YES' : 'NO'}
           </div>
         </div>
 
         {/* Active Incidents */}
         <div
-          className="cursor-pointer hover:bg-[var(--surface-elevated)] p-4 rounded-lg transition-colors relative"
+          className="cursor-pointer hover:bg-(--surface-elevated) p-4 rounded-lg transition-colors relative"
           onClick={() => router.push('/operations/incidents')}
         >
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm text-[var(--text-secondary)]">Active Incidents</div>
+            <div className="text-sm text-(--text-secondary)">Active Incidents</div>
             <button
               onClick={(e) => {
                 e.stopPropagation();
               }}
-              className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+              className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
               title="Number of active incidents currently being tracked and managed"
             >
               ℹ️
             </button>
           </div>
-          <div className="text-2xl font-bold text-[var(--status-degraded)]">{data.activeIncidents}</div>
+          <div className="text-2xl font-bold text-(--status-degraded)">{data.activeIncidents}</div>
         </div>
 
         {/* Platform Data Health - Metrics */}
         <div className="p-4 relative">
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm text-[var(--text-secondary)]">Metrics</div>
+            <div className="text-sm text-(--text-secondary)">Metrics</div>
             <button
               onClick={(e) => {
                 e.stopPropagation();
               }}
-              className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+              className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
               title="Platform metrics collection health status and delay"
             >
               ℹ️
@@ -164,12 +164,12 @@ export default function OverallHealthStrip({ data }: OverallHealthStripProps) {
         {/* Platform Data Health - Logs */}
         <div className="p-4 relative">
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm text-[var(--text-secondary)]">Logs</div>
+            <div className="text-sm text-(--text-secondary)">Logs</div>
             <button
               onClick={(e) => {
                 e.stopPropagation();
               }}
-              className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+              className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
               title="Platform log collection health status and delay"
             >
               ℹ️
@@ -186,18 +186,18 @@ export default function OverallHealthStrip({ data }: OverallHealthStripProps) {
         {/* Last Updated */}
         <div className="p-4 relative">
           <div className="flex items-center justify-between mb-2">
-            <div className="text-sm text-[var(--text-secondary)]">Last Updated</div>
+            <div className="text-sm text-(--text-secondary)">Last Updated</div>
             <button
               onClick={(e) => {
                 e.stopPropagation();
               }}
-              className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+              className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
               title="Timestamp of the last data refresh"
             >
               ℹ️
             </button>
           </div>
-          <div className="text-sm font-medium text-[var(--foreground)]">
+          <div className="text-sm font-medium text-(--foreground)">
             {data.lastUpdated.toLocaleTimeString('en-US', {
               hour: 'numeric',
               minute: '2-digit',

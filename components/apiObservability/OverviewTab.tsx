@@ -138,7 +138,7 @@ export default function OverviewTab() {
     <div className="h-full overflow-y-auto p-6 space-y-6">
       <div>
         <h1 className="text-2xl font-bold mb-2">API Observability - Overview</h1>
-        <p className="text-sm text-[var(--text-secondary)]">
+        <p className="text-sm text-(--text-secondary)">
           Real-time health and impact assessment. Answer: "Are users impacted right now?"
         </p>
       </div>
@@ -148,7 +148,7 @@ export default function OverviewTab() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-lg font-semibold mb-1">Global API Health Score</h2>
-            <p className="text-xs text-[var(--text-secondary)]">
+            <p className="text-xs text-(--text-secondary)">
               Calculated from SLA breaches, latency deviations, error anomalies, and request impact
             </p>
           </div>
@@ -159,39 +159,39 @@ export default function OverviewTab() {
         
         <div className="grid grid-cols-4 gap-4 mt-4">
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">SLA Breaches</div>
+            <div className="text-xs text-(--text-secondary) mb-1">SLA Breaches</div>
             <div className="text-lg font-semibold">{healthScore.factors.slaBreaches}</div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">P95 Latency Deviation</div>
+            <div className="text-xs text-(--text-secondary) mb-1">P95 Latency Deviation</div>
             <div className="text-lg font-semibold">{healthScore.factors.p95LatencyDeviation}%</div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Error Rate Anomaly</div>
+            <div className="text-xs text-(--text-secondary) mb-1">Error Rate Anomaly</div>
             <div className="text-lg font-semibold">{healthScore.factors.errorRateAnomaly}%</div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Impacted Requests</div>
+            <div className="text-xs text-(--text-secondary) mb-1">Impacted Requests</div>
             <div className="text-lg font-semibold">{healthScore.factors.impactedRequestsPercent}%</div>
           </div>
         </div>
         
-        <div className="mt-4 text-xs text-[var(--text-secondary)]">
+        <div className="mt-4 text-xs text-(--text-secondary)">
           Last updated: {healthScore.lastUpdated.toLocaleTimeString()}
         </div>
       </div>
 
       {/* Real-Time Impact Summary */}
-      <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+      <div className="bg-white border border-(--border-color) rounded-lg p-6">
         <h2 className="text-lg font-semibold mb-4">Real-Time Impact Summary</h2>
         <div className="grid grid-cols-4 gap-6">
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-2">Requests per Minute</div>
+            <div className="text-xs text-(--text-secondary) mb-2">Requests per Minute</div>
             <div className="text-3xl font-bold">{impactSummary.requestsPerMinute.toLocaleString()}</div>
             <div className="text-xs text-green-600 mt-1">↑ 2.3%</div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-2">% Impacted Requests</div>
+            <div className="text-xs text-(--text-secondary) mb-2">% Impacted Requests</div>
             <div className={`text-3xl font-bold ${
               impactSummary.impactedRequestsPercent > 5 ? 'text-red-600' : 
               impactSummary.impactedRequestsPercent > 2 ? 'text-yellow-600' : 
@@ -199,10 +199,10 @@ export default function OverviewTab() {
             }`}>
               {impactSummary.impactedRequestsPercent}%
             </div>
-            <div className="text-xs text-[var(--text-secondary)] mt-1">Request-weighted</div>
+            <div className="text-xs text-(--text-secondary) mt-1">Request-weighted</div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-2">Error Rate</div>
+            <div className="text-xs text-(--text-secondary) mb-2">Error Rate</div>
             <div className={`text-3xl font-bold ${
               impactSummary.errorRatePercent > 1 ? 'text-red-600' : 
               impactSummary.errorRatePercent > 0.5 ? 'text-yellow-600' : 
@@ -210,10 +210,10 @@ export default function OverviewTab() {
             }`}>
               {impactSummary.errorRatePercent}%
             </div>
-            <div className="text-xs text-[var(--text-secondary)] mt-1">Last minute</div>
+            <div className="text-xs text-(--text-secondary) mt-1">Last minute</div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-2">P95 Latency</div>
+            <div className="text-xs text-(--text-secondary) mb-2">P95 Latency</div>
             <div className={`text-3xl font-bold ${
               impactSummary.p95Latency > 200 ? 'text-red-600' : 
               impactSummary.p95Latency > 100 ? 'text-yellow-600' : 
@@ -221,16 +221,16 @@ export default function OverviewTab() {
             }`}>
               {impactSummary.p95Latency}ms
             </div>
-            <div className="text-xs text-[var(--text-secondary)] mt-1">95th percentile</div>
+            <div className="text-xs text-(--text-secondary) mt-1">95th percentile</div>
           </div>
         </div>
-        <div className="mt-4 text-xs text-[var(--text-secondary)]">
+        <div className="mt-4 text-xs text-(--text-secondary)">
           Updated: {impactSummary.timestamp.toLocaleTimeString()}
         </div>
       </div>
 
       {/* SLA / SLO Summary */}
-      <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+      <div className="bg-white border border-(--border-color) rounded-lg p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold">SLA / SLO Summary</h2>
           {slaSummary.activeBreach && (
@@ -242,22 +242,22 @@ export default function OverviewTab() {
         
         <div className="grid grid-cols-4 gap-6">
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-2">SLA Target</div>
+            <div className="text-xs text-(--text-secondary) mb-2">SLA Target</div>
             <div className="text-2xl font-bold">{slaSummary.slaTarget}%</div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-2">Current Compliance</div>
+            <div className="text-xs text-(--text-secondary) mb-2">Current Compliance</div>
             <div className={`text-2xl font-bold ${
               slaSummary.currentCompliance >= slaSummary.slaTarget ? 'text-green-600' : 'text-red-600'
             }`}>
               {slaSummary.currentCompliance}%
             </div>
-            <div className="text-xs text-[var(--text-secondary)] mt-1">
+            <div className="text-xs text-(--text-secondary) mt-1">
               {slaSummary.currentCompliance >= slaSummary.slaTarget ? 'Compliant' : 'Non-compliant'}
             </div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-2">Error Budget Remaining</div>
+            <div className="text-xs text-(--text-secondary) mb-2">Error Budget Remaining</div>
             <div className={`text-2xl font-bold ${
               slaSummary.errorBudgetRemaining > 50 ? 'text-green-600' : 
               slaSummary.errorBudgetRemaining > 20 ? 'text-yellow-600' : 
@@ -267,7 +267,7 @@ export default function OverviewTab() {
             </div>
           </div>
           <div>
-            <div className="text-xs text-[var(--text-secondary)] mb-2">Status</div>
+            <div className="text-xs text-(--text-secondary) mb-2">Status</div>
             <div className={`text-2xl font-bold ${
               slaSummary.activeBreach ? 'text-red-600' : 'text-green-600'
             }`}>

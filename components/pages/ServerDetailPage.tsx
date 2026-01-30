@@ -177,7 +177,7 @@ export default function ServerDetailPage() {
   if (loading || !data) {
     return (
       <div className="flex items-center justify-center h-full">
-        <div className="text-[var(--text-secondary)]">Loading server details...</div>
+        <div className="text-(--text-secondary)">Loading server details...</div>
       </div>
     );
   }
@@ -195,32 +195,32 @@ export default function ServerDetailPage() {
   };
 
   return (
-    <div className="h-full overflow-y-auto p-6 bg-[var(--background)]">
+    <div className="h-full overflow-y-auto p-6 bg-(--background)">
       <div className="max-w-[1800px] mx-auto space-y-6">
         {/* Breadcrumbs */}
-        <div className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+        <div className="flex items-center gap-2 text-sm text-(--text-secondary)">
           <button
             onClick={() => router.push('/')}
-            className="hover:text-[var(--foreground)]"
+            className="hover:text-(--foreground)"
           >
             Overview
           </button>
           <span>›</span>
           <button
             onClick={() => router.push('/infrastructure/servers')}
-            className="hover:text-[var(--foreground)]"
+            className="hover:text-(--foreground)"
           >
             Servers
           </button>
           <span>›</span>
-          <span className="text-[var(--foreground)]">{server.name}</span>
+          <span className="text-(--foreground)">{server.name}</span>
         </div>
 
         {/* Server Header */}
-        <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
+        <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
           <div className="flex items-start justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">
+              <h1 className="text-2xl font-bold text-(--foreground) mb-2">
                 {server.name} | {server.environment} | {server.osType} | {server.zone}
               </h1>
               <div className="flex items-center gap-4 text-sm">
@@ -234,7 +234,7 @@ export default function ServerDetailPage() {
                 )}
               </div>
             </div>
-            <div className="text-right text-sm text-[var(--text-secondary)]">
+            <div className="text-right text-sm text-(--text-secondary)">
               <div>IP: {server.ipAddress}</div>
               <div>Last Updated: {server.lastUpdated.toLocaleTimeString()}</div>
             </div>

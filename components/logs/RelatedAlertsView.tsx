@@ -39,7 +39,7 @@ export default function RelatedAlertsView({ logId, alertCount }: RelatedAlertsVi
       case 'warning':
         return 'bg-yellow-100 text-yellow-800 border-yellow-200';
       default:
-        return 'bg-[var(--surface)] text-gray-800';
+        return 'bg-(--surface) text-gray-800';
     }
   };
 
@@ -64,7 +64,7 @@ export default function RelatedAlertsView({ logId, alertCount }: RelatedAlertsVi
         <h4 className="text-sm font-semibold">Related Alerts</h4>
         <button
           onClick={() => setExpanded(false)}
-          className="text-xs text-[var(--text-secondary)] hover:text-[var(--foreground)]"
+          className="text-xs text-(--text-secondary) hover:text-(--foreground)"
         >
           Collapse
         </button>
@@ -73,7 +73,7 @@ export default function RelatedAlertsView({ logId, alertCount }: RelatedAlertsVi
         {mockAlerts.map((alert) => (
           <div
             key={alert.id}
-            className="bg-gray-50 rounded-lg p-3 border border-[var(--border-color)] cursor-pointer hover:border-blue-300 transition-colors"
+            className="bg-gray-50 rounded-lg p-3 border border-(--border-color) cursor-pointer hover:border-blue-300 transition-colors"
             onClick={() => router.push(`/alerts?alertId=${alert.id}`)}
           >
             <div className="flex items-start justify-between mb-1">
@@ -83,11 +83,11 @@ export default function RelatedAlertsView({ logId, alertCount }: RelatedAlertsVi
                 </span>
                 <span className="text-sm font-medium">{alert.title}</span>
               </div>
-              <span className="text-xs text-[var(--text-secondary)]">
+              <span className="text-xs text-(--text-secondary)">
                 {alert.timestamp.toLocaleTimeString()}
               </span>
             </div>
-            <div className="text-xs text-[var(--text-secondary)]">
+            <div className="text-xs text-(--text-secondary)">
               Component: {alert.component}
             </div>
           </div>

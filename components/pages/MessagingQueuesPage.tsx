@@ -93,17 +93,17 @@ export default function MessagingQueuesPage() {
       case 'down':
         return 'bg-red-100 text-red-800';
       default:
-        return 'bg-[var(--surface)] text-gray-800';
+        return 'bg-(--surface) text-gray-800';
     }
   };
 
   return (
     <div className="h-full flex">
       {/* Queue List - 60% */}
-      <div className="w-[60%] border-r border-[var(--border-color)] overflow-y-auto p-6">
+      <div className="w-[60%] border-r border-(--border-color) overflow-y-auto p-6">
         <div className="mb-6">
           <h1 className="text-2xl font-bold mb-2">Messaging & Queues</h1>
-          <p className="text-sm text-[var(--text-secondary)]">
+          <p className="text-sm text-(--text-secondary)">
             Visibility into asynchronous communication health
           </p>
         </div>
@@ -113,10 +113,10 @@ export default function MessagingQueuesPage() {
             <div
               key={queue.id}
               onClick={() => setSelectedQueue(queue.id)}
-              className={`bg-[var(--surface)] border rounded-lg p-4 cursor-pointer transition-all ${
+              className={`bg-(--surface) border rounded-lg p-4 cursor-pointer transition-all ${
                 selectedQueue === queue.id
                   ? 'border-blue-500 ring-2 ring-blue-200'
-                  : 'border-[var(--border-color)] hover:border-blue-300'
+                  : 'border-(--border-color) hover:border-blue-300'
               }`}
             >
               <div className="flex items-start justify-between mb-3">
@@ -135,30 +135,30 @@ export default function MessagingQueuesPage() {
 
               <div className="grid grid-cols-4 gap-4">
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-1">Queue Depth</div>
+                  <div className="text-xs text-(--text-secondary) mb-1">Queue Depth</div>
                   <div className={`text-lg font-semibold ${queue.queueDepth > 10000 ? 'text-red-600' : 'text-green-600'}`}>
                     {queue.queueDepth.toLocaleString()}
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-1">Consumer Lag</div>
+                  <div className="text-xs text-(--text-secondary) mb-1">Consumer Lag</div>
                   <div className={`text-lg font-semibold ${queue.consumerLag > 100 ? 'text-yellow-600' : 'text-green-600'}`}>
                     {queue.consumerLag} msgs
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-1">Throughput</div>
+                  <div className="text-xs text-(--text-secondary) mb-1">Throughput</div>
                   <div className="text-lg font-semibold">{queue.throughput} msgs/s</div>
                 </div>
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-1">Failure Rate</div>
+                  <div className="text-xs text-(--text-secondary) mb-1">Failure Rate</div>
                   <div className={`text-lg font-semibold ${queue.failureRate > 5 ? 'text-red-600' : 'text-green-600'}`}>
                     {queue.failureRate}%
                   </div>
                 </div>
               </div>
 
-              <div className="mt-3 pt-3 border-t border-[var(--border-color)]">
+              <div className="mt-3 pt-3 border-t border-(--border-color)">
                 <button 
                   onClick={(e) => handleViewInFlow(queue.id, e)}
                   className="text-xs text-blue-600 hover:text-blue-700"
@@ -180,7 +180,7 @@ export default function MessagingQueuesPage() {
             {/* Queue Depth Chart */}
             <div className="mb-6">
               <h3 className="text-sm font-semibold mb-3">Queue Depth Trend</h3>
-              <div className="bg-[var(--surface)] rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
+              <div className="bg-(--surface) rounded-lg border border-(--border-color) p-4 overflow-hidden">
                 <LineChart
                   data={getQueueTrendData(selectedQueueData).queueDepth}
                   height={180}
@@ -194,7 +194,7 @@ export default function MessagingQueuesPage() {
             {/* Consumer Lag Chart */}
             <div className="mb-6">
               <h3 className="text-sm font-semibold mb-3">Consumer Lag Trend</h3>
-              <div className="bg-[var(--surface)] rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
+              <div className="bg-(--surface) rounded-lg border border-(--border-color) p-4 overflow-hidden">
                 <LineChart
                   data={getQueueTrendData(selectedQueueData).consumerLag}
                   height={180}
@@ -210,23 +210,23 @@ export default function MessagingQueuesPage() {
               <h3 className="text-sm font-semibold mb-3">Producer-Consumer Relationships</h3>
               <div className="space-y-4">
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-2">Producers</div>
+                  <div className="text-xs text-(--text-secondary) mb-2">Producers</div>
                   <div className="space-y-2">
                     {selectedQueueData.producers.map((producer, idx) => (
                       <div key={idx} className="bg-blue-50 border border-blue-200 rounded p-3">
                         <div className="text-sm font-medium">{producer}</div>
-                        <div className="text-xs text-[var(--text-secondary)] mt-1">Producing to {selectedQueueData.name}</div>
+                        <div className="text-xs text-(--text-secondary) mt-1">Producing to {selectedQueueData.name}</div>
                       </div>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-2">Consumers</div>
+                  <div className="text-xs text-(--text-secondary) mb-2">Consumers</div>
                   <div className="space-y-2">
                     {selectedQueueData.consumers.map((consumer, idx) => (
                       <div key={idx} className="bg-green-50 border border-green-200 rounded p-3">
                         <div className="text-sm font-medium">{consumer}</div>
-                        <div className="text-xs text-[var(--text-secondary)] mt-1">Consuming from {selectedQueueData.name}</div>
+                        <div className="text-xs text-(--text-secondary) mt-1">Consuming from {selectedQueueData.name}</div>
                       </div>
                     ))}
                   </div>
@@ -237,7 +237,7 @@ export default function MessagingQueuesPage() {
             {/* Message Throughput */}
             <div>
               <h3 className="text-sm font-semibold mb-3">Message Throughput</h3>
-              <div className="bg-[var(--surface)] rounded-lg border border-[var(--border-color)] p-4 overflow-hidden">
+              <div className="bg-(--surface) rounded-lg border border-(--border-color) p-4 overflow-hidden">
                 <LineChart
                   data={getQueueTrendData(selectedQueueData).throughput}
                   height={180}
@@ -249,7 +249,7 @@ export default function MessagingQueuesPage() {
             </div>
           </>
         ) : (
-          <div className="text-center text-[var(--text-secondary)] mt-20">
+          <div className="text-center text-(--text-secondary) mt-20">
             <p>Select a queue or topic to view detailed information</p>
           </div>
         )}

@@ -31,14 +31,14 @@ export default function MetricsSnapshot({ data }: MetricsSnapshotProps) {
   };
 
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
+    <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-[var(--foreground)]">Server Metrics Snapshot</h2>
+        <h2 className="text-lg font-semibold text-(--foreground)">Server Metrics Snapshot</h2>
         <button
           onClick={(e) => {
             e.stopPropagation();
           }}
-          className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+          className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
           title="Real-time metrics for CPU, Memory, Disk, and Network utilization across all servers"
         >
           ℹ️
@@ -56,13 +56,13 @@ export default function MetricsSnapshot({ data }: MetricsSnapshotProps) {
           return (
             <div
               key={metric.metric}
-              className="cursor-pointer p-4 rounded-lg border border-[var(--border-color)] hover:bg-[var(--surface-elevated)] transition-colors"
+              className="cursor-pointer p-4 rounded-lg border border-(--border-color) hover:bg-(--surface-elevated) transition-colors"
               onClick={() => handleChartClick(metric.metric)}
             >
               <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold text-[var(--foreground)]">{metric.metric} Utilization</h3>
+                <h3 className="font-semibold text-(--foreground)">{metric.metric} Utilization</h3>
                 <div className={`text-lg font-bold ${
-                  isAboveThreshold ? 'text-red-600' : 'text-[var(--foreground)]'
+                  isAboveThreshold ? 'text-red-600' : 'text-(--foreground)'
                 }`}>
                   {metric.currentValue}%
                 </div>
@@ -78,7 +78,7 @@ export default function MetricsSnapshot({ data }: MetricsSnapshotProps) {
               </div>
 
               <div className={`text-sm ${
-                metric.serversAboveThreshold > 0 ? 'text-red-600' : 'text-[var(--text-secondary)]'
+                metric.serversAboveThreshold > 0 ? 'text-red-600' : 'text-(--text-secondary)'
               }`}>
                 {metric.serversAboveThreshold} servers above {metric.threshold}% threshold
               </div>

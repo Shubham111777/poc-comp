@@ -13,6 +13,17 @@ import {
 } from '@/types/apiObservability';
 import { LogEntry, LogLevel } from '@/types/logs';
 import LineChart from '@/components/charts/LineChart';
+import ProblemCentricView from '@/components/apiObservability/ProblemCentricView';
+import BusinessImpactView from '@/components/apiObservability/BusinessImpactView';
+import ClientAnalysisView from '@/components/apiObservability/ClientAnalysisView';
+import ZoneImpactView from '@/components/apiObservability/ZoneImpactView';
+import ChangeIntelligenceView from '@/components/apiObservability/ChangeIntelligenceView';
+import IncidentTimelineView from '@/components/apiObservability/IncidentTimelineView';
+import AlertDeduplicationView from '@/components/apiObservability/AlertDeduplicationView';
+import APIContractView from '@/components/apiObservability/APIContractView';
+import SecuritySignalsView from '@/components/apiObservability/SecuritySignalsView';
+import GuidedWorkflowView from '@/components/apiObservability/GuidedWorkflowView';
+import AutoRemediationView from '@/components/apiObservability/AutoRemediationView';
 
 // ==================== MOCK DATA GENERATORS ====================
 
@@ -490,7 +501,7 @@ export default function APIObservabilityPage() {
       {/* Page Header */}
       <div>
         <h1 className="text-3xl font-bold mb-2">API Observability</h1>
-        <p className="text-sm text-[var(--text-secondary)]">
+        <p className="text-sm text-(--text-secondary)">
           Complete API health, monitoring, and inventory in one view
         </p>
       </div>
@@ -499,7 +510,7 @@ export default function APIObservabilityPage() {
       <section className="space-y-6">
         <div className="border-b-2 border-blue-600 pb-2">
           <h2 className="text-2xl font-bold">1. Overview - Health & Impact</h2>
-          <p className="text-sm text-[var(--text-secondary)] mt-1">
+          <p className="text-sm text-(--text-secondary) mt-1">
             Answer: "Are users impacted right now?" (Most Critical)
           </p>
         </div>
@@ -509,7 +520,7 @@ export default function APIObservabilityPage() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-lg font-semibold mb-1">Global API Health Score</h3>
-              <p className="text-xs text-[var(--text-secondary)]">
+              <p className="text-xs text-(--text-secondary)">
                 Calculated from SLA breaches, latency deviations, error anomalies, and request impact
               </p>
             </div>
@@ -520,39 +531,39 @@ export default function APIObservabilityPage() {
           
           <div className="grid grid-cols-4 gap-4 mt-4">
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">SLA Breaches</div>
+              <div className="text-xs text-(--text-secondary) mb-1">SLA Breaches</div>
               <div className="text-lg font-semibold">{healthScore.factors.slaBreaches}</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">P95 Latency Deviation</div>
+              <div className="text-xs text-(--text-secondary) mb-1">P95 Latency Deviation</div>
               <div className="text-lg font-semibold">{healthScore.factors.p95LatencyDeviation}%</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">Error Rate Anomaly</div>
+              <div className="text-xs text-(--text-secondary) mb-1">Error Rate Anomaly</div>
               <div className="text-lg font-semibold">{healthScore.factors.errorRateAnomaly}%</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">Impacted Requests</div>
+              <div className="text-xs text-(--text-secondary) mb-1">Impacted Requests</div>
               <div className="text-lg font-semibold">{healthScore.factors.impactedRequestsPercent}%</div>
             </div>
           </div>
           
-          <div className="mt-4 text-xs text-[var(--text-secondary)]">
+          <div className="mt-4 text-xs text-(--text-secondary)">
             Last updated: {healthScore.lastUpdated.toLocaleTimeString()}
           </div>
         </div>
 
         {/* Real-Time Impact Summary */}
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+        <div className="bg-white border border-(--border-color) rounded-lg p-6">
           <h3 className="text-lg font-semibold mb-4">Real-Time Impact Summary</h3>
           <div className="grid grid-cols-4 gap-6">
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">Requests per Minute</div>
+              <div className="text-xs text-(--text-secondary) mb-2">Requests per Minute</div>
               <div className="text-3xl font-bold">{impactSummary.requestsPerMinute.toLocaleString()}</div>
               <div className="text-xs text-green-600 mt-1">↑ 2.3%</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">% Impacted Requests</div>
+              <div className="text-xs text-(--text-secondary) mb-2">% Impacted Requests</div>
               <div className={`text-3xl font-bold ${
                 impactSummary.impactedRequestsPercent > 5 ? 'text-red-600' : 
                 impactSummary.impactedRequestsPercent > 2 ? 'text-yellow-600' : 
@@ -560,10 +571,10 @@ export default function APIObservabilityPage() {
               }`}>
                 {impactSummary.impactedRequestsPercent}%
               </div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">Request-weighted</div>
+              <div className="text-xs text-(--text-secondary) mt-1">Request-weighted</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">Error Rate</div>
+              <div className="text-xs text-(--text-secondary) mb-2">Error Rate</div>
               <div className={`text-3xl font-bold ${
                 impactSummary.errorRatePercent > 1 ? 'text-red-600' : 
                 impactSummary.errorRatePercent > 0.5 ? 'text-yellow-600' : 
@@ -571,10 +582,10 @@ export default function APIObservabilityPage() {
               }`}>
                 {impactSummary.errorRatePercent}%
               </div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">Last minute</div>
+              <div className="text-xs text-(--text-secondary) mt-1">Last minute</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">P95 Latency</div>
+              <div className="text-xs text-(--text-secondary) mb-2">P95 Latency</div>
               <div className={`text-3xl font-bold ${
                 impactSummary.p95Latency > 200 ? 'text-red-600' : 
                 impactSummary.p95Latency > 100 ? 'text-yellow-600' : 
@@ -582,16 +593,16 @@ export default function APIObservabilityPage() {
               }`}>
                 {impactSummary.p95Latency}ms
               </div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">95th percentile</div>
+              <div className="text-xs text-(--text-secondary) mt-1">95th percentile</div>
             </div>
           </div>
-          <div className="mt-4 text-xs text-[var(--text-secondary)]">
+          <div className="mt-4 text-xs text-(--text-secondary)">
             Updated: {impactSummary.timestamp.toLocaleTimeString()}
           </div>
         </div>
 
         {/* SLA / SLO Summary */}
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+        <div className="bg-white border border-(--border-color) rounded-lg p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold">SLA / SLO Summary</h3>
             {slaSummary.activeBreach && (
@@ -603,22 +614,22 @@ export default function APIObservabilityPage() {
           
           <div className="grid grid-cols-4 gap-6">
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">SLA Target</div>
+              <div className="text-xs text-(--text-secondary) mb-2">SLA Target</div>
               <div className="text-2xl font-bold">{slaSummary.slaTarget}%</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">Current Compliance</div>
+              <div className="text-xs text-(--text-secondary) mb-2">Current Compliance</div>
               <div className={`text-2xl font-bold ${
                 slaSummary.currentCompliance >= slaSummary.slaTarget ? 'text-green-600' : 'text-red-600'
               }`}>
                 {slaSummary.currentCompliance}%
               </div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">
+              <div className="text-xs text-(--text-secondary) mt-1">
                 {slaSummary.currentCompliance >= slaSummary.slaTarget ? 'Compliant' : 'Non-compliant'}
               </div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">Error Budget Remaining</div>
+              <div className="text-xs text-(--text-secondary) mb-2">Error Budget Remaining</div>
               <div className={`text-2xl font-bold ${
                 slaSummary.errorBudgetRemaining > 50 ? 'text-green-600' : 
                 slaSummary.errorBudgetRemaining > 20 ? 'text-yellow-600' : 
@@ -628,7 +639,7 @@ export default function APIObservabilityPage() {
               </div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">Status</div>
+              <div className="text-xs text-(--text-secondary) mb-2">Status</div>
               <div className={`text-2xl font-bold ${
                 slaSummary.activeBreach ? 'text-red-600' : 'text-green-600'
               }`}>
@@ -656,14 +667,14 @@ export default function APIObservabilityPage() {
       <section className="space-y-6">
         <div className="border-b-2 border-blue-600 pb-2">
           <h2 className="text-2xl font-bold">2. Monitoring - Debug & Prioritization</h2>
-          <p className="text-sm text-[var(--text-secondary)] mt-1">
+          <p className="text-sm text-(--text-secondary) mt-1">
             Answer: "What is broken and what should I fix first?"
           </p>
         </div>
 
         {/* Real-Time Hotspot Table */}
-        <div className="bg-white border border-[var(--border-color)] rounded-lg">
-          <div className="p-4 border-b border-[var(--border-color)] flex items-center justify-between">
+        <div className="bg-white border border-(--border-color) rounded-lg">
+          <div className="p-4 border-b border-(--border-color) flex items-center justify-between">
             <h3 className="text-lg font-semibold">Real-Time Hotspot Table</h3>
             <div className="flex gap-2">
               <button
@@ -697,16 +708,16 @@ export default function APIObservabilityPage() {
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">API Endpoint</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Status</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">P95 Latency</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Error Rate %</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Traffic Impact</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Trend</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Baseline Dev</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">API Endpoint</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Status</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">P95 Latency</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Error Rate %</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Traffic Impact</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Trend</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Baseline Dev</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border-color)]">
+              <tbody className="divide-y divide-(--border-color)">
                 {sortedHotspots.map((hotspot, idx) => (
                   <tr
                     key={idx}
@@ -717,7 +728,7 @@ export default function APIObservabilityPage() {
                   >
                     <td className="px-4 py-3">
                       <div className="font-mono text-sm">{hotspot.httpMethod}</div>
-                      <div className="text-xs text-[var(--text-secondary)]">{hotspot.endpoint}</div>
+                      <div className="text-xs text-(--text-secondary)">{hotspot.endpoint}</div>
                     </td>
                     <td className="px-4 py-3">
                       <span className={`px-2 py-1 rounded text-xs font-medium ${getStatusColor(hotspot.healthStatus)}`}>
@@ -726,7 +737,7 @@ export default function APIObservabilityPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="text-sm font-semibold">{hotspot.p95Latency}ms</div>
-                      <div className="text-xs text-[var(--text-secondary)]">
+                      <div className="text-xs text-(--text-secondary)">
                         P50: {hotspot.p50Latency}ms | P99: {hotspot.p99Latency}ms
                       </div>
                     </td>
@@ -741,7 +752,7 @@ export default function APIObservabilityPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="text-sm font-semibold">{hotspot.trafficImpact.toLocaleString()}</div>
-                      <div className="text-xs text-[var(--text-secondary)]">Request-weighted</div>
+                      <div className="text-xs text-(--text-secondary)">Request-weighted</div>
                     </td>
                     <td className="px-4 py-3">
                       <span className={`text-lg ${getTrendColor(hotspot.trend)}`}>
@@ -764,29 +775,29 @@ export default function APIObservabilityPage() {
         {/* Percentile-Based Metrics Explanation */}
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
           <h3 className="text-sm font-semibold mb-2">Why Percentiles Matter</h3>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-xs text-(--text-secondary)">
             Averages can hide problems. P95 and P99 show the experience of your worst-case users. 
             A P95 of 200ms means 5% of requests take longer than 200ms, even if the average is 50ms.
           </p>
         </div>
 
         {/* Error Intelligence */}
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+        <div className="bg-white border border-(--border-color) rounded-lg p-6">
           <h3 className="text-lg font-semibold mb-4">Error Intelligence</h3>
           <div className="space-y-3">
             {errorGroups.map((group, idx) => (
-              <div key={idx} className="border border-[var(--border-color)] rounded p-4">
+              <div key={idx} className="border border-(--border-color) rounded p-4">
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex-1">
                     <div className="font-semibold text-sm">{group.exceptionType}</div>
-                    <div className="text-xs text-[var(--text-secondary)] mt-1">{group.message}</div>
+                    <div className="text-xs text-(--text-secondary) mt-1">{group.message}</div>
                   </div>
                   <div className="text-right">
                     <div className="text-lg font-bold text-red-600">{group.contributionPercent}%</div>
-                    <div className="text-xs text-[var(--text-secondary)]">{group.count} occurrences</div>
+                    <div className="text-xs text-(--text-secondary)">{group.count} occurrences</div>
                   </div>
                 </div>
-                <div className="flex items-center gap-4 text-xs text-[var(--text-secondary)] mt-2">
+                <div className="flex items-center gap-4 text-xs text-(--text-secondary) mt-2">
                   <div>Status: <span className="font-mono">{group.statusCode}</span></div>
                   <div>Affected: {group.affectedEndpoints.join(', ')}</div>
                   <div>First seen: {group.firstSeen.toLocaleString()}</div>
@@ -804,41 +815,41 @@ export default function APIObservabilityPage() {
 
         {/* Dependency Contribution */}
         {selectedDependency && (
-          <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+          <div className="bg-white border border-(--border-color) rounded-lg p-6">
             <h3 className="text-lg font-semibold mb-4">
               Dependency Contribution - {selectedDependency.endpoint}
             </h3>
             <div className="grid grid-cols-5 gap-4">
               <div>
-                <div className="text-xs text-[var(--text-secondary)] mb-1">App Processing</div>
+                <div className="text-xs text-(--text-secondary) mb-1">App Processing</div>
                 <div className="text-lg font-semibold">{selectedDependency.appProcessingTime}ms</div>
-                <div className="text-xs text-[var(--text-secondary)]">
+                <div className="text-xs text-(--text-secondary)">
                   {Math.round((selectedDependency.appProcessingTime / selectedDependency.totalTime) * 100)}%
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[var(--text-secondary)] mb-1">Database</div>
+                <div className="text-xs text-(--text-secondary) mb-1">Database</div>
                 <div className="text-lg font-semibold">{selectedDependency.databaseTime}ms</div>
-                <div className="text-xs text-[var(--text-secondary)]">
+                <div className="text-xs text-(--text-secondary)">
                   {Math.round((selectedDependency.databaseTime / selectedDependency.totalTime) * 100)}%
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[var(--text-secondary)] mb-1">External Services</div>
+                <div className="text-xs text-(--text-secondary) mb-1">External Services</div>
                 <div className="text-lg font-semibold">{selectedDependency.externalServiceTime}ms</div>
-                <div className="text-xs text-[var(--text-secondary)]">
+                <div className="text-xs text-(--text-secondary)">
                   {Math.round((selectedDependency.externalServiceTime / selectedDependency.totalTime) * 100)}%
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[var(--text-secondary)] mb-1">Queue / Wait</div>
+                <div className="text-xs text-(--text-secondary) mb-1">Queue / Wait</div>
                 <div className="text-lg font-semibold">{selectedDependency.queueWaitTime}ms</div>
-                <div className="text-xs text-[var(--text-secondary)]">
+                <div className="text-xs text-(--text-secondary)">
                   {Math.round((selectedDependency.queueWaitTime / selectedDependency.totalTime) * 100)}%
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[var(--text-secondary)] mb-1">Total</div>
+                <div className="text-xs text-(--text-secondary) mb-1">Total</div>
                 <div className="text-lg font-semibold">{selectedDependency.totalTime}ms</div>
               </div>
             </div>
@@ -847,7 +858,7 @@ export default function APIObservabilityPage() {
 
         {/* Minimal Charts */}
         <div className="grid grid-cols-2 gap-6">
-          <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
+          <div className="bg-white border border-(--border-color) rounded-lg p-4">
             <h3 className="text-sm font-semibold mb-3">P95 Latency Over Time</h3>
             <LineChart
               data={generateLatencyData(100)}
@@ -857,7 +868,7 @@ export default function APIObservabilityPage() {
               yAxisLabel="ms"
             />
           </div>
-          <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
+          <div className="bg-white border border-(--border-color) rounded-lg p-4">
             <h3 className="text-sm font-semibold mb-3">Error Rate Over Time</h3>
             <LineChart
               data={generateErrorRateData(1.5)}
@@ -874,7 +885,7 @@ export default function APIObservabilityPage() {
       <section className="space-y-6">
         <div className="border-b-2 border-blue-600 pb-2">
           <h2 className="text-2xl font-bold">Real-Time Analytics (RTA)</h2>
-          <p className="text-sm text-[var(--text-secondary)] mt-1">
+          <p className="text-sm text-(--text-secondary) mt-1">
             Streaming request ingestion, rolling percentile computation, live anomaly detection, and live impact calculation
           </p>
         </div>
@@ -882,14 +893,14 @@ export default function APIObservabilityPage() {
         {/* RTA Overview */}
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
           <h3 className="text-lg font-semibold mb-4">What is RTA?</h3>
-          <div className="space-y-3 text-sm text-[var(--text-secondary)]">
+          <div className="space-y-3 text-sm text-(--text-secondary)">
             <p>
-              <strong className="text-[var(--foreground)]">Real-Time Analytics (RTA)</strong> processes API requests in real-time streams, 
+              <strong className="text-(--foreground)">Real-Time Analytics (RTA)</strong> processes API requests in real-time streams, 
               not batches. This enables near-instantaneous detection of issues and anomalies.
             </p>
             <div className="grid grid-cols-2 gap-4 mt-4">
               <div>
-                <div className="font-semibold text-[var(--foreground)] mb-2">Key Features:</div>
+                <div className="font-semibold text-(--foreground) mb-2">Key Features:</div>
                 <ul className="list-disc list-inside space-y-1 text-xs">
                   <li>Streaming request ingestion (no batching delays)</li>
                   <li>Rolling percentile computation (P50, P95, P99)</li>
@@ -899,7 +910,7 @@ export default function APIObservabilityPage() {
                 </ul>
               </div>
               <div>
-                <div className="font-semibold text-[var(--foreground)] mb-2">Processing Windows:</div>
+                <div className="font-semibold text-(--foreground) mb-2">Processing Windows:</div>
                 <ul className="list-disc list-inside space-y-1 text-xs">
                   <li><strong>1-minute window:</strong> Real-time metrics</li>
                   <li><strong>5-minute window:</strong> Short-term trends</li>
@@ -912,16 +923,16 @@ export default function APIObservabilityPage() {
         </div>
 
         {/* Streaming Metrics */}
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+        <div className="bg-white border border-(--border-color) rounded-lg p-6">
           <h3 className="text-lg font-semibold mb-4">Streaming Metrics (Last Minute)</h3>
           <div className="grid grid-cols-4 gap-6">
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">Requests Processed</div>
+              <div className="text-xs text-(--text-secondary) mb-2">Requests Processed</div>
               <div className="text-3xl font-bold">{streamingMetrics.requestsProcessed.toLocaleString()}</div>
               <div className="text-xs text-green-600 mt-1">↑ Streaming</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">Anomalies Detected</div>
+              <div className="text-xs text-(--text-secondary) mb-2">Anomalies Detected</div>
               <div className={`text-3xl font-bold ${
                 streamingMetrics.anomaliesDetected > 3 ? 'text-red-600' : 
                 streamingMetrics.anomaliesDetected > 0 ? 'text-yellow-600' : 
@@ -929,29 +940,29 @@ export default function APIObservabilityPage() {
               }`}>
                 {streamingMetrics.anomaliesDetected}
               </div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">Baseline deviations</div>
+              <div className="text-xs text-(--text-secondary) mt-1">Baseline deviations</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">Baseline Updates</div>
+              <div className="text-xs text-(--text-secondary) mb-2">Baseline Updates</div>
               <div className="text-3xl font-bold text-blue-600">{streamingMetrics.baselineUpdates}</div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">Learning patterns</div>
+              <div className="text-xs text-(--text-secondary) mt-1">Learning patterns</div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-2">Last Update</div>
+              <div className="text-xs text-(--text-secondary) mb-2">Last Update</div>
               <div className="text-lg font-semibold">{streamingMetrics.lastUpdate.toLocaleTimeString()}</div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">Real-time sync</div>
+              <div className="text-xs text-(--text-secondary) mt-1">Real-time sync</div>
             </div>
           </div>
         </div>
 
         {/* Anomaly Detection Status */}
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+        <div className="bg-white border border-(--border-color) rounded-lg p-6">
           <h3 className="text-lg font-semibold mb-4">Anomaly Detection Status</h3>
           <div className="space-y-3">
             <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded">
               <div>
                 <div className="font-semibold text-sm">Baseline Learning: Active</div>
-                <div className="text-xs text-[var(--text-secondary)] mt-1">
+                <div className="text-xs text-(--text-secondary) mt-1">
                   Learning normal patterns for time-of-day and day-of-week variations
                 </div>
               </div>
@@ -960,7 +971,7 @@ export default function APIObservabilityPage() {
             <div className="flex items-center justify-between p-3 bg-yellow-50 border border-yellow-200 rounded">
               <div>
                 <div className="font-semibold text-sm">Latency Anomaly: Detected</div>
-                <div className="text-xs text-[var(--text-secondary)] mt-1">
+                <div className="text-xs text-(--text-secondary) mt-1">
                   /api/v1/users showing +15% deviation from baseline (P95: 185ms vs baseline: 160ms)
                 </div>
               </div>
@@ -969,7 +980,7 @@ export default function APIObservabilityPage() {
             <div className="flex items-center justify-between p-3 bg-red-50 border border-red-200 rounded">
               <div>
                 <div className="font-semibold text-sm">Error Rate Spike: Detected</div>
-                <div className="text-xs text-[var(--text-secondary)] mt-1">
+                <div className="text-xs text-(--text-secondary) mt-1">
                   /api/v1/orders showing +8.2% error rate (current: 2.8% vs baseline: 0.3%)
                 </div>
               </div>
@@ -979,11 +990,11 @@ export default function APIObservabilityPage() {
         </div>
 
         {/* RTA Logs Preview */}
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+        <div className="bg-white border border-(--border-color) rounded-lg p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-lg font-semibold">API Logs Preview (Real-Time Stream)</h3>
-              <p className="text-xs text-[var(--text-secondary)] mt-1">
+              <p className="text-xs text-(--text-secondary) mt-1">
                 Last 8 log entries from API services - filtered by API-related components
               </p>
             </div>
@@ -997,21 +1008,21 @@ export default function APIObservabilityPage() {
           
           <div className="space-y-2 font-mono text-xs">
             {rtaLogs.map((log, idx) => (
-              <div key={idx} className="flex items-start gap-4 p-3 rounded hover:bg-gray-50 border border-[var(--border-color)]">
-                <div className="text-xs text-[var(--text-secondary)] min-w-[140px]">
+              <div key={idx} className="flex items-start gap-4 p-3 rounded hover:bg-gray-50 border border-(--border-color)">
+                <div className="text-xs text-(--text-secondary) min-w-[140px]">
                   {log.timestamp.toLocaleTimeString()}
                 </div>
                 <div className={`font-semibold min-w-[60px] ${getLogLevelColor(log.level)}`}>
                   {log.level}
                 </div>
-                <div className="text-[var(--text-secondary)] min-w-[120px]">
+                <div className="text-(--text-secondary) min-w-[120px]">
                   {log.component}
                 </div>
-                <div className="flex-1 text-[var(--foreground)]">
+                <div className="flex-1 text-(--foreground)">
                   {log.message}
                 </div>
                 {log.host && (
-                  <div className="text-xs text-[var(--text-secondary)] min-w-[100px]">
+                  <div className="text-xs text-(--text-secondary) min-w-[100px]">
                     {log.host}
                   </div>
                 )}
@@ -1019,19 +1030,19 @@ export default function APIObservabilityPage() {
             ))}
           </div>
           
-          <div className="mt-4 text-xs text-[var(--text-secondary)] text-center">
+          <div className="mt-4 text-xs text-(--text-secondary) text-center">
             Showing {rtaLogs.length} of {streamingMetrics.requestsProcessed.toLocaleString()} processed requests
             <span className="ml-2 text-green-600">● Live</span>
           </div>
         </div>
 
         {/* RTA Technical Details */}
-        <div className="bg-gray-50 border border-[var(--border-color)] rounded-lg p-6">
+        <div className="bg-gray-50 border border-(--border-color) rounded-lg p-6">
           <h3 className="text-lg font-semibold mb-4">RTA Technical Details</h3>
           <div className="grid grid-cols-2 gap-6 text-sm">
             <div>
               <div className="font-semibold mb-2">Streaming Architecture:</div>
-              <ul className="list-disc list-inside space-y-1 text-xs text-[var(--text-secondary)]">
+              <ul className="list-disc list-inside space-y-1 text-xs text-(--text-secondary)">
                 <li>Kafka/Event Streams for request ingestion</li>
                 <li>Flink/Spark Streaming for real-time processing</li>
                 <li>Redis for rolling window aggregations</li>
@@ -1040,7 +1051,7 @@ export default function APIObservabilityPage() {
             </div>
             <div>
               <div className="font-semibold mb-2">Baseline Learning:</div>
-              <ul className="list-disc list-inside space-y-1 text-xs text-[var(--text-secondary)]">
+              <ul className="list-disc list-inside space-y-1 text-xs text-(--text-secondary)">
                 <li>Minimum 7 days of data for baseline</li>
                 <li>Hour-of-day patterns (24-hour cycle)</li>
                 <li>Day-of-week patterns (7-day cycle)</li>
@@ -1049,7 +1060,7 @@ export default function APIObservabilityPage() {
             </div>
             <div>
               <div className="font-semibold mb-2">Anomaly Detection:</div>
-              <ul className="list-disc list-inside space-y-1 text-xs text-[var(--text-secondary)]">
+              <ul className="list-disc list-inside space-y-1 text-xs text-(--text-secondary)">
                 <li>Statistical deviation: ±20% from baseline</li>
                 <li>Z-score analysis for outliers</li>
                 <li>Traffic-weighted anomaly scoring</li>
@@ -1058,7 +1069,7 @@ export default function APIObservabilityPage() {
             </div>
             <div>
               <div className="font-semibold mb-2">Performance:</div>
-              <ul className="list-disc list-inside space-y-1 text-xs text-[var(--text-secondary)]">
+              <ul className="list-disc list-inside space-y-1 text-xs text-(--text-secondary)">
                 <li>Sub-second latency for metrics</li>
                 <li>Handles millions of requests/minute</li>
                 <li>99.9% uptime SLA for RTA pipeline</li>
@@ -1073,7 +1084,7 @@ export default function APIObservabilityPage() {
       <section className="space-y-6">
         <div className="border-b-2 border-blue-600 pb-2">
           <h2 className="text-2xl font-bold">3. API List - Inventory & Governance</h2>
-          <p className="text-sm text-[var(--text-secondary)] mt-1">
+          <p className="text-sm text-(--text-secondary) mt-1">
             Answer: "What APIs do we have and who owns them?"
           </p>
         </div>
@@ -1115,22 +1126,22 @@ export default function APIObservabilityPage() {
         </div>
 
         {/* API Inventory Table */}
-        <div className="bg-white border border-[var(--border-color)] rounded-lg">
+        <div className="bg-white border border-(--border-color) rounded-lg">
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">API Name</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Service</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Owner</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Runtime</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Last Seen</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Traffic (24h)</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">SLA Defined</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Health</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">API Name</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Service</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Owner</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Runtime</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Last Seen</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Traffic (24h)</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">SLA Defined</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Health</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border-color)]">
+              <tbody className="divide-y divide-(--border-color)">
                 {filteredInventory.map((item, idx) => (
                   <tr
                     key={idx}
@@ -1140,7 +1151,7 @@ export default function APIObservabilityPage() {
                   >
                     <td className="px-4 py-3">
                       <div className="font-semibold text-sm">{item.name}</div>
-                      <div className="font-mono text-xs text-[var(--text-secondary)]">{item.endpoint}</div>
+                      <div className="font-mono text-xs text-(--text-secondary)">{item.endpoint}</div>
                       {item.isNewlyDiscovered && (
                         <span className="inline-block mt-1 px-2 py-0.5 bg-blue-100 text-blue-800 rounded text-xs">
                           NEW
@@ -1155,7 +1166,7 @@ export default function APIObservabilityPage() {
                     <td className="px-4 py-3 text-sm">{item.service}</td>
                     <td className="px-4 py-3 text-sm">{item.owner}</td>
                     <td className="px-4 py-3 text-sm font-mono text-xs">{item.runtime}</td>
-                    <td className="px-4 py-3 text-sm text-[var(--text-secondary)]">
+                    <td className="px-4 py-3 text-sm text-(--text-secondary)">
                       {item.lastSeen.toLocaleString()}
                     </td>
                     <td className="px-4 py-3 text-sm font-semibold">
@@ -1186,29 +1197,150 @@ export default function APIObservabilityPage() {
 
         {/* Summary Stats */}
         <div className="grid grid-cols-4 gap-4">
-          <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Total APIs</div>
+          <div className="bg-white border border-(--border-color) rounded-lg p-4">
+            <div className="text-xs text-(--text-secondary) mb-1">Total APIs</div>
             <div className="text-2xl font-bold">{inventory.length}</div>
           </div>
-          <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Without SLA</div>
+          <div className="bg-white border border-(--border-color) rounded-lg p-4">
+            <div className="text-xs text-(--text-secondary) mb-1">Without SLA</div>
             <div className="text-2xl font-bold text-red-600">
               {inventory.filter(i => !i.slaDefined).length}
             </div>
           </div>
-          <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Newly Discovered</div>
+          <div className="bg-white border border-(--border-color) rounded-lg p-4">
+            <div className="text-xs text-(--text-secondary) mb-1">Newly Discovered</div>
             <div className="text-2xl font-bold text-blue-600">
               {inventory.filter(i => i.isNewlyDiscovered).length}
             </div>
           </div>
-          <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Unused</div>
+          <div className="bg-white border border-(--border-color) rounded-lg p-4">
+            <div className="text-xs text-(--text-secondary) mb-1">Unused</div>
             <div className="text-2xl font-bold text-gray-600">
               {inventory.filter(i => i.isUnused).length}
             </div>
           </div>
         </div>
+      </section>
+
+      {/* ==================== SECTION 4: PROBLEM-CENTRIC INCIDENT VIEW ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">4. Problem-Centric Incident View</h2>
+          <p className="text-sm text-(--text-secondary) mt-1">
+            Dynatrace-style problem grouping: Multiple signals grouped into ONE actionable problem
+          </p>
+        </div>
+        <ProblemCentricView />
+      </section>
+
+      {/* ==================== SECTION 5: BUSINESS IMPACT & CRITICALITY ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">5. Business Impact & Criticality Mapping</h2>
+          <p className="text-sm text-(--text-secondary) mt-1">
+            Map APIs to business flows and prioritize by revenue/user impact, not just traffic
+          </p>
+        </div>
+        <BusinessImpactView />
+      </section>
+
+      {/* ==================== SECTION 6: CLIENT / CONSUMER ANALYSIS ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">6. Client / Consumer-Level Analysis</h2>
+          <p className="text-sm text-(--text-secondary) mt-1">
+            Identify client-specific issues and noisy neighbors causing disproportionate impact
+          </p>
+        </div>
+        <ClientAnalysisView />
+      </section>
+
+      {/* ==================== SECTION 7: ZONE / REGION IMPACT ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">7. Zone / Region Impact Analysis</h2>
+          <p className="text-sm text-(--text-secondary) mt-1">
+            Zone-aware impact visibility and blast radius detection (single-AZ vs multi-AZ issues)
+          </p>
+        </div>
+        <ZoneImpactView />
+      </section>
+
+      {/* ==================== SECTION 8: CHANGE INTELLIGENCE ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">8. Change Intelligence</h2>
+          <p className="text-sm text-(--text-secondary) mt-1">
+            Correlate deployments, config changes, and infrastructure changes with anomalies
+          </p>
+        </div>
+        <ChangeIntelligenceView />
+      </section>
+
+      {/* ==================== SECTION 9: UNIFIED INCIDENT TIMELINE ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">9. Unified Incident Timeline</h2>
+          <p className="text-sm text-(--text-secondary) mt-1">
+            Single chronological timeline showing deployments, metric deviations, errors, SLA breaches, alerts, and resolution
+          </p>
+        </div>
+        <IncidentTimelineView />
+      </section>
+
+      {/* ==================== SECTION 10: ALERT DEDUPLICATION ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">10. Alert Deduplication & Noise Reduction</h2>
+          <p className="text-sm text-(--text-secondary) mt-1">
+            Group alerts into problems: One problem, not 10 alerts. Identify root-cause vs symptom alerts
+          </p>
+        </div>
+        <AlertDeduplicationView />
+      </section>
+
+      {/* ==================== SECTION 11: API CONTRACT & SCHEMA ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">11. API Contract & Schema Awareness</h2>
+          <p className="text-sm text-(--text-secondary) mt-1">
+            Detect payload size changes, response schema changes, and backward compatibility risks
+          </p>
+        </div>
+        <APIContractView />
+      </section>
+
+      {/* ==================== SECTION 12: API SECURITY SIGNALS ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">12. API Security Signals</h2>
+          <p className="text-sm text-(--text-secondary) mt-1">
+            Observability-driven security: Authentication anomalies, abnormal patterns, payload anomalies, suspicious clients
+          </p>
+        </div>
+        <SecuritySignalsView />
+      </section>
+
+      {/* ==================== SECTION 13: GUIDED INVESTIGATION WORKFLOW ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">13. Guided Investigation Workflow</h2>
+          <p className="text-sm text-(--text-secondary) mt-1">
+            Step-by-step workflow to guide engineers: Health Score → Hotspot → Trace / RCA → Logs → Changes → Action
+          </p>
+        </div>
+        <GuidedWorkflowView />
+      </section>
+
+      {/* ==================== SECTION 14: AUTO-REMEDIATION (FUTURE SCOPE) ==================== */}
+      <section className="space-y-6">
+        <div className="border-b-2 border-blue-600 pb-2">
+          <h2 className="text-2xl font-bold">14. Auto-Remediation (Future Scope)</h2>
+          <p className="text-sm text-(--text-secondary) mt-1">
+            Planned future enhancements: Autoscaling, feature flag rollback, traffic throttling, kill-switch integration
+          </p>
+        </div>
+        <AutoRemediationView />
       </section>
     </div>
   );

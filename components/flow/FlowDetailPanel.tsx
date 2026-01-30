@@ -22,9 +22,9 @@ export default function FlowDetailPanel({
       <div className="p-6">
         <div className="mb-6">
           <h2 className="text-lg font-semibold mb-2">System Flow Overview</h2>
-          <div className="bg-[var(--surface)] rounded-lg p-4">
+          <div className="bg-(--surface) rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-[var(--text-secondary)]">Flow Health Score</span>
+              <span className="text-sm text-(--text-secondary)">Flow Health Score</span>
               <span className={`text-2xl font-bold ${
                 flowHealthScore >= 90 ? 'text-green-600' :
                 flowHealthScore >= 70 ? 'text-yellow-600' :
@@ -57,14 +57,14 @@ export default function FlowDetailPanel({
                 {probableRootCause.checkpointId} • {probableRootCause.layer}
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[var(--text-secondary)]">Confidence:</span>
+                <span className="text-xs text-(--text-secondary)">Confidence:</span>
                 <span className="text-xs font-semibold">{rootCauseConfidence}%</span>
               </div>
             </div>
           </div>
         )}
 
-        <div className="text-sm text-[var(--text-secondary)]">
+        <div className="text-sm text-(--text-secondary)">
           <p>Hover over any component in the flow diagram to see detailed information.</p>
         </div>
       </div>
@@ -80,7 +80,7 @@ export default function FlowDetailPanel({
       case 'down':
         return 'text-red-600 bg-red-50 border-red-200';
       default:
-        return 'text-[var(--foreground-secondary)] bg-gray-50 border-gray-200';
+        return 'text-(--foreground-secondary) bg-gray-50 border-gray-200';
     }
   };
 
@@ -122,39 +122,39 @@ export default function FlowDetailPanel({
         </div>
           <div className="space-y-1 text-sm">
           <div className="flex justify-between">
-            <span className="text-[var(--text-secondary)]">Zone:</span>
+            <span className="text-(--text-secondary)">Zone:</span>
             <span className="font-medium">{component.zone}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-[var(--text-secondary)]">Layer:</span>
+            <span className="text-(--text-secondary)">Layer:</span>
             <span className="font-medium">{component.layer}</span>
           </div>
           {component.hostname && (
             <div className="flex justify-between">
-              <span className="text-[var(--text-secondary)]">Hostname:</span>
+              <span className="text-(--text-secondary)">Hostname:</span>
               <span className="font-medium font-mono text-xs">{component.hostname}</span>
             </div>
           )}
           {component.ipAddress && (
             <div className="flex justify-between">
-              <span className="text-[var(--text-secondary)]">IP Address:</span>
+              <span className="text-(--text-secondary)">IP Address:</span>
               <span className="font-medium font-mono text-xs">{component.ipAddress}</span>
             </div>
           )}
           {component.listenerPort && (
             <div className="flex justify-between">
-              <span className="text-[var(--text-secondary)]">Listener Port:</span>
+              <span className="text-(--text-secondary)">Listener Port:</span>
               <span className="font-medium">{component.listenerPort}</span>
             </div>
           )}
           {component.drInfo?.isDR && (
             <div className="flex justify-between">
-              <span className="text-[var(--text-secondary)]">DR Site:</span>
+              <span className="text-(--text-secondary)">DR Site:</span>
               <span className="font-medium">{component.drInfo.site}</span>
             </div>
           )}
           <div className="flex justify-between">
-            <span className="text-[var(--text-secondary)]">Confidence:</span>
+            <span className="text-(--text-secondary)">Confidence:</span>
             <span className="font-medium">{component.confidence}%</span>
           </div>
         </div>
@@ -163,20 +163,20 @@ export default function FlowDetailPanel({
         {component.clusterInfo?.isCluster && (
           <div className="mb-6">
             <h3 className="text-sm font-semibold mb-3">Cluster Information</h3>
-            <div className="bg-gray-50 rounded-lg p-4 border border-[var(--border-color)]">
+            <div className="bg-gray-50 rounded-lg p-4 border border-(--border-color)">
               <div className="grid grid-cols-2 gap-4 mb-3">
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-1">Total Instances</div>
+                  <div className="text-xs text-(--text-secondary) mb-1">Total Instances</div>
                   <div className="text-lg font-semibold">{component.clusterInfo.instanceCount}</div>
                 </div>
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-1">Healthy Instances</div>
+                  <div className="text-xs text-(--text-secondary) mb-1">Healthy Instances</div>
                   <div className="text-lg font-semibold text-green-600">{component.clusterInfo.healthyCount}</div>
                 </div>
               </div>
               {component.clusterInfo.pods && component.clusterInfo.pods.length > 0 && (
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-2">Pod Status</div>
+                  <div className="text-xs text-(--text-secondary) mb-2">Pod Status</div>
                   <div className="space-y-1">
                     {component.clusterInfo.pods.map((pod) => (
                       <div key={pod.id} className="flex items-center justify-between text-xs">
@@ -185,7 +185,7 @@ export default function FlowDetailPanel({
                           pod.health === 'healthy' ? 'bg-green-100 text-green-800' :
                           pod.health === 'degraded' ? 'bg-yellow-100 text-yellow-800' :
                           pod.health === 'down' ? 'bg-red-100 text-red-800' :
-                          'bg-[var(--surface)] text-gray-800'
+                          'bg-(--surface) text-gray-800'
                         }`}>
                           {pod.health}
                         </span>
@@ -205,11 +205,11 @@ export default function FlowDetailPanel({
             <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
               <div className="space-y-2">
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-1">Virtual IP (VIP)</div>
+                  <div className="text-xs text-(--text-secondary) mb-1">Virtual IP (VIP)</div>
                   <div className="font-medium font-mono text-sm">{component.haInfo.vip}</div>
                 </div>
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-1">Active Instance</div>
+                  <div className="text-xs text-(--text-secondary) mb-1">Active Instance</div>
                   <div className="font-medium capitalize">{component.haInfo.activeInstance}</div>
                 </div>
               </div>
@@ -224,12 +224,12 @@ export default function FlowDetailPanel({
             <div className="bg-green-50 rounded-lg p-4 border border-green-200">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-[var(--text-secondary)]">TLS Termination:</span>
+                  <span className="text-xs text-(--text-secondary)">TLS Termination:</span>
                   <span className="font-medium">{component.certificateInfo.tlsTermination ? 'Yes' : 'No'}</span>
                 </div>
                 {component.certificateInfo.hostnames && component.certificateInfo.hostnames.length > 0 && (
                   <div>
-                    <div className="text-xs text-[var(--text-secondary)] mb-1">Hostnames:</div>
+                    <div className="text-xs text-(--text-secondary) mb-1">Hostnames:</div>
                     <div className="space-y-1">
                       {component.certificateInfo.hostnames.map((hostname, idx) => (
                         <div key={idx} className="font-mono text-xs">{hostname}</div>
@@ -239,11 +239,11 @@ export default function FlowDetailPanel({
                 )}
                 {component.certificateInfo.certificateExpiry && (
                   <div>
-                    <div className="text-xs text-[var(--text-secondary)] mb-1">Certificate Expiry</div>
+                    <div className="text-xs text-(--text-secondary) mb-1">Certificate Expiry</div>
                     <div className="font-medium text-sm">
                       {component.certificateInfo.certificateExpiry.toLocaleDateString()}
                     </div>
-                    <div className="text-xs text-[var(--text-secondary)]">
+                    <div className="text-xs text-(--text-secondary)">
                       {Math.ceil((component.certificateInfo.certificateExpiry.getTime() - Date.now()) / (1000 * 60 * 60 * 24))} days remaining
                     </div>
                   </div>
@@ -260,16 +260,16 @@ export default function FlowDetailPanel({
             <div className="bg-purple-50 rounded-lg p-4 border border-purple-200">
               <div className="space-y-2">
                 <div>
-                  <div className="text-xs text-[var(--text-secondary)] mb-1">Current Site</div>
+                  <div className="text-xs text-(--text-secondary) mb-1">Current Site</div>
                   <div className="font-medium">{component.drInfo.site}</div>
                 </div>
                 <div className="flex gap-4">
                   <div>
-                    <div className="text-xs text-[var(--text-secondary)] mb-1">DC Route</div>
+                    <div className="text-xs text-(--text-secondary) mb-1">DC Route</div>
                     <div className={`w-3 h-3 rounded-full ${component.drInfo.dcRoute ? 'bg-green-500' : 'bg-gray-300'}`} />
                   </div>
                   <div>
-                    <div className="text-xs text-[var(--text-secondary)] mb-1">DR Route</div>
+                    <div className="text-xs text-(--text-secondary) mb-1">DR Route</div>
                     <div className={`w-3 h-3 rounded-full ${component.drInfo.drRoute ? 'bg-green-500' : 'bg-gray-300'}`} />
                   </div>
                 </div>
@@ -285,7 +285,7 @@ export default function FlowDetailPanel({
               <div className="text-sm font-semibold text-purple-700">
                 Control Plane Component
               </div>
-              <div className="text-xs text-[var(--text-secondary)] mt-1">
+              <div className="text-xs text-(--text-secondary) mt-1">
                 Manages components via MTLS connections
               </div>
             </div>
@@ -298,7 +298,7 @@ export default function FlowDetailPanel({
         <div className="space-y-3">
           <div className="bg-gray-50 rounded-lg p-3">
             <div className="flex justify-between items-center mb-1">
-              <span className="text-xs text-[var(--text-secondary)]">Latency</span>
+              <span className="text-xs text-(--text-secondary)">Latency</span>
               <span className="text-xs font-medium">
                 {component.goldenSignals.latency.value} {component.goldenSignals.latency.unit}
                 <span className="ml-1">{getTrendIcon(component.goldenSignals.latency.trend)}</span>
@@ -307,7 +307,7 @@ export default function FlowDetailPanel({
           </div>
           <div className="bg-gray-50 rounded-lg p-3">
             <div className="flex justify-between items-center mb-1">
-              <span className="text-xs text-[var(--text-secondary)]">Traffic</span>
+              <span className="text-xs text-(--text-secondary)">Traffic</span>
               <span className="text-xs font-medium">
                 {component.goldenSignals.traffic.value} {component.goldenSignals.traffic.unit}
                 <span className="ml-1">{getTrendIcon(component.goldenSignals.traffic.trend)}</span>
@@ -316,7 +316,7 @@ export default function FlowDetailPanel({
           </div>
           <div className="bg-gray-50 rounded-lg p-3">
             <div className="flex justify-between items-center mb-1">
-              <span className="text-xs text-[var(--text-secondary)]">Error Rate</span>
+              <span className="text-xs text-(--text-secondary)">Error Rate</span>
               <span className="text-xs font-medium">
                 {component.goldenSignals.errorRate.value} {component.goldenSignals.errorRate.unit}
                 <span className="ml-1">{getTrendIcon(component.goldenSignals.errorRate.trend)}</span>
@@ -325,7 +325,7 @@ export default function FlowDetailPanel({
           </div>
           <div className="bg-gray-50 rounded-lg p-3">
             <div className="flex justify-between items-center mb-1">
-              <span className="text-xs text-[var(--text-secondary)]">Saturation</span>
+              <span className="text-xs text-(--text-secondary)">Saturation</span>
               <span className="text-xs font-medium">
                 {component.goldenSignals.saturation.value} {component.goldenSignals.saturation.unit}
                 <span className="ml-1">{getTrendIcon(component.goldenSignals.saturation.trend)}</span>
@@ -339,11 +339,11 @@ export default function FlowDetailPanel({
         <h3 className="text-sm font-semibold mb-3">Ownership</h3>
         <div className="space-y-2">
           <div className="bg-gray-50 rounded-lg p-3">
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Primary</div>
+            <div className="text-xs text-(--text-secondary) mb-1">Primary</div>
             <div className="font-medium text-sm">{component.ownership.primary}</div>
           </div>
           <div className="bg-gray-50 rounded-lg p-3">
-            <div className="text-xs text-[var(--text-secondary)] mb-1">Secondary</div>
+            <div className="text-xs text-(--text-secondary) mb-1">Secondary</div>
             <div className="font-medium text-sm">{component.ownership.secondary}</div>
           </div>
         </div>
@@ -378,7 +378,7 @@ export default function FlowDetailPanel({
                       {conn.type}
                     </span>
                   </div>
-                  <div className="text-xs text-[var(--text-secondary)] font-mono">
+                  <div className="text-xs text-(--text-secondary) font-mono">
                     {conn.label || `${conn.protocol} ${conn.port}`}
                   </div>
                 </div>

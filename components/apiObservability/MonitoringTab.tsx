@@ -202,14 +202,14 @@ export default function MonitoringTab() {
     <div className="h-full overflow-y-auto p-6 space-y-6">
       <div>
         <h1 className="text-2xl font-bold mb-2">API Observability - Monitoring</h1>
-        <p className="text-sm text-[var(--text-secondary)]">
+        <p className="text-sm text-(--text-secondary)">
           Debug and prioritize. Answer: "What is broken and what should I fix first?"
         </p>
       </div>
 
       {/* Real-Time Hotspot Table */}
-      <div className="bg-white border border-[var(--border-color)] rounded-lg">
-        <div className="p-4 border-b border-[var(--border-color)] flex items-center justify-between">
+      <div className="bg-white border border-(--border-color) rounded-lg">
+        <div className="p-4 border-b border-(--border-color) flex items-center justify-between">
           <h2 className="text-lg font-semibold">Real-Time Hotspot Table</h2>
           <div className="flex gap-2">
             <button
@@ -243,16 +243,16 @@ export default function MonitoringTab() {
           <table className="w-full">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">API Endpoint</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Status</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">P95 Latency</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Error Rate %</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Traffic Impact</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Trend</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--text-secondary)]">Baseline Dev</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">API Endpoint</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Status</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">P95 Latency</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Error Rate %</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Traffic Impact</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Trend</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-(--text-secondary)">Baseline Dev</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--border-color)]">
+            <tbody className="divide-y divide-(--border-color)">
               {sortedHotspots.map((hotspot, idx) => (
                 <tr
                   key={idx}
@@ -263,7 +263,7 @@ export default function MonitoringTab() {
                 >
                   <td className="px-4 py-3">
                     <div className="font-mono text-sm">{hotspot.httpMethod}</div>
-                    <div className="text-xs text-[var(--text-secondary)]">{hotspot.endpoint}</div>
+                    <div className="text-xs text-(--text-secondary)">{hotspot.endpoint}</div>
                   </td>
                   <td className="px-4 py-3">
                     <span className={`px-2 py-1 rounded text-xs font-medium ${getStatusColor(hotspot.healthStatus)}`}>
@@ -272,7 +272,7 @@ export default function MonitoringTab() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="text-sm font-semibold">{hotspot.p95Latency}ms</div>
-                    <div className="text-xs text-[var(--text-secondary)]">
+                    <div className="text-xs text-(--text-secondary)">
                       P50: {hotspot.p50Latency}ms | P99: {hotspot.p99Latency}ms
                     </div>
                   </td>
@@ -287,7 +287,7 @@ export default function MonitoringTab() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="text-sm font-semibold">{hotspot.trafficImpact.toLocaleString()}</div>
-                    <div className="text-xs text-[var(--text-secondary)]">Request-weighted</div>
+                    <div className="text-xs text-(--text-secondary)">Request-weighted</div>
                   </td>
                   <td className="px-4 py-3">
                     <span className={`text-lg ${getTrendColor(hotspot.trend)}`}>
@@ -310,29 +310,29 @@ export default function MonitoringTab() {
       {/* Percentile-Based Metrics Explanation */}
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
         <h3 className="text-sm font-semibold mb-2">Why Percentiles Matter</h3>
-        <p className="text-xs text-[var(--text-secondary)]">
+        <p className="text-xs text-(--text-secondary)">
           Averages can hide problems. P95 and P99 show the experience of your worst-case users. 
           A P95 of 200ms means 5% of requests take longer than 200ms, even if the average is 50ms.
         </p>
       </div>
 
       {/* Error Intelligence */}
-      <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+      <div className="bg-white border border-(--border-color) rounded-lg p-6">
         <h2 className="text-lg font-semibold mb-4">Error Intelligence</h2>
         <div className="space-y-3">
           {errorGroups.map((group, idx) => (
-            <div key={idx} className="border border-[var(--border-color)] rounded p-4">
+            <div key={idx} className="border border-(--border-color) rounded p-4">
               <div className="flex items-start justify-between mb-2">
                 <div className="flex-1">
                   <div className="font-semibold text-sm">{group.exceptionType}</div>
-                  <div className="text-xs text-[var(--text-secondary)] mt-1">{group.message}</div>
+                  <div className="text-xs text-(--text-secondary) mt-1">{group.message}</div>
                 </div>
                 <div className="text-right">
                   <div className="text-lg font-bold text-red-600">{group.contributionPercent}%</div>
-                  <div className="text-xs text-[var(--text-secondary)]">{group.count} occurrences</div>
+                  <div className="text-xs text-(--text-secondary)">{group.count} occurrences</div>
                 </div>
               </div>
-              <div className="flex items-center gap-4 text-xs text-[var(--text-secondary)] mt-2">
+              <div className="flex items-center gap-4 text-xs text-(--text-secondary) mt-2">
                 <div>Status: <span className="font-mono">{group.statusCode}</span></div>
                 <div>Affected: {group.affectedEndpoints.join(', ')}</div>
                 <div>First seen: {group.firstSeen.toLocaleString()}</div>
@@ -350,41 +350,41 @@ export default function MonitoringTab() {
 
       {/* Dependency Contribution */}
       {selectedDependency && (
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-6">
+        <div className="bg-white border border-(--border-color) rounded-lg p-6">
           <h2 className="text-lg font-semibold mb-4">
             Dependency Contribution - {selectedDependency.endpoint}
           </h2>
           <div className="grid grid-cols-5 gap-4">
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">App Processing</div>
+              <div className="text-xs text-(--text-secondary) mb-1">App Processing</div>
               <div className="text-lg font-semibold">{selectedDependency.appProcessingTime}ms</div>
-              <div className="text-xs text-[var(--text-secondary)]">
+              <div className="text-xs text-(--text-secondary)">
                 {Math.round((selectedDependency.appProcessingTime / selectedDependency.totalTime) * 100)}%
               </div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">Database</div>
+              <div className="text-xs text-(--text-secondary) mb-1">Database</div>
               <div className="text-lg font-semibold">{selectedDependency.databaseTime}ms</div>
-              <div className="text-xs text-[var(--text-secondary)]">
+              <div className="text-xs text-(--text-secondary)">
                 {Math.round((selectedDependency.databaseTime / selectedDependency.totalTime) * 100)}%
               </div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">External Services</div>
+              <div className="text-xs text-(--text-secondary) mb-1">External Services</div>
               <div className="text-lg font-semibold">{selectedDependency.externalServiceTime}ms</div>
-              <div className="text-xs text-[var(--text-secondary)]">
+              <div className="text-xs text-(--text-secondary)">
                 {Math.round((selectedDependency.externalServiceTime / selectedDependency.totalTime) * 100)}%
               </div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">Queue / Wait</div>
+              <div className="text-xs text-(--text-secondary) mb-1">Queue / Wait</div>
               <div className="text-lg font-semibold">{selectedDependency.queueWaitTime}ms</div>
-              <div className="text-xs text-[var(--text-secondary)]">
+              <div className="text-xs text-(--text-secondary)">
                 {Math.round((selectedDependency.queueWaitTime / selectedDependency.totalTime) * 100)}%
               </div>
             </div>
             <div>
-              <div className="text-xs text-[var(--text-secondary)] mb-1">Total</div>
+              <div className="text-xs text-(--text-secondary) mb-1">Total</div>
               <div className="text-lg font-semibold">{selectedDependency.totalTime}ms</div>
             </div>
           </div>
@@ -393,7 +393,7 @@ export default function MonitoringTab() {
 
       {/* Minimal Charts */}
       <div className="grid grid-cols-2 gap-6">
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
+        <div className="bg-white border border-(--border-color) rounded-lg p-4">
           <h3 className="text-sm font-semibold mb-3">P95 Latency Over Time</h3>
           <LineChart
             data={generateLatencyData(100)}
@@ -403,7 +403,7 @@ export default function MonitoringTab() {
             yAxisLabel="ms"
           />
         </div>
-        <div className="bg-white border border-[var(--border-color)] rounded-lg p-4">
+        <div className="bg-white border border-(--border-color) rounded-lg p-4">
           <h3 className="text-sm font-semibold mb-3">Error Rate Over Time</h3>
           <LineChart
             data={generateErrorRateData(1.5)}

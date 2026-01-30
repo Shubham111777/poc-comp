@@ -602,7 +602,7 @@ export default function SystemFlowPage() {
   return (
     <div className="flex h-full">
       {/* Left Detail Panel - 20% */}
-      <div className="w-[20%] border-r border-[var(--border-color)] overflow-y-auto bg-[var(--background)]">
+      <div className="w-[20%] border-r border-(--border-color) overflow-y-auto bg-(--background)">
         <FlowDetailPanel
           component={selectedComponent}
           flowHealthScore={flowHealthScore}

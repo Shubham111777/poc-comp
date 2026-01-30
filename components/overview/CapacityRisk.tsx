@@ -12,7 +12,7 @@ export default function CapacityRisk({ data }: CapacityRiskProps) {
   const router = useRouter();
 
   const getRiskColor = (riskLevel: string | null) => {
-    if (!riskLevel) return 'text-[var(--foreground-secondary)]';
+    if (!riskLevel) return 'text-(--foreground-secondary)';
     switch (riskLevel) {
       case 'HIGH':
         return 'text-red-600';
@@ -21,7 +21,7 @@ export default function CapacityRisk({ data }: CapacityRiskProps) {
       case 'LOW':
         return 'text-green-600';
       default:
-        return 'text-[var(--foreground-secondary)]';
+        return 'text-(--foreground-secondary)';
     }
   };
 
@@ -31,14 +31,14 @@ export default function CapacityRisk({ data }: CapacityRiskProps) {
   })) || [];
 
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
+    <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-[var(--foreground)]">Capacity & Risk</h2>
+        <h2 className="text-lg font-semibold text-(--foreground)">Capacity & Risk</h2>
         <button
           onClick={(e) => {
             e.stopPropagation();
           }}
-          className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+          className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
           title="Capacity forecasts and risk assessments for disk, memory, and CPU resources"
         >
           ℹ️
@@ -55,7 +55,7 @@ export default function CapacityRisk({ data }: CapacityRiskProps) {
             <div className="text-sm font-medium text-red-600 mb-1">
               ⚠️ Disk Exhaustion Forecast
             </div>
-            <div className="text-sm text-[var(--foreground)]">
+            <div className="text-sm text-(--foreground)">
               &lt; {data.diskExhaustion.forecastDays} days on {data.diskExhaustion.affectedServers} servers
             </div>
           </div>
@@ -69,14 +69,14 @@ export default function CapacityRisk({ data }: CapacityRiskProps) {
                 ? 'border-red-200 bg-red-50 hover:bg-red-100'
                 : data.memorySaturation.riskLevel === 'MEDIUM'
                 ? 'border-yellow-200 bg-yellow-50 hover:bg-yellow-100'
-                : 'border-gray-200 bg-gray-50 hover:bg-[var(--surface)]'
+                : 'border-gray-200 bg-gray-50 hover:bg-(--surface)'
             }`}
             onClick={() => router.push('/operations/capacity?risk=memory')}
           >
             <div className={`text-sm font-medium mb-1 ${getRiskColor(data.memorySaturation.riskLevel)}`}>
               Memory Saturation Risk: {data.memorySaturation.riskLevel}
             </div>
-            <div className="text-sm text-[var(--foreground)]">
+            <div className="text-sm text-(--foreground)">
               {data.memorySaturation.affectedServers} servers at risk
             </div>
           </div>
@@ -90,14 +90,14 @@ export default function CapacityRisk({ data }: CapacityRiskProps) {
                 ? 'border-red-200 bg-red-50 hover:bg-red-100'
                 : data.cpuCapacity.riskLevel === 'MEDIUM'
                 ? 'border-yellow-200 bg-yellow-50 hover:bg-yellow-100'
-                : 'border-gray-200 bg-gray-50 hover:bg-[var(--surface)]'
+                : 'border-gray-200 bg-gray-50 hover:bg-(--surface)'
             }`}
             onClick={() => router.push('/operations/capacity?risk=cpu')}
           >
             <div className={`text-sm font-medium mb-1 ${getRiskColor(data.cpuCapacity.riskLevel)}`}>
               CPU Capacity Risk: {data.cpuCapacity.riskLevel}
             </div>
-            <div className="text-sm text-[var(--foreground)]">
+            <div className="text-sm text-(--foreground)">
               Forecast: {data.cpuCapacity.forecastDays} days
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function CapacityRisk({ data }: CapacityRiskProps) {
         {/* Capacity Trend */}
         {chartData.length > 0 && (
           <div className="mt-4">
-            <div className="text-xs text-[var(--text-secondary)] mb-2">Capacity Trend (30 days)</div>
+            <div className="text-xs text-(--text-secondary) mb-2">Capacity Trend (30 days)</div>
             <div className="h-32">
               <LineChart
                 data={chartData}

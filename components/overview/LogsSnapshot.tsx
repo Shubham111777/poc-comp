@@ -17,14 +17,14 @@ export default function LogsSnapshot({ data }: LogsSnapshotProps) {
   })) || [];
 
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border-color)] rounded-lg p-6 shadow-sm">
+    <div className="bg-(--surface) border border-(--border-color) rounded-lg p-6 shadow-sm">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-[var(--foreground)]">Logs Snapshot</h2>
+        <h2 className="text-lg font-semibold text-(--foreground)">Logs Snapshot</h2>
         <button
           onClick={(e) => {
             e.stopPropagation();
           }}
-          className="text-xs text-[var(--foreground-secondary)] hover:text-[var(--foreground)]"
+          className="text-xs text-(--foreground-secondary) hover:text-(--foreground)"
           title="Critical log patterns detected across infrastructure with error type breakdown"
         >
           ℹ️
@@ -38,7 +38,7 @@ export default function LogsSnapshot({ data }: LogsSnapshotProps) {
         >
           <div className="text-sm text-red-600 mb-1">Critical Log Patterns Detected</div>
           <div className="text-2xl font-bold text-red-700">{data.criticalPatternsDetected}</div>
-          <div className="text-xs text-[var(--text-secondary)] mt-1">on {data.affectedServers} servers</div>
+          <div className="text-xs text-(--text-secondary) mt-1">on {data.affectedServers} servers</div>
         </div>
 
         <div className="grid grid-cols-3 gap-3">
@@ -59,7 +59,7 @@ export default function LogsSnapshot({ data }: LogsSnapshotProps) {
         {/* Error Rate Trend */}
         {chartData.length > 0 && (
           <div className="mt-4">
-            <div className="text-xs text-[var(--text-secondary)] mb-2">Log Error Rate Trend</div>
+            <div className="text-xs text-(--text-secondary) mb-2">Log Error Rate Trend</div>
             <div className="h-24">
               <LineChart
                 data={chartData}

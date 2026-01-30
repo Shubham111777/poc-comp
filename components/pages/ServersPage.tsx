@@ -231,25 +231,25 @@ export default function ServersPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <div className="text-[var(--text-secondary)]">Loading servers...</div>
+        <div className="text-(--text-secondary)">Loading servers...</div>
       </div>
     );
   }
 
   return (
-    <div className="h-full overflow-y-auto p-6 bg-[var(--background)]">
+    <div className="h-full overflow-y-auto p-6 bg-(--background)">
       <div className="max-w-[1800px] mx-auto space-y-6">
         {/* Page Header */}
         <div className="mb-6">
           <div className="flex items-center justify-between mb-2">
-            <h1 className="text-2xl font-bold text-[var(--foreground)]">
+            <h1 className="text-2xl font-bold text-(--foreground)">
               Servers ({environment} | {zone})
             </h1>
-            <div className="text-sm text-[var(--text-secondary)]">
+            <div className="text-sm text-(--text-secondary)">
               Showing {filteredServers.length} of {servers.length} servers
             </div>
           </div>
-          <div className="text-sm text-[var(--text-secondary)]">
+          <div className="text-sm text-(--text-secondary)">
             Zone: {zone} | Environment: {environment} | Scope: {serverScope.replace('_', ' ')}
           </div>
         </div>
